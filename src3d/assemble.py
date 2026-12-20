@@ -11,10 +11,10 @@ FAQ = [
      "and your quote and email templates. When your business changes, the CRM changes with it."),
     ("Can leads from my website go straight into the CRM?",
      "Yes. Clutek CRM gives you a contact form to put on your website. Every submission creates a lead in the CRM, "
-     "ready to assign, call or add to an email sequence."),
-    ("Can it send follow-up emails automatically?",
-     "Yes. Email sequences send a series of emails and reminders on the schedule you choose, from your own email domain. "
-     "Every email is saved on the lead, and you can pause or stop a sequence at any time."),
+     "ready to assign, call or add to a drip campaign."),
+    ("Can it run drip email campaigns automatically?",
+     "Yes. Drip campaigns send a series of emails and reminders on the schedule you choose, from your own email domain. "
+     "Every email is saved on the lead, and you can pause or stop a campaign at any time."),
     ("Can I send quotes and invoices from the CRM?",
      "Yes. Add products from your price list to a deal, create a quote and email it as a branded PDF. "
      "When the client accepts, send the invoice the same way from the same deal."),
@@ -28,7 +28,7 @@ FAQ = [
 CLIPS = [  # file name, accessible label
     ("dashboard", "Home page: ticking off today's tasks"),
     ("web-lead", "A website form creates a new lead"),
-    ("nurture", "The lead is added to an email sequence and the emails are sent"),
+    ("nurture", "The lead is added to a drip campaign and the emails are sent"),
     ("convert", "Turning the lead into a deal"),
     ("quote", "Adding products and emailing a quote"),
     ("invoice", "Emailing the invoice"),
