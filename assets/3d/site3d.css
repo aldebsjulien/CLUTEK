@@ -70,8 +70,10 @@ main,footer{position:relative;z-index:2}
 .cap,.why-card,.steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);
   transform-style:preserve-3d;transition:transform .25s ease-out,border-color .25s;will-change:transform}
 .cap:hover,.why-card:hover{border-color:rgba(14,116,144,.35)}
-.cap .ico{display:inline-flex;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center;margin-bottom:1rem;color:#fff;font-weight:800;
-  background:linear-gradient(135deg,var(--teal),var(--teal2));box-shadow:0 6px 16px -6px rgba(14,116,144,.6)}
+.cap .ico{display:inline-flex;width:44px;height:44px;border-radius:14px;align-items:center;justify-content:center;margin-bottom:1.1rem;color:var(--teal);
+  background:linear-gradient(135deg,#E2F7FA,#E3F8EF);box-shadow:inset 0 0 0 1px rgba(14,116,144,.12);transition:background .3s,color .3s}
+.cap .ico svg{width:22px;height:22px}
+.cap:hover .ico{color:#fff;background:linear-gradient(135deg,var(--teal),var(--teal2))}
 .cap h3{font-size:1.05rem}
 .cap p{font-size:.92rem;color:var(--muted)}
 
@@ -156,6 +158,11 @@ main,footer{position:relative;z-index:2}
 .biz-tabs{display:flex;gap:.4rem;flex-wrap:wrap;background:#F1F5F8;border-radius:14px;padding:.3rem;margin-bottom:1.2rem}
 .biz-tabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:.6rem .8rem;border-radius:10px;font-weight:700;font-size:.9rem;color:var(--muted);transition:background .3s,color .3s,box-shadow .3s}
 .biz-tabs button[aria-selected=true]{background:#fff;color:var(--teal);box-shadow:0 2px 8px rgba(11,27,43,.1)}
+.biz-tabs button{position:relative;overflow:hidden}
+.biz-tabs button[aria-selected=true]:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--cyan),var(--green));animation:tabfill 6s linear both}
+.biz.paused .biz-tabs button:after{animation-play-state:paused}
+@keyframes tabfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .biz-tabs button:focus-visible{outline:2px solid var(--teal)}
 .biz-stage{display:grid}
 .biz-card{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s,transform .45s,visibility 0s .45s}

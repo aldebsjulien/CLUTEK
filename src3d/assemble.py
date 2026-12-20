@@ -7,16 +7,16 @@ FAQ = [
      "Clutek CRM is a CRM built by Clutek in Montreal for growing sales teams. Leads, contacts, companies, deals, emails, "
      "quotes, tasks and your calendar live in one place, so your team always knows what to do next."),
     ("Can Clutek CRM be customized for our business?",
-     "Yes, that's the point of it. We add your own objects and fields, and set up your stages, page layouts, rules, automation, "
-     "and quote and email templates. When your business changes, the CRM changes with it."),
+     "Yes, that's the point of it. We set up the data you track, your sales stages, your screens, your rules and automation, "
+     "and your quote and email templates. When your business changes, the CRM changes with it."),
     ("Can leads from my website go straight into the CRM?",
-     "Yes. Clutek CRM gives you a web-to-lead form for your website. Every submission creates a lead in the CRM, "
+     "Yes. Clutek CRM gives you a contact form to put on your website. Every submission creates a lead in the CRM, "
      "ready to assign, call or add to an email sequence."),
     ("Can it send follow-up emails automatically?",
      "Yes. Email sequences send a series of emails and reminders on the schedule you choose, from your own email domain. "
-     "Every email is logged on the lead, and you can pause or stop a sequence at any time."),
+     "Every email is saved on the lead, and you can pause or stop a sequence at any time."),
     ("Can I send quotes and invoices from the CRM?",
-     "Yes. Add products from your price book to a deal, create a quote and email it as a branded PDF. "
+     "Yes. Add products from your price list to a deal, create a quote and email it as a branded PDF. "
      "When the client accepts, send the invoice the same way from the same deal."),
     ("Can you move our data from another CRM or from spreadsheets?",
      "Yes. We import your contacts, companies and deals, and check the result with you before you go live."),
@@ -29,10 +29,10 @@ CLIPS = [  # file name, accessible label
     ("dashboard", "Home page: ticking off today's tasks"),
     ("web-lead", "A website form creates a new lead"),
     ("nurture", "The lead is added to an email sequence and the emails are sent"),
-    ("convert", "Converting the lead into an opportunity"),
+    ("convert", "Turning the lead into a deal"),
     ("quote", "Adding products and emailing a quote"),
     ("invoice", "Emailing the invoice"),
-    ("won", "Moving the deal to Closed Won in the pipeline"),
+    ("won", "Marking the deal as won in the pipeline"),
 ]
 
 def videos(labels, folder):
@@ -40,7 +40,7 @@ def videos(labels, folder):
     for i, (name, _) in enumerate(CLIPS):
         label = labels[name]
         pre = 'auto' if i == 0 else 'none'
-        out.append(f'                <video class="clip{" on" if i == 0 else ""}" data-clip="{name}" muted loop playsinline preload="{pre}" '
+        out.append(f'                <video class="clip{" on" if i == 0 else ""}" data-clip="{name}" muted playsinline preload="{pre}" '
                    f'poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(label)}"><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>')
     return '\n'.join(out)
 

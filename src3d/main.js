@@ -64,6 +64,14 @@ function show(i) {
   const next = clips[i + 1]; if (next) next.preload = 'auto';
 }
 
+// When a clip ends, the page moves on to the next step by itself; the last clip replays.
+const stepTop = i => track.getBoundingClientRect().top + scrollY + (i + 0.5) / items.length * (track.offsetHeight - innerHeight);
+clips.forEach((v, k) => v.addEventListener('ended', () => {
+  if (k !== current || !inView) return;
+  if (k < items.length - 1) scrollTo({ top: stepTop(k + 1), behavior: 'smooth' });
+  else { v.currentTime = 0; v.play().catch(() => {}); }
+}));
+
 // The progress line under the current step follows the video frame by frame.
 (function progress() {
   const v = clips[current];
@@ -89,8 +97,7 @@ if (finePointer && !reduceMotion) addEventListener('pointermove', e => {
 list.addEventListener('click', e => {
   const li = e.target.closest('li'); if (!li) return;
   const i = items.indexOf(li);
-  const top = track.getBoundingClientRect().top + scrollY;
-  scrollTo({ top: top + (i + 0.5) / items.length * (track.offsetHeight - innerHeight), behavior: reduceMotion ? 'auto' : 'smooth' });
+  scrollTo({ top: stepTop(i), behavior: reduceMotion ? 'auto' : 'smooth' });
 });
 
 new IntersectionObserver(([e]) => {
@@ -108,15 +115,19 @@ if (biz) {
     const path = c.querySelector('.biz-path'), cur = +getComputedStyle(path).getPropertyValue('--cur');
     [...path.children].forEach((li, k) => li.classList.add(k < cur ? 'done' : k === cur ? 'cur' : 'next'));
   });
-  let at = 0, timer = null, seen = false;
+  // The examples rotate on their own, forever: the active tab's line fills up, then the next one starts.
+  // Clicking a tab jumps to it and the rotation carries on from there. It pauses while off screen.
+  let at = 0;
   const pick = i => {
     at = i;
     tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
     cards.forEach((c, k) => c.classList.toggle('on', k === i));
   };
-  const auto = on => { clearInterval(timer); if (on && !reduceMotion) timer = setInterval(() => pick((at + 1) % cards.length), 5000); };
-  tabs.forEach((t, k) => t.addEventListener('click', () => { pick(k); seen = true; auto(false); }));
-  new IntersectionObserver(([e]) => auto(e.isIntersecting && !seen), { threshold: 0.4 }).observe(biz);
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => pick(k));
+    t.addEventListener('animationend', e => { if (e.animationName === 'tabfill' && k === at) pick((at + 1) % cards.length); });
+  });
+  new IntersectionObserver(([e]) => biz.classList.toggle('paused', !e.isIntersecting), { threshold: 0.3 }).observe(biz);
 }
 
 /* ───────── 3D background: a soft network of nodes that drifts as you scroll ───────── */
