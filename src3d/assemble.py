@@ -4,7 +4,7 @@ import html, json
 
 FAQ = [
     ("What is Clutek CRM?",
-     "Clutek CRM is a CRM built by Clutek in Montreal for growing sales teams. Leads, contacts, companies, deals, emails, "
+     "Clutek CRM is a CRM built by Clutek for growing sales teams. Leads, contacts, companies, deals, emails, "
      "quotes, tasks and your calendar live in one place, so your team always knows what to do next."),
     ("Can Clutek CRM be customized for our business?",
      "Yes, that's the point of it. We set up the data you track, your sales stages, your screens, your rules and automation, "
@@ -19,7 +19,7 @@ FAQ = [
      "Yes. Add products from your price list to a deal, create a quote and email it as a branded PDF. "
      "When the client accepts, send the invoice the same way from the same deal."),
     ("Can you move our data from another CRM or from spreadsheets?",
-     "Yes. We import your contacts, companies and deals, and check the result with you before you go live."),
+     "Yes. We can import any set of data, not just contacts, companies and deals: products, projects, orders, assets, history or anything else you track. We check the result with you before you go live."),
     ("How do I get started?",
      "Book a demo with the form below or write to hello@clutek.ca. We reply within 24 hours and show you the CRM "
      "with your own sales process."),

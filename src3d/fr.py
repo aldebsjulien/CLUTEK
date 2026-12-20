@@ -3,17 +3,17 @@
 HEAD = [
     ('<html lang="en">', '<html lang="fr">'),
     ('<title>Clutek CRM | From website lead to closed deal, in one CRM</title>', '<title>Clutek CRM | Du prospect web à la vente conclue, dans un seul CRM</title>'),
-    ('content="Clutek CRM brings website leads, follow-up emails, deals, quotes and invoices into one simple CRM. Built in Montreal, set up with you in English or French."',
-     'content="Clutek CRM réunit les prospects de votre site web, les courriels de suivi, les affaires, les soumissions et les factures dans un seul CRM simple. Conçu à Montréal, configuré avec vous en français ou en anglais."'),
+    ('content="Clutek CRM brings website leads, follow-up emails, deals, quotes and invoices into one simple CRM. Shaped around your business, set up with you in English or French."',
+     'content="Clutek CRM réunit les prospects de votre site web, les courriels de suivi, les affaires, les soumissions et les factures dans un seul CRM simple. Adapté à votre entreprise, configuré avec vous en français ou en anglais."'),
     ('<link rel="canonical" href="https://clutek.ca/">', '<link rel="canonical" href="https://clutek.ca/fr/">'),
     ('<meta property="og:url" content="https://clutek.ca/">', '<meta property="og:url" content="https://clutek.ca/fr/">'),
     ('<meta property="og:title" content="Clutek CRM: from website lead to closed deal">', '<meta property="og:title" content="Clutek CRM : du prospect web à la vente conclue">'),
-    ('<meta property="og:description" content="Website leads, follow-up emails, deals, quotes and invoices in one simple CRM, built in Montreal.">',
-     '<meta property="og:description" content="Prospects web, courriels de suivi, affaires, soumissions et factures dans un seul CRM simple, conçu à Montréal.">'),
+    ('<meta property="og:description" content="Website leads, follow-up emails, deals, quotes and invoices in one simple CRM, shaped around your business.">',
+     '<meta property="og:description" content="Prospects web, courriels de suivi, affaires, soumissions et factures dans un seul CRM simple, adapté à votre entreprise.">'),
     ('<meta property="og:locale" content="en_CA">\n<meta property="og:locale:alternate" content="fr_CA">', '<meta property="og:locale" content="fr_CA">\n<meta property="og:locale:alternate" content="en_CA">'),
     ('<meta name="twitter:title" content="Clutek CRM: from website lead to closed deal">', '<meta name="twitter:title" content="Clutek CRM : du prospect web à la vente conclue">'),
-    ('<meta name="twitter:description" content="Website leads, follow-up emails, deals, quotes and invoices in one simple CRM, built in Montreal.">',
-     '<meta name="twitter:description" content="Prospects web, courriels de suivi, affaires, soumissions et factures dans un seul CRM simple, conçu à Montréal.">'),
+    ('<meta name="twitter:description" content="Website leads, follow-up emails, deals, quotes and invoices in one simple CRM, shaped around your business.">',
+     '<meta name="twitter:description" content="Prospects web, courriels de suivi, affaires, soumissions et factures dans un seul CRM simple, adapté à votre entreprise.">'),
     ('"slogan": "Always a Clu ahead",', '"slogan": "Toujours un Clu d\'avance",'),
     ('"description": "A CRM for growing sales teams: website forms, email sequences, leads, companies, deals and a pipeline board, products and prices, quotes and invoices as PDFs, tasks and calendar.",',
      '"description": "Un CRM pour les équipes de vente en croissance : formulaires de site web, séquences de courriels, prospects, entreprises, affaires et tableau du pipeline, produits et prix, soumissions et factures en PDF, tâches et calendrier.",'),
@@ -38,7 +38,7 @@ BODY = [
     ('aria-label="Open menu"', 'aria-label="Ouvrir le menu"'),
     ('<a href="#crm">The CRM</a><a href="#custom">Customization</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>',
      '<a href="#crm">Le CRM</a><a href="#custom">Personnalisation</a><a href="#features">Fonctionnalités</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>'),
-    ('Clutek CRM · Built in Montreal', 'Clutek CRM · Conçu à Montréal'),
+    ('Clutek CRM · Made for your business', 'Clutek CRM · Fait pour votre entreprise'),
     ('<h1>From first click<br>to <span class="grad">closed deal.</span></h1>', '<h1>Du premier clic<br>à la <span class="grad">vente conclue.</span></h1>'),
     ('Capture leads from your website, follow up with automatic emails, send quotes and invoices, and close deals, in one CRM shaped around your business.',
      'Captez les prospects de votre site web, faites le suivi par courriels automatiques, envoyez soumissions et factures, et concluez vos ventes, dans un CRM taillé pour votre entreprise.'),
@@ -114,8 +114,8 @@ BODY = [
     ('<h2 id="why-title">A CRM that fits how you sell.</h2>', '<h2 id="why-title">Un CRM adapté à votre façon de vendre.</h2>'),
     ('<h3>Set up around your process</h3><p>We configure your stages, fields, email templates and quote templates with you, so the CRM matches how your team already works.</p>',
      '<h3>Configuré selon vos processus</h3><p>Nous configurons avec vous vos étapes, vos champs, vos modèles de courriels et de soumissions, pour que le CRM suive la façon de travailler de votre équipe.</p>'),
-    ('<h3>Bring your data with you</h3><p>We import your contacts, companies and deals from spreadsheets or the CRM you use today.</p>',
-     '<h3>Vos données vous suivent</h3><p>Nous importons vos contacts, entreprises et affaires depuis vos tableurs ou votre CRM actuel.</p>'),
+    ('<h3>Bring your data with you</h3><p>We import any data you have, not just contacts, companies and deals: products, projects, orders, assets or anything else you track, from spreadsheets or the CRM you use today.</p>',
+     '<h3>Vos données vous suivent</h3><p>Nous importons toutes vos données, pas seulement les contacts, entreprises et affaires : produits, projets, commandes, équipements ou tout ce que vous suivez, depuis vos tableurs ou votre CRM actuel.</p>'),
     ('<h3>Talk to the people who build it</h3><p>A local team in Montreal, in English or French, that knows the product inside out.</p>',
      '<h3>Parlez à ceux qui le conçoivent</h3><p>Une équipe locale à Montréal, en français ou en anglais, qui connaît le produit sur le bout des doigts.</p>'),
     ('<h3>Demo</h3><p>We show you the CRM with your own sales process.</p>', '<h3>Démo</h3><p>Nous vous présentons le CRM avec votre propre processus de vente.</p>'),
@@ -158,7 +158,7 @@ BODY = [
 
 FAQ = [
     ("Qu'est-ce que Clutek CRM ?",
-     "Clutek CRM est un CRM conçu par Clutek à Montréal pour les équipes de vente en croissance. Prospects, contacts, entreprises, affaires, "
+     "Clutek CRM est un CRM conçu par Clutek pour les équipes de vente en croissance. Prospects, contacts, entreprises, affaires, "
      "courriels, soumissions, tâches et calendrier sont réunis au même endroit, pour que votre équipe sache toujours quoi faire ensuite."),
     ("Clutek CRM peut-il être personnalisé pour notre entreprise ?",
      "Oui, c'est tout l'intérêt. Nous configurons les données que vous suivez, vos étapes de vente, vos écrans, vos règles, "
@@ -173,7 +173,7 @@ FAQ = [
      "Oui. Ajoutez des produits de votre liste de prix à une affaire, créez la soumission et envoyez-la en PDF à vos couleurs. "
      "Quand le client l'accepte, envoyez la facture de la même façon, depuis la même affaire."),
     ("Pouvez-vous importer nos données d'un autre CRM ou de tableurs ?",
-     "Oui. Nous importons vos contacts, entreprises et affaires, et validons le résultat avec vous avant la mise en service."),
+     "Oui. Nous pouvons importer n'importe quel ensemble de données, pas seulement les contacts, entreprises et affaires : produits, projets, commandes, équipements, historique ou tout ce que vous suivez. Nous validons le résultat avec vous avant la mise en service."),
     ("Comment commencer ?",
      "Réservez une démo avec le formulaire ci-dessous ou écrivez à hello@clutek.ca. Nous répondons en moins de 24 heures et vous "
      "présentons le CRM avec votre propre processus de vente."),
