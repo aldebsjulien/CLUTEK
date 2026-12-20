@@ -24,24 +24,24 @@ BODY = [
     ('<a class="skip" href="#main">Skip to content</a>', '<a class="skip" href="#main">Aller au contenu</a>'),
     ('<a class="nav-logo" href="/" aria-label="Clutek home">', '<a class="nav-logo" href="/fr/" aria-label="Accueil Clutek">'),
     ('''    <a href="#crm">The CRM</a>
+    <a href="#custom">Customization</a>
     <a href="#features">Features</a>
-    <a href="#why">Why Clutek</a>
     <a href="#faq">FAQ</a>
     <a href="/fr/" lang="fr" hreflang="fr-ca">FR</a>
     <a class="btn btn-sm" href="#contact">Book a demo</a>''',
      '''    <a href="#crm">Le CRM</a>
+    <a href="#custom">Personnalisation</a>
     <a href="#features">Fonctionnalités</a>
-    <a href="#why">Pourquoi Clutek</a>
     <a href="#faq">FAQ</a>
     <a href="/" lang="en" hreflang="en-ca">EN</a>
     <a class="btn btn-sm" href="#contact">Réserver une démo</a>'''),
     ('aria-label="Open menu"', 'aria-label="Ouvrir le menu"'),
-    ('<a href="#crm">The CRM</a><a href="#features">Features</a><a href="#why">Why Clutek</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>',
-     '<a href="#crm">Le CRM</a><a href="#features">Fonctionnalités</a><a href="#why">Pourquoi Clutek</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>'),
+    ('<a href="#crm">The CRM</a><a href="#custom">Customization</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>',
+     '<a href="#crm">Le CRM</a><a href="#custom">Personnalisation</a><a href="#features">Fonctionnalités</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>'),
     ('Clutek CRM · Built in Montreal', 'Clutek CRM · Conçu à Montréal'),
     ('<h1>From first click<br>to <span class="grad">closed deal.</span></h1>', '<h1>Du premier clic<br>à la <span class="grad">vente conclue.</span></h1>'),
-    ('Capture leads from your website, follow up with automatic emails, send quotes and invoices, and close deals, all in one simple CRM.',
-     'Captez les prospects de votre site web, faites le suivi par courriels automatiques, envoyez soumissions et factures, et concluez vos ventes, dans un seul CRM simple.'),
+    ('Capture leads from your website, follow up with automatic emails, send quotes and invoices, and close deals, in one CRM shaped around your business.',
+     'Captez les prospects de votre site web, faites le suivi par courriels automatiques, envoyez soumissions et factures, et concluez vos ventes, dans un CRM taillé pour votre entreprise.'),
     ('<a class="btn" href="#crm">See it in action</a>', '<a class="btn" href="#crm">Voir le CRM en action</a>'),
     ('<a class="btn btn-ghost" href="#contact">Book a demo</a>', '<a class="btn btn-ghost" href="#contact">Réserver une démo</a>'),
     ('aria-label="Clutek CRM, step by step"', 'aria-label="Clutek CRM, étape par étape"'),
@@ -61,6 +61,44 @@ BODY = [
      '<strong>Concluez dans votre pipeline</strong><em>Passez l\'occasion à « Gagnée » et voyez votre pipeline se mettre à jour.</em>'),
     ('Real screen recordings of Clutek CRM, shown with a demo company and made-up data.',
      'Vraies captures vidéo de Clutek CRM (interface en anglais), avec une entreprise de démonstration et des données fictives.'),
+    ('<p class="eyebrow">Made for your business</p>', '<p class="eyebrow">Fait pour votre entreprise</p>'),
+    ('<h2 id="custom-title">Shaped around your business.<br><span class="grad">Not set in stone.</span></h2>',
+     '<h2 id="custom-title">Taillé pour votre entreprise.<br><span class="grad">Rien n\'est figé.</span></h2>'),
+    ("<p class=\"lead\">Every business sells differently. Clutek CRM is customized for each client, so it fits the way you work instead of forcing you into someone else's process.</p>",
+     "<p class=\"lead\">Chaque entreprise vend à sa façon. Clutek CRM est personnalisé pour chaque client : il s'adapte à votre façon de travailler, au lieu de vous imposer le processus de quelqu'un d'autre.</p>"),
+    ('<li><strong>Your objects and fields</strong>Track what your business runs on: projects, shipments, properties, contracts. Add the fields you need.</li>',
+     '<li><strong>Vos objets et vos champs</strong>Suivez ce qui fait tourner votre entreprise : projets, expéditions, immeubles, contrats. Ajoutez les champs dont vous avez besoin.</li>'),
+    ('<li><strong>Your stages and path</strong>Sales stages and step-by-step guidance that match how you really sell.</li>',
+     '<li><strong>Vos étapes et votre parcours</strong>Des étapes de vente et des repères pas à pas qui suivent votre vraie façon de vendre.</li>'),
+    ('<li><strong>Your page layouts</strong>Each team sees the fields and buttons it needs, and nothing else.</li>',
+     '<li><strong>Vos mises en page</strong>Chaque équipe voit les champs et les boutons dont elle a besoin, rien de plus.</li>'),
+    ('<li><strong>Your rules and automation</strong>Validation rules, assignment rules and custom code that run your process for you.</li>',
+     '<li><strong>Vos règles et automatisations</strong>Règles de validation, règles d\'attribution et code sur mesure qui font rouler votre processus pour vous.</li>'),
+    ('<li><strong>Your documents</strong>Quote, invoice and email templates in your brand.</li>',
+     '<li><strong>Vos documents</strong>Modèles de soumission, de facture et de courriel à vos couleurs.</li>'),
+    ('<li><strong>Your access</strong>Roles and permissions decide who sees and edits what.</li>',
+     '<li><strong>Vos accès</strong>Les rôles et les autorisations décident qui voit et modifie quoi.</li>'),
+    ('<p class="custom-end">And when your business changes, the CRM changes with it.</p>',
+     '<p class="custom-end">Et quand votre entreprise change, le CRM change avec elle.</p>'),
+    ('aria-label="Example businesses"', 'aria-label="Exemples d\'entreprises"'),
+    ('data-biz="0">Logistics</button>', 'data-biz="0">Logistique</button>'),
+    ('data-biz="2">Professional services</button>', 'data-biz="2">Services professionnels</button>'),
+    ('<span class="obj">Shipment</span>', '<span class="obj">Expédition</span>'),
+    ('<li>Quote</li><li>Booked</li><li>In transit</li><li>Delivered</li><li>Invoiced</li>', '<li>Soumission</li><li>Réservée</li><li>En route</li><li>Livrée</li><li>Facturée</li>'),
+    ('<dt>Trucks</dt>', '<dt>Camions</dt>'), ('<dt>Pickup window</dt><dd>Jan 12, 8 to 10 AM</dd>', '<dt>Plage de collecte</dt><dd>12 janv., 8 h à 10 h</dd>'),
+    ('<dt>Hazardous goods</dt><dd>No</dd>', '<dt>Matières dangereuses</dt><dd>Non</dd>'), ('<dt>Driver</dt>', '<dt>Chauffeur</dt>'),
+    ('<b>Automation</b>When a shipment is delivered, an invoicing task goes to accounting.', '<b>Automatisation</b>Quand une expédition est livrée, une tâche de facturation est envoyée à la comptabilité.'),
+    ('<span class="obj">Project</span><h3>Rosemont triplex renovation</h3>', '<span class="obj">Projet</span><h3>Rénovation d\'un triplex à Rosemont</h3>'),
+    ('<li>Site visit</li><li>Estimate</li><li>Permit</li><li>Build</li><li>Handover</li>', '<li>Visite</li><li>Estimation</li><li>Permis</li><li>Travaux</li><li>Livraison</li>'),
+    ('<dt>Site address</dt>', '<dt>Adresse du chantier</dt>'), ('<dt>Area</dt><dd>2,400 sq ft</dd>', '<dt>Superficie</dt><dd>2 400 pi²</dd>'),
+    ('<dt>Permit number</dt>', '<dt>Numéro de permis</dt>'), ('<dt>Site lead</dt>', '<dt>Chargé de chantier</dt>'),
+    ("<b>Validation rule</b>A project can't move to Build without a permit number.", "<b>Règle de validation</b>Un projet ne peut pas passer à « Travaux » sans numéro de permis."),
+    ('<span class="obj">Engagement</span><h3>Annual audit 2027</h3>', '<span class="obj">Mandat</span><h3>Audit annuel 2027</h3>'),
+    ('<li>Discovery</li><li>Proposal</li><li>Signed</li><li>Delivery</li><li>Renewal</li>', '<li>Découverte</li><li>Proposition</li><li>Signé</li><li>Réalisation</li><li>Renouvellement</li>'),
+    ('<dt>Retainer hours</dt>', '<dt>Heures prévues</dt>'), ('<dt>Hours used</dt>', '<dt>Heures utilisées</dt>'),
+    ('<dt>Partner in charge</dt>', '<dt>Associé responsable</dt>'), ('<dt>Renewal date</dt><dd>Dec 1, 2027</dd>', '<dt>Renouvellement</dt><dd>1er déc. 2027</dd>'),
+    ("<b>Assignment rule</b>New audit requests go straight to the audit team's queue.", "<b>Règle d'attribution</b>Les nouvelles demandes d'audit vont directement dans la file de l'équipe d'audit."),
+    ('Examples with made-up data. Same CRM, set up three different ways.', 'Exemples avec des données fictives. Le même CRM, configuré de trois façons.'),
     ('<p class="eyebrow">And a lot more</p>', '<p class="eyebrow">Et bien plus</p>'),
     ('<h2 id="caps-title">Everything your team needs.<br><span class="grad">Nothing it doesn\'t.</span></h2>',
      '<h2 id="caps-title">Tout ce dont votre équipe a besoin.<br><span class="grad">Rien de superflu.</span></h2>'),
@@ -122,6 +160,9 @@ FAQ = [
     ("Qu'est-ce que Clutek CRM ?",
      "Clutek CRM est un CRM conçu par Clutek à Montréal pour les équipes de vente en croissance. Prospects, contacts, comptes, occasions, "
      "courriels, soumissions, tâches et calendrier sont réunis au même endroit, pour que votre équipe sache toujours quoi faire ensuite."),
+    ("Clutek CRM peut-il être personnalisé pour notre entreprise ?",
+     "Oui, c'est tout l'intérêt. Nous ajoutons vos propres objets et champs, et configurons vos étapes, mises en page, règles, "
+     "automatisations, ainsi que vos modèles de soumission et de courriel. Quand votre entreprise change, le CRM change avec elle."),
     ("Les prospects de mon site web peuvent-ils arriver directement dans le CRM ?",
      "Oui. Clutek CRM vous fournit un formulaire web vers prospect pour votre site. Chaque envoi crée un prospect dans le CRM, "
      "prêt à être assigné, appelé ou ajouté à une séquence de courriels."),

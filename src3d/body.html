@@ -7,8 +7,8 @@
   <a class="nav-logo" href="/" aria-label="Clutek home"><img src="/assets/brand/clutek-logo.svg" alt="Clutek" width="148" height="34"></a>
   <nav class="nav-links" aria-label="Main">
     <a href="#crm">The CRM</a>
+    <a href="#custom">Customization</a>
     <a href="#features">Features</a>
-    <a href="#why">Why Clutek</a>
     <a href="#faq">FAQ</a>
     <a href="/fr/" lang="fr" hreflang="fr-ca">FR</a>
     <a class="btn btn-sm" href="#contact">Book a demo</a>
@@ -16,7 +16,7 @@
   <button class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#crm">The CRM</a><a href="#features">Features</a><a href="#why">Why Clutek</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>
+  <a href="#crm">The CRM</a><a href="#custom">Customization</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>
 </div>
 
 <main id="main">
@@ -25,14 +25,14 @@
 <section class="hero" id="top">
   <p class="pill"><span class="dot"></span>Clutek CRM · Built in Montreal</p>
   <h1>From first click<br>to <span class="grad">closed deal.</span></h1>
-  <p class="lead">Capture leads from your website, follow up with automatic emails, send quotes and invoices, and close deals, all in one simple CRM.</p>
+  <p class="lead">Capture leads from your website, follow up with automatic emails, send quotes and invoices, and close deals, in one CRM shaped around your business.</p>
   <div class="hero-cta">
     <a class="btn" href="#crm">See it in action</a>
     <a class="btn btn-ghost" href="#contact">Book a demo</a>
   </div>
 </section>
 
-<!-- ═════════ CRM STORY: real screen recordings in a 3D laptop ═════════ -->
+<!-- ═════════ CRM STORY: real screen recordings on a 3D screen ═════════ -->
 <section class="showcase" id="crm" aria-label="Clutek CRM, step by step">
   <div class="sc-track" id="scTrack">
     <div class="sc-stage">
@@ -46,31 +46,68 @@
         <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>Close it in your pipeline</strong><em>Move the deal to Closed Won and watch your pipeline update.</em></span></button></li>
       </ol>
 
-      <div class="laptop-wrap" id="laptopWrap">
-        <div class="laptop" id="laptop">
-          <div class="lid">
-            <div class="bezel">
-              <div class="cam" aria-hidden="true"></div>
-              <div class="screen" id="screen">
+      <div class="display-wrap" id="laptopWrap">
+        <div class="display" id="laptop">
+          <div class="bezel">
+            <div class="screen" id="screen">
 <!--VIDEOS-->
-                <div class="glare" aria-hidden="true"></div>
-              </div>
-              <div class="chin" aria-hidden="true"></div>
+              <div class="glare" aria-hidden="true"></div>
             </div>
           </div>
-          <div class="base" aria-hidden="true">
-            <div class="deck">
-<!--KEYBOARD-->
-              <div class="trackpad"></div>
-            </div>
-            <div class="lip"><span></span></div>
-          </div>
-          <div class="shadow" aria-hidden="true"></div>
         </div>
       </div>
     </div>
   </div>
   <p class="note wrap">Real screen recordings of Clutek CRM, shown with a demo company and made-up data.</p>
+</section>
+
+<!-- ═════════ CUSTOMIZATION ═════════ -->
+<section class="custom" id="custom" aria-labelledby="custom-title">
+  <div class="wrap custom-wrap">
+    <div class="custom-copy">
+      <p class="eyebrow">Made for your business</p>
+      <h2 id="custom-title">Shaped around your business.<br><span class="grad">Not set in stone.</span></h2>
+      <p class="lead">Every business sells differently. Clutek CRM is customized for each client, so it fits the way you work instead of forcing you into someone else's process.</p>
+      <ul class="custom-list">
+        <li><strong>Your objects and fields</strong>Track what your business runs on: projects, shipments, properties, contracts. Add the fields you need.</li>
+        <li><strong>Your stages and path</strong>Sales stages and step-by-step guidance that match how you really sell.</li>
+        <li><strong>Your page layouts</strong>Each team sees the fields and buttons it needs, and nothing else.</li>
+        <li><strong>Your rules and automation</strong>Validation rules, assignment rules and custom code that run your process for you.</li>
+        <li><strong>Your documents</strong>Quote, invoice and email templates in your brand.</li>
+        <li><strong>Your access</strong>Roles and permissions decide who sees and edits what.</li>
+      </ul>
+      <p class="custom-end">And when your business changes, the CRM changes with it.</p>
+    </div>
+
+    <div class="biz" id="biz">
+      <div class="biz-tabs" role="tablist" aria-label="Example businesses">
+        <button type="button" role="tab" aria-selected="true" data-biz="0">Logistics</button>
+        <button type="button" role="tab" aria-selected="false" data-biz="1">Construction</button>
+        <button type="button" role="tab" aria-selected="false" data-biz="2">Professional services</button>
+      </div>
+      <div class="biz-stage">
+        <div class="biz-card on" role="tabpanel" data-biz="0">
+          <div class="biz-head"><span class="obj">Shipment</span><h3>SHP-1042 · Montréal → Toronto</h3></div>
+          <ol class="biz-path" style="--cur:2"><li>Quote</li><li>Booked</li><li>In transit</li><li>Delivered</li><li>Invoiced</li></ol>
+          <dl class="biz-fields"><div><dt>Trucks</dt><dd>3</dd></div><div><dt>Pickup window</dt><dd>Jan 12, 8 to 10 AM</dd></div><div><dt>Hazardous goods</dt><dd>No</dd></div><div><dt>Driver</dt><dd>M. Roy</dd></div></dl>
+          <p class="biz-rule"><b>Automation</b>When a shipment is delivered, an invoicing task goes to accounting.</p>
+        </div>
+        <div class="biz-card" role="tabpanel" data-biz="1">
+          <div class="biz-head"><span class="obj">Project</span><h3>Rosemont triplex renovation</h3></div>
+          <ol class="biz-path" style="--cur:2"><li>Site visit</li><li>Estimate</li><li>Permit</li><li>Build</li><li>Handover</li></ol>
+          <dl class="biz-fields"><div><dt>Site address</dt><dd>5120 Rue Molson</dd></div><div><dt>Area</dt><dd>2,400 sq ft</dd></div><div><dt>Permit number</dt><dd>2027-0418</dd></div><div><dt>Site lead</dt><dd>J. Gagnon</dd></div></dl>
+          <p class="biz-rule"><b>Validation rule</b>A project can't move to Build without a permit number.</p>
+        </div>
+        <div class="biz-card" role="tabpanel" data-biz="2">
+          <div class="biz-head"><span class="obj">Engagement</span><h3>Annual audit 2027</h3></div>
+          <ol class="biz-path" style="--cur:3"><li>Discovery</li><li>Proposal</li><li>Signed</li><li>Delivery</li><li>Renewal</li></ol>
+          <dl class="biz-fields"><div><dt>Retainer hours</dt><dd>120 h</dd></div><div><dt>Hours used</dt><dd>64 h</dd></div><div><dt>Partner in charge</dt><dd>A. Martin</dd></div><div><dt>Renewal date</dt><dd>Dec 1, 2027</dd></div></dl>
+          <p class="biz-rule"><b>Assignment rule</b>New audit requests go straight to the audit team's queue.</p>
+        </div>
+      </div>
+      <p class="biz-note">Examples with made-up data. Same CRM, set up three different ways.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ═════════ FEATURES ═════════ -->

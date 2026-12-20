@@ -1,7 +1,7 @@
-/* CRM story: real screen recordings inside a 3D laptop */
+/* CRM story: real screen recordings on a floating 3D screen */
 .showcase{position:relative}
 .sc-track{position:relative;height:calc(7 * 85vh)}
-.sc-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:3vw;align-items:center;padding:5rem 5vw 3rem;max-width:1500px;margin:0 auto}
+.sc-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:3vw;align-items:center;padding:5rem 3vw 3rem;max-width:1600px;margin:0 auto}
 .sc-list{list-style:none;display:grid;gap:.35rem}
 .sc-list button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;gap:1rem;width:100%;padding:.8rem 1.1rem;border-radius:14px;border:1px solid transparent;transition:background .35s,border-color .35s,opacity .35s,box-shadow .35s;opacity:.55;overflow:hidden}
 .sc-list button:hover{opacity:.85}
@@ -11,49 +11,30 @@
 .sc-list em{display:block;font-style:normal;color:var(--muted);font-size:.92rem;line-height:1.45;max-height:0;overflow:hidden;transition:max-height .45s}
 .sc-list li.on button{opacity:1;background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
 .sc-list li.on em{max-height:6em}
-.sc-list li.on button:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,var(--cyan),var(--green))}
+.sc-list li.on button:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--cyan),var(--green))}
 .note{text-align:center;color:var(--muted);font-size:.85rem;margin:-2rem auto 0;padding-bottom:3rem}
 
-/* laptop */
-.laptop-wrap{perspective:2600px;perspective-origin:50% 40%;display:flex;justify-content:center;align-items:center;min-width:0;padding-bottom:22%}
-.laptop{--lw:min(760px,84%);position:relative;width:var(--lw);transform-style:preserve-3d;transform:rotateX(var(--rx,-20deg)) rotateY(var(--ry,-8deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.lid{position:relative;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(12deg)}
-.bezel{position:relative;padding:2% 2% 0;border-radius:20px 20px 4px 4px;background:#0b0e12;
-  box-shadow:inset 0 0 0 1.5px #c9d0d8,inset 0 0 0 3px #1a1f26,0 50px 70px -30px rgba(11,27,43,.45)}
-.cam{position:absolute;top:.8%;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1d2530;box-shadow:inset 0 0 2px #5a8a9a}
-.screen{position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:#eef4f8}
+/* the screen: a floating 3D display that plays the recordings */
+.display-wrap{perspective:2400px;perspective-origin:50% 40%;display:flex;justify-content:center;align-items:center;min-width:0}
+.display{--lw:min(1000px,100%);position:relative;width:var(--lw);transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-6deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.display:after{content:"";position:absolute;left:8%;right:8%;bottom:-9%;height:12%;border-radius:50%;background:rgba(11,27,43,.22);filter:blur(26px);transform:translateZ(-60px);z-index:-1}
+.bezel{position:relative;padding:1.3%;border-radius:18px;background:#0b0e12;
+  box-shadow:inset 0 0 0 1.5px #c9d0d8,inset 0 0 0 3px #1a1f26,0 50px 90px -40px rgba(11,27,43,.55),0 20px 40px -20px rgba(11,27,43,.25)}
+.screen{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#eef4f8}
 .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
 .clip.on{opacity:1}
-.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.05) 100%)}
-.chin{height:0;padding-bottom:3.4%;margin:0 -2%;border-radius:0 0 4px 4px;background:linear-gradient(180deg,#0b0e12 0 40%,#d7dde3 40%,#c4ccd4)}
+.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.04) 100%)}
 
-/* base: an aluminium deck lying flat in front of the screen */
-.base{position:absolute;left:-5%;width:110%;top:100%;height:88%;transform-origin:50% 0;transform:rotateX(90deg);transform-style:preserve-3d}
-.deck{position:absolute;inset:0;border-radius:6px 6px 22px 22px;container-type:inline-size;
-  background:linear-gradient(180deg,#b7c0ca 0,#dfe4ea 2.5%,#e8ecf0 40%,#d9dfe5 100%);
-  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(11,27,43,.08)}
-.keys{position:absolute;left:12%;right:12%;top:7%;display:grid;gap:.42cqw;padding:.55cqw;border-radius:1cqw;background:#c9d0d7;box-shadow:inset 0 .2cqw .4cqw rgba(11,27,43,.18)}
-.kr{display:flex;gap:.42cqw}
-.kr i{flex:1;height:3.6cqw;border-radius:.55cqw;background:linear-gradient(180deg,#30363e,#22272d);box-shadow:0 .15cqw 0 #14181c,inset 0 .1cqw 0 rgba(255,255,255,.08);
-  font:600 1.05cqw/3.6cqw Archivo,system-ui,sans-serif;color:#aeb7c1;text-align:center;font-style:normal;overflow:hidden;white-space:nowrap}
-.kr i.fr{height:2.2cqw;line-height:2.2cqw;font-size:.85cqw}
-.trackpad{position:absolute;left:31%;right:31%;bottom:9%;height:30%;border-radius:1.4cqw;background:linear-gradient(180deg,#dde2e8,#d2d8df);box-shadow:inset 0 0 0 1px rgba(11,27,43,.10),inset 0 .2cqw .6cqw rgba(11,27,43,.06)}
-.lip{position:absolute;left:0;right:0;top:100%;height:3.2%;transform-origin:50% 0;transform:rotateX(-90deg);border-radius:0 0 40px 40px;
-  background:linear-gradient(180deg,#c3cad2,#9aa4af)}
-.lip span{position:absolute;left:44%;right:44%;top:0;height:45%;border-radius:0 0 8px 8px;background:#8d97a2}
-.shadow{position:absolute;left:-6%;right:-6%;top:100%;height:95%;transform-origin:50% 0;transform:rotateX(90deg) translateZ(-6px);
-  background:radial-gradient(ellipse at 50% 55%,rgba(11,27,43,.28),transparent 68%);filter:blur(22px)}
-
-/* phones and small tablets: laptop on top, current step below */
+/* phones and small tablets: screen on top, current step below */
 @media (max-width:900px){
   .sc-track{height:calc(7 * 75vh)}
   .sc-stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:1rem;padding:4.5rem 1rem 1.5rem}
-  .laptop-wrap{order:-1;padding-bottom:16%}
-  .laptop{--lw:94%}
+  .display-wrap{order:-1}
+  .display{--lw:100%}
   .sc-list li:not(.on){display:none}
   .sc-list li.on button{padding:1rem}
   .note{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){
-  .laptop{transform:rotateX(-20deg)}
+  .display{transform:none}
 }

@@ -1,5 +1,5 @@
 // Clutek site: a light 3D network background, and real Clutek CRM screen
-// recordings played inside a CSS 3D laptop as you scroll.
+// recordings played on a floating CSS 3D screen as you scroll.
 // Bundled with esbuild into /assets/3d/app.js (sh src3d/build.sh).
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Fog, Color, Group,
@@ -50,6 +50,7 @@ function show(i) {
   if (i === current) return;
   current = i;
   items.forEach((li, k) => li.classList.toggle('on', k === i));
+  items[i].querySelector('button').style.setProperty('--p', 0);
   clips.forEach((v, k) => {
     v.classList.toggle('on', k === i);
     if (k === i) {
@@ -63,18 +64,21 @@ function show(i) {
   const next = clips[i + 1]; if (next) next.preload = 'auto';
 }
 
-clips.forEach((v, k) => v.addEventListener('timeupdate', () => {
-  if (k === current && v.duration) items[k].querySelector('button').style.setProperty('--p', (v.currentTime / v.duration).toFixed(3));
-}));
+// The progress line under the current step follows the video frame by frame.
+(function progress() {
+  const v = clips[current];
+  if (v && v.duration) items[current].querySelector('button').style.setProperty('--p', (v.currentTime / v.duration).toFixed(4));
+  requestAnimationFrame(progress);
+})();
 
 function onScroll() {
   const r = track.getBoundingClientRect();
   const p = MathUtils.clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 0.9999);
   show(Math.floor(p * items.length));
-  // The laptop opens up toward you as the story starts, then turns slowly.
+  // The screen straightens up as the story starts, then turns slowly.
   const enter = MathUtils.clamp((innerHeight - r.top) / innerHeight, 0, 1);
-  laptop.style.setProperty('--rx', `${-30 + enter * 10 - tiltY * 4}deg`);
-  laptop.style.setProperty('--ry', `${-7 + p * 10 + tiltX * 6}deg`);
+  laptop.style.setProperty('--rx', `${16 - enter * 10 - tiltY * 4}deg`);
+  laptop.style.setProperty('--ry', `${-8 + p * 12 + tiltX * 6}deg`);
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
@@ -95,6 +99,25 @@ new IntersectionObserver(([e]) => {
   if (v) inView && !reduceMotion ? v.play().catch(() => {}) : v.pause();
 }).observe(track);
 onScroll();
+
+/* ───────── Customization: the same CRM set up for three businesses ───────── */
+const biz = document.getElementById('biz');
+if (biz) {
+  const tabs = [...biz.querySelectorAll('[role=tab]')], cards = [...biz.querySelectorAll('.biz-card')];
+  cards.forEach(c => {
+    const path = c.querySelector('.biz-path'), cur = +getComputedStyle(path).getPropertyValue('--cur');
+    [...path.children].forEach((li, k) => li.classList.add(k < cur ? 'done' : k === cur ? 'cur' : 'next'));
+  });
+  let at = 0, timer = null, seen = false;
+  const pick = i => {
+    at = i;
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+    cards.forEach((c, k) => c.classList.toggle('on', k === i));
+  };
+  const auto = on => { clearInterval(timer); if (on && !reduceMotion) timer = setInterval(() => pick((at + 1) % cards.length), 5000); };
+  tabs.forEach((t, k) => t.addEventListener('click', () => { pick(k); seen = true; auto(false); }));
+  new IntersectionObserver(([e]) => auto(e.isIntersecting && !seen), { threshold: 0.4 }).observe(biz);
+}
 
 /* ───────── 3D background: a soft network of nodes that drifts as you scroll ───────── */
 function webglAvailable() {

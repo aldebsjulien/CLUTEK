@@ -78,6 +78,14 @@
         },
         {
           "@type": "Question",
+          "name": "Clutek CRM peut-il être personnalisé pour notre entreprise ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, c'est tout l'intérêt. Nous ajoutons vos propres objets et champs, et configurons vos étapes, mises en page, règles, automatisations, ainsi que vos modèles de soumission et de courriel. Quand votre entreprise change, le CRM change avec elle."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Les prospects de mon site web peuvent-ils arriver directement dans le CRM ?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -136,8 +144,8 @@
   <a class="nav-logo" href="/fr/" aria-label="Accueil Clutek"><img src="/assets/brand/clutek-logo.svg" alt="Clutek" width="148" height="34"></a>
   <nav class="nav-links" aria-label="Main">
     <a href="#crm">Le CRM</a>
+    <a href="#custom">Personnalisation</a>
     <a href="#features">Fonctionnalités</a>
-    <a href="#why">Pourquoi Clutek</a>
     <a href="#faq">FAQ</a>
     <a href="/" lang="en" hreflang="en-ca">EN</a>
     <a class="btn btn-sm" href="#contact">Réserver une démo</a>
@@ -145,7 +153,7 @@
   <button class="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#crm">Le CRM</a><a href="#features">Fonctionnalités</a><a href="#why">Pourquoi Clutek</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>
+  <a href="#crm">Le CRM</a><a href="#custom">Personnalisation</a><a href="#features">Fonctionnalités</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>
 </div>
 
 <main id="main">
@@ -154,14 +162,14 @@
 <section class="hero" id="top">
   <p class="pill"><span class="dot"></span>Clutek CRM · Conçu à Montréal</p>
   <h1>Du premier clic<br>à la <span class="grad">vente conclue.</span></h1>
-  <p class="lead">Captez les prospects de votre site web, faites le suivi par courriels automatiques, envoyez soumissions et factures, et concluez vos ventes, dans un seul CRM simple.</p>
+  <p class="lead">Captez les prospects de votre site web, faites le suivi par courriels automatiques, envoyez soumissions et factures, et concluez vos ventes, dans un CRM taillé pour votre entreprise.</p>
   <div class="hero-cta">
     <a class="btn" href="#crm">Voir le CRM en action</a>
     <a class="btn btn-ghost" href="#contact">Réserver une démo</a>
   </div>
 </section>
 
-<!-- ═════════ CRM STORY: real screen recordings in a 3D laptop ═════════ -->
+<!-- ═════════ CRM STORY: real screen recordings on a 3D screen ═════════ -->
 <section class="showcase" id="crm" aria-label="Clutek CRM, étape par étape">
   <div class="sc-track" id="scTrack">
     <div class="sc-stage">
@@ -175,12 +183,10 @@
         <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>Concluez dans votre pipeline</strong><em>Passez l'occasion à « Gagnée » et voyez votre pipeline se mettre à jour.</em></span></button></li>
       </ol>
 
-      <div class="laptop-wrap" id="laptopWrap">
-        <div class="laptop" id="laptop">
-          <div class="lid">
-            <div class="bezel">
-              <div class="cam" aria-hidden="true"></div>
-              <div class="screen" id="screen">
+      <div class="display-wrap" id="laptopWrap">
+        <div class="display" id="laptop">
+          <div class="bezel">
+            <div class="screen" id="screen">
                 <video class="clip on" data-clip="dashboard" muted loop playsinline preload="auto" poster="/assets/crm/dashboard.webp" aria-label="Page d&#x27;accueil : les tâches du jour cochées une à une"><source src="/assets/crm/dashboard.mp4" type="video/mp4"></video>
                 <video class="clip" data-clip="web-lead" muted loop playsinline preload="none" poster="/assets/crm/web-lead.webp" aria-label="Un formulaire web crée un nouveau prospect"><source src="/assets/crm/web-lead.mp4" type="video/mp4"></video>
                 <video class="clip" data-clip="nurture" muted loop playsinline preload="none" poster="/assets/crm/nurture.webp" aria-label="Le prospect est ajouté à une séquence et les courriels sont envoyés"><source src="/assets/crm/nurture.mp4" type="video/mp4"></video>
@@ -188,31 +194,63 @@
                 <video class="clip" data-clip="quote" muted loop playsinline preload="none" poster="/assets/crm/quote.webp" aria-label="Ajout de produits et envoi d&#x27;une soumission par courriel"><source src="/assets/crm/quote.mp4" type="video/mp4"></video>
                 <video class="clip" data-clip="invoice" muted loop playsinline preload="none" poster="/assets/crm/invoice.webp" aria-label="Envoi de la facture par courriel"><source src="/assets/crm/invoice.mp4" type="video/mp4"></video>
                 <video class="clip" data-clip="won" muted loop playsinline preload="none" poster="/assets/crm/won.webp" aria-label="L&#x27;occasion passe à « Gagnée » dans le pipeline"><source src="/assets/crm/won.mp4" type="video/mp4"></video>
-                <div class="glare" aria-hidden="true"></div>
-              </div>
-              <div class="chin" aria-hidden="true"></div>
+              <div class="glare" aria-hidden="true"></div>
             </div>
           </div>
-          <div class="base" aria-hidden="true">
-            <div class="deck">
-              <div class="keys">
-                <div class="kr"><i style="flex:1.5" class="fr">esc</i><i style="flex:1" class="fr">F1</i><i style="flex:1" class="fr">F2</i><i style="flex:1" class="fr">F3</i><i style="flex:1" class="fr">F4</i><i style="flex:1" class="fr">F5</i><i style="flex:1" class="fr">F6</i><i style="flex:1" class="fr">F7</i><i style="flex:1" class="fr">F8</i><i style="flex:1" class="fr">F9</i><i style="flex:1" class="fr">F10</i><i style="flex:1" class="fr">F11</i><i style="flex:1" class="fr">F12</i><i style="flex:1" class="fr">⏻</i></div>
-                <div class="kr"><i style="flex:1">`</i><i style="flex:1">1</i><i style="flex:1">2</i><i style="flex:1">3</i><i style="flex:1">4</i><i style="flex:1">5</i><i style="flex:1">6</i><i style="flex:1">7</i><i style="flex:1">8</i><i style="flex:1">9</i><i style="flex:1">0</i><i style="flex:1">-</i><i style="flex:1">=</i><i style="flex:1.5">⌫</i></div>
-                <div class="kr"><i style="flex:1.5">⇥</i><i style="flex:1">Q</i><i style="flex:1">W</i><i style="flex:1">E</i><i style="flex:1">R</i><i style="flex:1">T</i><i style="flex:1">Y</i><i style="flex:1">U</i><i style="flex:1">I</i><i style="flex:1">O</i><i style="flex:1">P</i><i style="flex:1">[</i><i style="flex:1">]</i><i style="flex:1">\</i></div>
-                <div class="kr"><i style="flex:1.8">⇪</i><i style="flex:1">A</i><i style="flex:1">S</i><i style="flex:1">D</i><i style="flex:1">F</i><i style="flex:1">G</i><i style="flex:1">H</i><i style="flex:1">J</i><i style="flex:1">K</i><i style="flex:1">L</i><i style="flex:1">;</i><i style="flex:1">&#x27;</i><i style="flex:1.7">⏎</i></div>
-                <div class="kr"><i style="flex:2.3">⇧</i><i style="flex:1">Z</i><i style="flex:1">X</i><i style="flex:1">C</i><i style="flex:1">V</i><i style="flex:1">B</i><i style="flex:1">N</i><i style="flex:1">M</i><i style="flex:1">,</i><i style="flex:1">.</i><i style="flex:1">/</i><i style="flex:2.2">⇧</i></div>
-                <div class="kr"><i style="flex:1">fn</i><i style="flex:1">⌃</i><i style="flex:1">⌥</i><i style="flex:1.25">⌘</i><i style="flex:5.4"></i><i style="flex:1.25">⌘</i><i style="flex:1">⌥</i><i style="flex:1">◂</i><i style="flex:1">▴▾</i><i style="flex:1">▸</i></div>
-              </div>
-              <div class="trackpad"></div>
-            </div>
-            <div class="lip"><span></span></div>
-          </div>
-          <div class="shadow" aria-hidden="true"></div>
         </div>
       </div>
     </div>
   </div>
   <p class="note wrap">Vraies captures vidéo de Clutek CRM (interface en anglais), avec une entreprise de démonstration et des données fictives.</p>
+</section>
+
+<!-- ═════════ CUSTOMIZATION ═════════ -->
+<section class="custom" id="custom" aria-labelledby="custom-title">
+  <div class="wrap custom-wrap">
+    <div class="custom-copy">
+      <p class="eyebrow">Fait pour votre entreprise</p>
+      <h2 id="custom-title">Taillé pour votre entreprise.<br><span class="grad">Rien n'est figé.</span></h2>
+      <p class="lead">Chaque entreprise vend à sa façon. Clutek CRM est personnalisé pour chaque client : il s'adapte à votre façon de travailler, au lieu de vous imposer le processus de quelqu'un d'autre.</p>
+      <ul class="custom-list">
+        <li><strong>Vos objets et vos champs</strong>Suivez ce qui fait tourner votre entreprise : projets, expéditions, immeubles, contrats. Ajoutez les champs dont vous avez besoin.</li>
+        <li><strong>Vos étapes et votre parcours</strong>Des étapes de vente et des repères pas à pas qui suivent votre vraie façon de vendre.</li>
+        <li><strong>Vos mises en page</strong>Chaque équipe voit les champs et les boutons dont elle a besoin, rien de plus.</li>
+        <li><strong>Vos règles et automatisations</strong>Règles de validation, règles d'attribution et code sur mesure qui font rouler votre processus pour vous.</li>
+        <li><strong>Vos documents</strong>Modèles de soumission, de facture et de courriel à vos couleurs.</li>
+        <li><strong>Vos accès</strong>Les rôles et les autorisations décident qui voit et modifie quoi.</li>
+      </ul>
+      <p class="custom-end">Et quand votre entreprise change, le CRM change avec elle.</p>
+    </div>
+
+    <div class="biz" id="biz">
+      <div class="biz-tabs" role="tablist" aria-label="Exemples d'entreprises">
+        <button type="button" role="tab" aria-selected="true" data-biz="0">Logistique</button>
+        <button type="button" role="tab" aria-selected="false" data-biz="1">Construction</button>
+        <button type="button" role="tab" aria-selected="false" data-biz="2">Services professionnels</button>
+      </div>
+      <div class="biz-stage">
+        <div class="biz-card on" role="tabpanel" data-biz="0">
+          <div class="biz-head"><span class="obj">Expédition</span><h3>SHP-1042 · Montréal → Toronto</h3></div>
+          <ol class="biz-path" style="--cur:2"><li>Soumission</li><li>Réservée</li><li>En route</li><li>Livrée</li><li>Facturée</li></ol>
+          <dl class="biz-fields"><div><dt>Camions</dt><dd>3</dd></div><div><dt>Plage de collecte</dt><dd>12 janv., 8 h à 10 h</dd></div><div><dt>Matières dangereuses</dt><dd>Non</dd></div><div><dt>Chauffeur</dt><dd>M. Roy</dd></div></dl>
+          <p class="biz-rule"><b>Automatisation</b>Quand une expédition est livrée, une tâche de facturation est envoyée à la comptabilité.</p>
+        </div>
+        <div class="biz-card" role="tabpanel" data-biz="1">
+          <div class="biz-head"><span class="obj">Projet</span><h3>Rénovation d'un triplex à Rosemont</h3></div>
+          <ol class="biz-path" style="--cur:2"><li>Visite</li><li>Estimation</li><li>Permis</li><li>Travaux</li><li>Livraison</li></ol>
+          <dl class="biz-fields"><div><dt>Adresse du chantier</dt><dd>5120 Rue Molson</dd></div><div><dt>Superficie</dt><dd>2 400 pi²</dd></div><div><dt>Numéro de permis</dt><dd>2027-0418</dd></div><div><dt>Chargé de chantier</dt><dd>J. Gagnon</dd></div></dl>
+          <p class="biz-rule"><b>Règle de validation</b>Un projet ne peut pas passer à « Travaux » sans numéro de permis.</p>
+        </div>
+        <div class="biz-card" role="tabpanel" data-biz="2">
+          <div class="biz-head"><span class="obj">Mandat</span><h3>Audit annuel 2027</h3></div>
+          <ol class="biz-path" style="--cur:3"><li>Découverte</li><li>Proposition</li><li>Signé</li><li>Réalisation</li><li>Renouvellement</li></ol>
+          <dl class="biz-fields"><div><dt>Heures prévues</dt><dd>120 h</dd></div><div><dt>Heures utilisées</dt><dd>64 h</dd></div><div><dt>Associé responsable</dt><dd>A. Martin</dd></div><div><dt>Renouvellement</dt><dd>1er déc. 2027</dd></div></dl>
+          <p class="biz-rule"><b>Règle d'attribution</b>Les nouvelles demandes d'audit vont directement dans la file de l'équipe d'audit.</p>
+        </div>
+      </div>
+      <p class="biz-note">Exemples avec des données fictives. Le même CRM, configuré de trois façons.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ═════════ FEATURES ═════════ -->
@@ -260,6 +298,10 @@
     <details class="faq-item">
       <summary>Qu&#x27;est-ce que Clutek CRM ?</summary>
       <p>Clutek CRM est un CRM conçu par Clutek à Montréal pour les équipes de vente en croissance. Prospects, contacts, comptes, occasions, courriels, soumissions, tâches et calendrier sont réunis au même endroit, pour que votre équipe sache toujours quoi faire ensuite.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Clutek CRM peut-il être personnalisé pour notre entreprise ?</summary>
+      <p>Oui, c&#x27;est tout l&#x27;intérêt. Nous ajoutons vos propres objets et champs, et configurons vos étapes, mises en page, règles, automatisations, ainsi que vos modèles de soumission et de courriel. Quand votre entreprise change, le CRM change avec elle.</p>
     </details>
     <details class="faq-item">
       <summary>Les prospects de mon site web peuvent-ils arriver directement dans le CRM ?</summary>

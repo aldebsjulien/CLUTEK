@@ -1,12 +1,14 @@
 # Builds index.html and fr/index.html from src3d/head.html, src3d/body.html and the French copy in src3d/fr.py.
-# Fills in the FAQ (visible items + FAQPage JSON-LD), the laptop keyboard and
-# the CRM screen recordings. Run from the repository root: python3 src3d/assemble.py
+# Fills in the FAQ (visible items + FAQPage JSON-LD) and the CRM screen recordings. Run from the repository root: python3 src3d/assemble.py
 import html, json
 
 FAQ = [
     ("What is Clutek CRM?",
      "Clutek CRM is a CRM built by Clutek in Montreal for growing sales teams. Leads, contacts, companies, deals, emails, "
      "quotes, tasks and your calendar live in one place, so your team always knows what to do next."),
+    ("Can Clutek CRM be customized for our business?",
+     "Yes, that's the point of it. We add your own objects and fields, and set up your stages, page layouts, rules, automation, "
+     "and quote and email templates. When your business changes, the CRM changes with it."),
     ("Can leads from my website go straight into the CRM?",
      "Yes. Clutek CRM gives you a web-to-lead form for your website. Every submission creates a lead in the CRM, "
      "ready to assign, call or add to an email sequence."),
@@ -33,28 +35,6 @@ CLIPS = [  # file name, accessible label
     ("won", "Moving the deal to Closed Won in the pipeline"),
 ]
 
-def keyboard():
-    # A compact laptop layout: function row, 4 letter rows, then the bottom row with arrows.
-    # Each key is "label:width" in key units (1u = a letter key).
-    rows = [
-        "esc:1.5 F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 ⏻:1",
-        "` 1 2 3 4 5 6 7 8 9 0 - = ⌫:1.5",
-        "⇥:1.5 Q W E R T Y U I O P [ ] \\",
-        "⇪:1.8 A S D F G H J K L ; ' ⏎:1.7",
-        "⇧:2.3 Z X C V B N M , . / ⇧:2.2",
-        "fn ⌃ ⌥ ⌘:1.25 :5.4 ⌘:1.25 ⌥ ◂ ▴▾ ▸",
-    ]
-    out = []
-    for i, row in enumerate(rows):
-        keys = []
-        for k in row.split(' '):
-            label, _, w = k.rpartition(':') if ':' in k and k != ':' else (k, '', '1')
-            w = w or '1'
-            cls = ' class="fr"' if i == 0 else ''
-            keys.append(f'<i style="flex:{w}"{cls}>{html.escape(label)}</i>')
-        out.append('                <div class="kr">' + ''.join(keys) + '</div>')
-    return '              <div class="keys">\n' + '\n'.join(out) + '\n              </div>'
-
 def videos(labels):
     out = []
     for i, (name, _) in enumerate(CLIPS):
@@ -69,7 +49,7 @@ def build(head, body, faq, clip_labels, out):
                           ensure_ascii=False, indent=2).replace('\n', '\n      ')
     head = head.replace('<!--FAQ_JSON-->', faq_json)
     items = '\n'.join(f'    <details class="faq-item">\n      <summary>{html.escape(q)}</summary>\n      <p>{html.escape(a)}</p>\n    </details>' for q, a in faq)
-    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--KEYBOARD-->', keyboard()).replace('<!--VIDEOS-->', videos(clip_labels))
+    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--VIDEOS-->', videos(clip_labels))
     open(out, 'w', encoding='utf-8').write(head + body)
     print(out, len(head + body))
 
