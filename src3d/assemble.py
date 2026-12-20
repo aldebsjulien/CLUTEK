@@ -35,21 +35,21 @@ CLIPS = [  # file name, accessible label
     ("won", "Moving the deal to Closed Won in the pipeline"),
 ]
 
-def videos(labels):
+def videos(labels, folder):
     out = []
     for i, (name, _) in enumerate(CLIPS):
         label = labels[name]
         pre = 'auto' if i == 0 else 'none'
         out.append(f'                <video class="clip{" on" if i == 0 else ""}" data-clip="{name}" muted loop playsinline preload="{pre}" '
-                   f'poster="/assets/crm/{name}.webp" aria-label="{html.escape(label)}"><source src="/assets/crm/{name}.mp4" type="video/mp4"></video>')
+                   f'poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(label)}"><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>')
     return '\n'.join(out)
 
-def build(head, body, faq, clip_labels, out):
+def build(head, body, faq, clip_labels, folder, out):
     faq_json = json.dumps([{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
                           ensure_ascii=False, indent=2).replace('\n', '\n      ')
     head = head.replace('<!--FAQ_JSON-->', faq_json)
     items = '\n'.join(f'    <details class="faq-item">\n      <summary>{html.escape(q)}</summary>\n      <p>{html.escape(a)}</p>\n    </details>' for q, a in faq)
-    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--VIDEOS-->', videos(clip_labels))
+    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--VIDEOS-->', videos(clip_labels, folder))
     open(out, 'w', encoding='utf-8').write(head + body)
     print(out, len(head + body))
 
@@ -65,6 +65,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fr
 head = open('src3d/head.html', encoding='utf-8').read()
 body = open('src3d/body.html', encoding='utf-8').read()
-build(head, body, FAQ, dict(CLIPS), 'index.html')
+build(head, body, FAQ, dict(CLIPS), '', 'index.html')
 os.makedirs('fr', exist_ok=True)
-build(translate(head, fr.HEAD, 'head.html'), translate(body, fr.BODY, 'body.html'), fr.FAQ, fr.CLIP_LABELS, 'fr/index.html')
+build(translate(head, fr.HEAD, 'head.html'), translate(body, fr.BODY, 'body.html'), fr.FAQ, fr.CLIP_LABELS, 'fr/', 'fr/index.html')  # French clips: the CRM in French

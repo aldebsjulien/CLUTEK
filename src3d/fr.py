@@ -60,7 +60,7 @@ BODY = [
     ('<strong>Close it in your pipeline</strong><em>Move the deal to Closed Won and watch your pipeline update.</em>',
      '<strong>Concluez dans votre pipeline</strong><em>Passez l\'occasion à « Gagnée » et voyez votre pipeline se mettre à jour.</em>'),
     ('Real screen recordings of Clutek CRM, shown with a demo company and made-up data.',
-     'Vraies captures vidéo de Clutek CRM (interface en anglais), avec une entreprise de démonstration et des données fictives.'),
+     'Vraies captures vidéo de Clutek CRM, avec une entreprise de démonstration et des données fictives.'),
     ('<p class="eyebrow">Made for your business</p>', '<p class="eyebrow">Fait pour votre entreprise</p>'),
     ('<h2 id="custom-title">Shaped around your business.<br><span class="grad">Not set in stone.</span></h2>',
      '<h2 id="custom-title">Taillé pour votre entreprise.<br><span class="grad">Rien n\'est figé.</span></h2>'),
