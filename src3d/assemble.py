@@ -1,0 +1,70 @@
+# Builds index.html and fr/index.html from src3d/head.html, src3d/body.html and the French copy in src3d/fr.py.
+# Fills in the FAQ (visible items + FAQPage JSON-LD) and the CRM screen recordings. Run from the repository root: python3 src3d/assemble.py
+import html, json
+
+FAQ = [
+    ("What is Clutek CRM?",
+     "Clutek CRM is a CRM built by Clutek for growing sales teams. Leads, contacts, companies, deals, emails, "
+     "quotes, tasks and your calendar live in one place, so your team always knows what to do next."),
+    ("Can Clutek CRM be customized for our business?",
+     "Yes, that's the point of it. We set up the data you track, your sales stages, your screens, your rules and automation, "
+     "and your quote and email templates. When your business changes, the CRM changes with it."),
+    ("Can leads from my website go straight into the CRM?",
+     "Yes. Clutek CRM gives you a contact form to put on your website. Every submission creates a lead in the CRM, "
+     "ready to assign, call or add to a drip campaign."),
+    ("Can it run drip email campaigns automatically?",
+     "Yes. Drip campaigns send a series of emails and reminders on the schedule you choose, from your own email domain. "
+     "Every email is saved on the lead, and you can pause or stop a campaign at any time."),
+    ("Can I send quotes and invoices from the CRM?",
+     "Yes. Add products from your price list to a deal, create a quote and email it as a branded PDF. "
+     "When the client accepts, send the invoice the same way from the same deal."),
+    ("Can you move our data from another CRM or from spreadsheets?",
+     "Yes. We can import any set of data, not just contacts, companies and deals: products, projects, orders, assets, history or anything else you track. We check the result with you before you go live."),
+    ("How do I get started?",
+     "Book a demo with the form below or write to hello@clutek.ca. We reply within 24 hours and show you the CRM "
+     "with your own sales process."),
+]
+
+CLIPS = [  # file name, accessible label
+    ("dashboard", "Home page: ticking off today's tasks"),
+    ("web-lead", "A website form creates a new lead"),
+    ("nurture", "The lead is added to a drip campaign and the emails are sent"),
+    ("convert", "Turning the lead into a deal"),
+    ("quote", "Adding products and emailing a quote"),
+    ("invoice", "Emailing the invoice"),
+    ("won", "Marking the deal as won in the pipeline"),
+]
+
+def videos(labels, folder):
+    out = []
+    for i, (name, _) in enumerate(CLIPS):
+        label = labels[name]
+        pre = 'auto' if i == 0 else 'none'
+        out.append(f'                <video class="clip{" on" if i == 0 else ""}" data-clip="{name}" muted playsinline preload="{pre}" '
+                   f'poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(label)}"><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>')
+    return '\n'.join(out)
+
+def build(head, body, faq, clip_labels, folder, out):
+    faq_json = json.dumps([{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
+                          ensure_ascii=False, indent=2).replace('\n', '\n      ')
+    head = head.replace('<!--FAQ_JSON-->', faq_json)
+    items = '\n'.join(f'    <details class="faq-item">\n      <summary>{html.escape(q)}</summary>\n      <p>{html.escape(a)}</p>\n    </details>' for q, a in faq)
+    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--VIDEOS-->', videos(clip_labels, folder))
+    open(out, 'w', encoding='utf-8').write(head + body)
+    print(out, len(head + body))
+
+def translate(text, pairs, what):
+    for en, fr in pairs:
+        if en not in text:
+            raise SystemExit(f'French copy is out of date: not found in {what}: {en[:70]!r}')
+        text = text.replace(en, fr)
+    return text
+
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fr
+head = open('src3d/head.html', encoding='utf-8').read()
+body = open('src3d/body.html', encoding='utf-8').read()
+build(head, body, FAQ, dict(CLIPS), '', 'index.html')
+os.makedirs('fr', exist_ok=True)
+build(translate(head, fr.HEAD, 'head.html'), translate(body, fr.BODY, 'body.html'), fr.FAQ, fr.CLIP_LABELS, 'fr/', 'fr/index.html')  # French clips: the CRM in French

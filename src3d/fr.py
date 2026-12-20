@@ -1,0 +1,190 @@
+# French copy of the homepage: (English, French) pairs applied to head.html and body.html.
+# assemble.py fails if an English string is missing, so the two versions stay in sync.
+HEAD = [
+    ('<html lang="en">', '<html lang="fr">'),
+    ('<title>Clutek CRM | From website lead to closed deal, in one CRM</title>', '<title>Clutek CRM | Du prospect web à la vente conclue, dans un seul CRM</title>'),
+    ('content="Clutek CRM brings website leads, drip campaigns, deals, quotes and invoices into one simple CRM. Shaped around your business, set up with you in English or French."',
+     'content="Clutek CRM réunit les prospects de votre site web, les campagnes de courriels automatisés, les affaires, les soumissions et les factures dans un seul CRM simple. Adapté à votre entreprise, configuré avec vous en français ou en anglais."'),
+    ('<link rel="canonical" href="https://clutek.ca/">', '<link rel="canonical" href="https://clutek.ca/fr/">'),
+    ('<meta property="og:url" content="https://clutek.ca/">', '<meta property="og:url" content="https://clutek.ca/fr/">'),
+    ('<meta property="og:title" content="Clutek CRM: from website lead to closed deal">', '<meta property="og:title" content="Clutek CRM : du prospect web à la vente conclue">'),
+    ('<meta property="og:description" content="Website leads, drip campaigns, deals, quotes and invoices in one simple CRM, shaped around your business.">',
+     '<meta property="og:description" content="Prospects web, campagnes de courriels automatisés, affaires, soumissions et factures dans un seul CRM simple, adapté à votre entreprise.">'),
+    ('<meta property="og:locale" content="en_CA">\n<meta property="og:locale:alternate" content="fr_CA">', '<meta property="og:locale" content="fr_CA">\n<meta property="og:locale:alternate" content="en_CA">'),
+    ('<meta name="twitter:title" content="Clutek CRM: from website lead to closed deal">', '<meta name="twitter:title" content="Clutek CRM : du prospect web à la vente conclue">'),
+    ('<meta name="twitter:description" content="Website leads, drip campaigns, deals, quotes and invoices in one simple CRM, shaped around your business.">',
+     '<meta name="twitter:description" content="Prospects web, campagnes de courriels automatisés, affaires, soumissions et factures dans un seul CRM simple, adapté à votre entreprise.">'),
+    ('"slogan": "Always a Clu ahead",', '"slogan": "Toujours un Clu d\'avance",'),
+    ('"description": "A CRM for growing sales teams: website forms, drip email campaigns, leads, companies, deals and a pipeline board, products and prices, quotes and invoices as PDFs, tasks and calendar.",',
+     '"description": "Un CRM pour les équipes de vente en croissance : formulaires de site web, campagnes de courriels automatisés, prospects, entreprises, affaires et tableau du pipeline, produits et prix, soumissions et factures en PDF, tâches et calendrier.",'),
+    ('"inLanguage": ["en-CA", "fr-CA"]', '"inLanguage": "fr-CA"'),
+]
+
+BODY = [
+    ('<a class="skip" href="#main">Skip to content</a>', '<a class="skip" href="#main">Aller au contenu</a>'),
+    ('<a class="nav-logo" href="/" aria-label="Clutek home">', '<a class="nav-logo" href="/fr/" aria-label="Accueil Clutek">'),
+    ('''    <a href="#crm">The CRM</a>
+    <a href="#custom">Customization</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="/fr/" lang="fr" hreflang="fr-ca">FR</a>
+    <a class="btn btn-sm" href="#contact">Book a demo</a>''',
+     '''    <a href="#crm">Le CRM</a>
+    <a href="#custom">Personnalisation</a>
+    <a href="#features">Fonctionnalités</a>
+    <a href="#faq">FAQ</a>
+    <a href="/" lang="en" hreflang="en-ca">EN</a>
+    <a class="btn btn-sm" href="#contact">Réserver une démo</a>'''),
+    ('aria-label="Open menu"', 'aria-label="Ouvrir le menu"'),
+    ('<a href="#crm">The CRM</a><a href="#custom">Customization</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>',
+     '<a href="#crm">Le CRM</a><a href="#custom">Personnalisation</a><a href="#features">Fonctionnalités</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>'),
+    ('Clutek CRM · Made for your business', 'Clutek CRM · Fait pour votre entreprise'),
+    ('<h1>From first click<br>to <span class="grad">closed deal.</span></h1>', '<h1>Du premier clic<br>à la <span class="grad">vente conclue.</span></h1>'),
+    ('Capture leads from your website, nurture them with drip campaigns, send quotes and invoices, and close deals, in one CRM shaped around your business.',
+     'Captez les prospects de votre site web, nourrissez-les avec des campagnes de courriels automatisés, envoyez soumissions et factures, et concluez vos ventes, dans un CRM taillé pour votre entreprise.'),
+    ('<a class="btn" href="#crm">See it in action</a>', '<a class="btn" href="#crm">Voir le CRM en action</a>'),
+    ('<a class="btn btn-ghost" href="#contact">Book a demo</a>', '<a class="btn btn-ghost" href="#contact">Réserver une démo</a>'),
+    ('aria-label="Clutek CRM, step by step"', 'aria-label="Clutek CRM, étape par étape"'),
+    ("<strong>Start your day with a plan</strong><em>Your pipeline, today's to-dos and what needs attention, on one home page. Tick tasks off as you go.</em>",
+     "<strong>Commencez la journée avec un plan</strong><em>Votre pipeline, vos tâches du jour et ce qui demande votre attention, sur une seule page d'accueil. Cochez vos tâches au fil de la journée.</em>"),
+    ('<strong>Website visitors become leads</strong><em>Someone fills in the form on your website and a new lead appears in the CRM, ready to work.</em>',
+     '<strong>Vos visiteurs deviennent des prospects</strong><em>Quelqu\'un remplit le formulaire de votre site et un nouveau prospect apparaît dans le CRM, prêt à être traité.</em>'),
+    ('<strong>Drip campaigns, sent for you</strong><em>Add the lead to a drip campaign. The CRM sends each email on schedule and logs it on the lead.</em>',
+     '<strong>Des campagnes de courriels envoyées pour vous</strong><em>Ajoutez le prospect à une campagne de courriels automatisés. Le CRM envoie chaque courriel au bon moment et le consigne sur le prospect.</em>'),
+    ('<strong>Turn the lead into a deal</strong><em>When the lead is ready, one click creates the company, the contact and the deal.</em>',
+     '<strong>Du prospect à l\'affaire</strong><em>Quand le prospect est prêt, un clic crée l\'entreprise, le contact et l\'affaire.</em>'),
+    ('<strong>Quote with your own products</strong><em>Pick products from your price list, create the quote and email it as a branded PDF.</em>',
+     '<strong>Une soumission avec vos produits</strong><em>Choisissez vos produits dans votre liste de prix, créez la soumission et envoyez-la en PDF à vos couleurs.</em>'),
+    ('<strong>Send the invoice</strong><em>Once the quote is accepted, send the invoice PDF from the same deal.</em>',
+     '<strong>Envoyez la facture</strong><em>Une fois la soumission acceptée, envoyez la facture en PDF depuis la même affaire.</em>'),
+    ('<strong>Close it in your pipeline</strong><em>Mark the deal as won and watch your pipeline update.</em>',
+     '<strong>Concluez dans votre pipeline</strong><em>Marquez l\'affaire comme gagnée et voyez votre pipeline se mettre à jour.</em>'),
+    ('Real screen recordings of Clutek CRM, shown with a demo company and made-up data.',
+     'Vraies captures vidéo de Clutek CRM, avec une entreprise de démonstration et des données fictives.'),
+    ('<p class="eyebrow">Made for your business</p>', '<p class="eyebrow">Fait pour votre entreprise</p>'),
+    ('<h2 id="custom-title">Shaped around your business.<br><span class="grad">Not set in stone.</span></h2>',
+     '<h2 id="custom-title">Taillé pour votre entreprise.<br><span class="grad">Rien n\'est figé.</span></h2>'),
+    ("<p class=\"lead\">Every business sells differently. Clutek CRM is customized for each client, so it fits the way you work instead of forcing you into someone else's process.</p>",
+     "<p class=\"lead\">Chaque entreprise vend à sa façon. Clutek CRM est personnalisé pour chaque client : il s'adapte à votre façon de travailler, au lieu de vous imposer le processus de quelqu'un d'autre.</p>"),
+    ('<li><strong>Your own data</strong>Track what your business runs on: projects, shipments, properties, contracts, with the details you need.</li>',
+     '<li><strong>Vos propres données</strong>Suivez ce qui fait tourner votre entreprise : projets, expéditions, immeubles, contrats, avec les détails dont vous avez besoin.</li>'),
+    ('<li><strong>Your sales stages</strong>Stages and step-by-step guidance that match how you really sell.</li>',
+     '<li><strong>Vos étapes de vente</strong>Des étapes et des repères pas à pas qui suivent votre vraie façon de vendre.</li>'),
+    ('<li><strong>Your screens</strong>Each team sees the information and buttons it needs, and nothing else.</li>',
+     '<li><strong>Vos écrans</strong>Chaque équipe voit l\'information et les boutons dont elle a besoin, rien de plus.</li>'),
+    ('<li><strong>Your rules and automation</strong>Checks that keep your data clean, new leads sent to the right person, and automation that runs your process for you.</li>',
+     '<li><strong>Vos règles et automatisations</strong>Des contrôles qui gardent vos données propres, des nouveaux prospects envoyés à la bonne personne et des automatisations qui font rouler votre processus pour vous.</li>'),
+    ('<li><strong>Your documents</strong>Quote, invoice and email templates in your brand.</li>',
+     '<li><strong>Vos documents</strong>Modèles de soumission, de facture et de courriel à vos couleurs.</li>'),
+    ('<li><strong>Your access</strong>Roles and permissions decide who sees and edits what.</li>',
+     '<li><strong>Vos accès</strong>Les rôles et les autorisations décident qui voit et modifie quoi.</li>'),
+    ('<p class="custom-end">And when your business changes, the CRM changes with it.</p>',
+     '<p class="custom-end">Et quand votre entreprise change, le CRM change avec elle.</p>'),
+    ('aria-label="Example businesses"', 'aria-label="Exemples d\'entreprises"'),
+    ('data-biz="0">Logistics</button>', 'data-biz="0">Logistique</button>'),
+    ('data-biz="2">Professional services</button>', 'data-biz="2">Services professionnels</button>'),
+    ('<span class="obj">Shipment</span>', '<span class="obj">Expédition</span>'),
+    ('<li>Quote</li><li>Booked</li><li>In transit</li><li>Delivered</li><li>Invoiced</li>', '<li>Soumission</li><li>Réservée</li><li>En route</li><li>Livrée</li><li>Facturée</li>'),
+    ('<dt>Trucks</dt>', '<dt>Camions</dt>'), ('<dt>Pickup window</dt><dd>Jan 12, 8 to 10 AM</dd>', '<dt>Plage de collecte</dt><dd>12 janv., 8 h à 10 h</dd>'),
+    ('<dt>Hazardous goods</dt><dd>No</dd>', '<dt>Matières dangereuses</dt><dd>Non</dd>'), ('<dt>Driver</dt>', '<dt>Chauffeur</dt>'),
+    ('<b>Automation</b>When a shipment is delivered, an invoicing task goes to accounting.', '<b>Automatisation</b>Quand une expédition est livrée, une tâche de facturation est envoyée à la comptabilité.'),
+    ('<span class="obj">Project</span><h3>Rosemont triplex renovation</h3>', '<span class="obj">Projet</span><h3>Rénovation d\'un triplex à Rosemont</h3>'),
+    ('<li>Site visit</li><li>Estimate</li><li>Permit</li><li>Build</li><li>Handover</li>', '<li>Visite</li><li>Estimation</li><li>Permis</li><li>Travaux</li><li>Livraison</li>'),
+    ('<dt>Site address</dt>', '<dt>Adresse du chantier</dt>'), ('<dt>Area</dt><dd>2,400 sq ft</dd>', '<dt>Superficie</dt><dd>2 400 pi²</dd>'),
+    ('<dt>Permit number</dt>', '<dt>Numéro de permis</dt>'), ('<dt>Site lead</dt>', '<dt>Chargé de chantier</dt>'),
+    ("<b>Rule</b>A project can't move to Build without a permit number.", "<b>Règle</b>Un projet ne peut pas passer à « Travaux » sans numéro de permis."),
+    ('<span class="obj">Engagement</span><h3>Annual audit 2027</h3>', '<span class="obj">Mandat</span><h3>Audit annuel 2027</h3>'),
+    ('<li>Discovery</li><li>Proposal</li><li>Signed</li><li>Delivery</li><li>Renewal</li>', '<li>Découverte</li><li>Proposition</li><li>Signé</li><li>Réalisation</li><li>Renouvellement</li>'),
+    ('<dt>Retainer hours</dt>', '<dt>Heures prévues</dt>'), ('<dt>Hours used</dt>', '<dt>Heures utilisées</dt>'),
+    ('<dt>Partner in charge</dt>', '<dt>Associé responsable</dt>'), ('<dt>Renewal date</dt><dd>Dec 1, 2027</dd>', '<dt>Renouvellement</dt><dd>1er déc. 2027</dd>'),
+    ("<b>Routing</b>New audit requests go straight to the audit team.", "<b>Acheminement</b>Les nouvelles demandes d'audit vont directement à l'équipe d'audit."),
+    ('Examples with made-up data. Same CRM, set up three different ways.', 'Exemples avec des données fictives. Le même CRM, configuré de trois façons.'),
+    ('<p class="eyebrow">And a lot more</p>', '<p class="eyebrow">Et bien plus</p>'),
+    ('<h2 id="caps-title">Everything your team needs.<br><span class="grad">Nothing it doesn\'t.</span></h2>',
+     '<h2 id="caps-title">Tout ce dont votre équipe a besoin.<br><span class="grad">Rien de superflu.</span></h2>'),
+    ('<h3>Pipeline board</h3><p>See every deal by stage, with totals that update as deals move.</p>', '<h3>Tableau du pipeline</h3><p>Chaque affaire par étape, avec des totaux qui se mettent à jour quand elles avancent.</p>'),
+    ('<h3>Email built in</h3><p>Write, send and save emails from any lead, contact or deal, with templates and your signature.</p>', '<h3>Courriel intégré</h3><p>Rédigez, envoyez et enregistrez vos courriels depuis un prospect, un contact ou une affaire, avec modèles et signature.</p>'),
+    ('<h3>Drip campaigns</h3><p>Automatic emails, calls and reminders on the schedule you set.</p>', '<h3>Campagnes de courriels automatisés</h3><p>Courriels, appels et rappels automatiques, selon l\'horaire que vous choisissez.</p>'),
+    ('<h3>Products and prices</h3><p>Your products and prices, ready to add to any deal or quote.</p>', '<h3>Produits et prix</h3><p>Vos produits et vos prix, prêts à ajouter à une affaire ou une soumission.</p>'),
+    ('<h3>Tasks and calendar</h3><p>To-dos, meetings and reminders, linked to the right lead or deal.</p>', '<h3>Tâches et calendrier</h3><p>Tâches, rencontres et rappels, liés au bon prospect ou à la bonne affaire.</p>'),
+    ('<h3>Search everything</h3><p>One search box finds leads, contacts, companies and deals as you type.</p>', '<h3>Recherche globale</h3><p>Une seule barre de recherche trouve prospects, contacts, entreprises et affaires pendant que vous tapez.</p>'),
+    ('<h3>Reports and dashboards</h3><p>Know your numbers, and get reports by email on your schedule.</p>', '<h3>Rapports et tableaux de bord</h3><p>Suivez vos chiffres et recevez vos rapports par courriel, à l\'horaire voulu.</p>'),
+    ('<h3>Undo and restore</h3><p>Deleted something by mistake? Restore it in a click.</p>', '<h3>Annuler et restaurer</h3><p>Supprimé par erreur ? Restaurez-le en un clic.</p>'),
+    ('<p class="eyebrow">Why Clutek</p>', '<p class="eyebrow">Pourquoi Clutek</p>'),
+    ('<h2 id="why-title">A CRM that fits how you sell.</h2>', '<h2 id="why-title">Un CRM adapté à votre façon de vendre.</h2>'),
+    ('<h3>Set up around your process</h3><p>We configure your stages, fields, email templates and quote templates with you, so the CRM matches how your team already works.</p>',
+     '<h3>Configuré selon vos processus</h3><p>Nous configurons avec vous vos étapes, vos champs, vos modèles de courriels et de soumissions, pour que le CRM suive la façon de travailler de votre équipe.</p>'),
+    ('<h3>Bring your data with you</h3><p>We import any data you have, not just contacts, companies and deals: products, projects, orders, assets or anything else you track, from spreadsheets or the CRM you use today.</p>',
+     '<h3>Vos données vous suivent</h3><p>Nous importons toutes vos données, pas seulement les contacts, entreprises et affaires : produits, projets, commandes, équipements ou tout ce que vous suivez, depuis vos tableurs ou votre CRM actuel.</p>'),
+    ('<h3>Talk to the people who build it</h3><p>A local team in Montreal, in English or French, that knows the product inside out.</p>',
+     '<h3>Parlez à ceux qui le conçoivent</h3><p>Une équipe locale à Montréal, en français ou en anglais, qui connaît le produit sur le bout des doigts.</p>'),
+    ('<h3>Demo</h3><p>We show you the CRM with your own sales process.</p>', '<h3>Démo</h3><p>Nous vous présentons le CRM avec votre propre processus de vente.</p>'),
+    ('<h3>Setup</h3><p>We configure it for your team and connect your website form.</p>', '<h3>Configuration</h3><p>Nous le configurons pour votre équipe et branchons le formulaire de votre site.</p>'),
+    ('<h3>Import</h3><p>We move your data in and check it with you.</p>', '<h3>Importation</h3><p>Nous importons vos données et les validons avec vous.</p>'),
+    ('<h3>Go live</h3><p>We train your team and stay with you after launch.</p>', '<h3>Mise en service</h3><p>Nous formons votre équipe et restons à vos côtés après le lancement.</p>'),
+    ('<h2 id="faq-title">Common questions</h2>', '<h2 id="faq-title">Questions fréquentes</h2>'),
+    ('<p class="eyebrow">Get in touch</p>', '<p class="eyebrow">Nous joindre</p>'),
+    ('<h2 id="contact-title">See Clutek CRM<br><span class="grad">with your own data.</span></h2>', '<h2 id="contact-title">Découvrez Clutek CRM<br><span class="grad">avec vos propres données.</span></h2>'),
+    ("<p>Book a demo and we'll walk you through the CRM using your own sales process. We reply within 24 hours. No pitch, no pressure.</p>",
+     "<p>Réservez une démo : nous vous présentons le CRM avec votre propre processus de vente. Réponse en moins de 24 heures. Sans pression.</p>"),
+    ('<li><span>Email</span>', '<li><span>Courriel</span>'),
+    ('<li><span>Languages</span>English · Français</li>', '<li><span>Langues</span>Français · English</li>'),
+    ('<label for="hp_website">Leave this field empty</label>', '<label for="hp_website">Laissez ce champ vide</label>'),
+    ('<label>First name<input', '<label>Prénom<input'), ('placeholder="John"', 'placeholder="Jean"'),
+    ('<label>Last name<input', '<label>Nom<input'), ('placeholder="Smith"', 'placeholder="Tremblay"'),
+    ('<label>Work email<input', '<label>Courriel professionnel<input'), ('placeholder="john@company.com"', 'placeholder="jean@entreprise.com"'),
+    ('<label>Company<input', '<label>Entreprise<input'), ('placeholder="Acme Corp"', 'placeholder="Acme inc."'),
+    ('<label>Phone (optional)<input', '<label>Téléphone (facultatif)<input'),
+    ('<label>Tell us about your team<textarea', '<label>Parlez-nous de votre équipe<textarea'),
+    ('placeholder="How many people sell, and what you use today..."', 'placeholder="Combien de personnes vendent, et ce que vous utilisez aujourd\'hui..."'),
+    ('Book my demo →', 'Réserver ma démo →'),
+    ("Sorry, your message didn't go through. Please try again, or email us at", "Désolé, votre message n'a pas été envoyé. Réessayez, ou écrivez-nous à"),
+    ('Your information is sent directly and securely to our CRM.', 'Vos informations sont envoyées directement et de façon sécurisée à notre CRM.'),
+    ('<span>Always a Clu ahead.</span>', '<span>Toujours un Clu d\'avance.</span>'),
+    ('''      <a href="#crm">The CRM</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="/fr/" lang="fr">Français</a>''',
+     '''      <a href="#crm">Le CRM</a>
+      <a href="#features">Fonctionnalités</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Nous joindre</a>
+      <a href="/" lang="en">English</a>'''),
+    ('<h3>Thanks, we got it.</h3>', '<h3>Merci, c\'est bien reçu.</h3>'),
+    ("<p>We'll reach out within 24 hours to book your demo.</p>", '<p>Nous vous contacterons dans les 24 heures pour planifier votre démo.</p>'),
+    ('<button class="btn" id="thanksClose">Back to the site</button>', '<button class="btn" id="thanksClose">Retour au site</button>'),
+]
+
+FAQ = [
+    ("Qu'est-ce que Clutek CRM ?",
+     "Clutek CRM est un CRM conçu par Clutek pour les équipes de vente en croissance. Prospects, contacts, entreprises, affaires, "
+     "courriels, soumissions, tâches et calendrier sont réunis au même endroit, pour que votre équipe sache toujours quoi faire ensuite."),
+    ("Clutek CRM peut-il être personnalisé pour notre entreprise ?",
+     "Oui, c'est tout l'intérêt. Nous configurons les données que vous suivez, vos étapes de vente, vos écrans, vos règles, "
+     "automatisations, ainsi que vos modèles de soumission et de courriel. Quand votre entreprise change, le CRM change avec elle."),
+    ("Les prospects de mon site web peuvent-ils arriver directement dans le CRM ?",
+     "Oui. Clutek CRM vous fournit un formulaire de contact à placer sur votre site. Chaque envoi crée un prospect dans le CRM, "
+     "prêt à être assigné, appelé ou ajouté à une campagne de courriels automatisés."),
+    ("Peut-il gérer des campagnes de courriels automatisés ?",
+     "Oui. Les campagnes envoient une série de courriels et de rappels selon l'horaire que vous choisissez, depuis votre propre domaine. "
+     "Chaque courriel est consigné sur le prospect, et vous pouvez mettre une campagne en pause ou l'arrêter à tout moment."),
+    ("Puis-je envoyer des soumissions et des factures depuis le CRM ?",
+     "Oui. Ajoutez des produits de votre liste de prix à une affaire, créez la soumission et envoyez-la en PDF à vos couleurs. "
+     "Quand le client l'accepte, envoyez la facture de la même façon, depuis la même affaire."),
+    ("Pouvez-vous importer nos données d'un autre CRM ou de tableurs ?",
+     "Oui. Nous pouvons importer n'importe quel ensemble de données, pas seulement les contacts, entreprises et affaires : produits, projets, commandes, équipements, historique ou tout ce que vous suivez. Nous validons le résultat avec vous avant la mise en service."),
+    ("Comment commencer ?",
+     "Réservez une démo avec le formulaire ci-dessous ou écrivez à hello@clutek.ca. Nous répondons en moins de 24 heures et vous "
+     "présentons le CRM avec votre propre processus de vente."),
+]
+
+CLIP_LABELS = {
+    "dashboard": "Page d'accueil : les tâches du jour cochées une à une",
+    "web-lead": "Un formulaire web crée un nouveau prospect",
+    "nurture": "Le prospect est ajouté à une campagne automatisée et les courriels sont envoyés",
+    "convert": "Le prospect devient une affaire",
+    "quote": "Ajout de produits et envoi d'une soumission par courriel",
+    "invoice": "Envoi de la facture par courriel",
+    "won": "L'affaire est marquée comme gagnée dans le pipeline",
+}

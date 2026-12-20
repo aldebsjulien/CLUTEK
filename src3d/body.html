@@ -1,0 +1,224 @@
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="/" aria-label="Clutek home"><img src="/assets/brand/clutek-logo.svg" alt="Clutek" width="148" height="34"></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#crm">The CRM</a>
+    <a href="#custom">Customization</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="/fr/" lang="fr" hreflang="fr-ca">FR</a>
+    <a class="btn btn-sm" href="#contact">Book a demo</a>
+  </nav>
+  <button class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+</header>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#crm">The CRM</a><a href="#custom">Customization</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>
+</div>
+
+<main id="main">
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="top">
+  <p class="pill"><span class="dot"></span>Clutek CRM · Made for your business</p>
+  <h1>From first click<br>to <span class="grad">closed deal.</span></h1>
+  <p class="lead">Capture leads from your website, nurture them with drip campaigns, send quotes and invoices, and close deals, in one CRM shaped around your business.</p>
+  <div class="hero-cta">
+    <a class="btn" href="#crm">See it in action</a>
+    <a class="btn btn-ghost" href="#contact">Book a demo</a>
+  </div>
+</section>
+
+<!-- ═════════ CRM STORY: real screen recordings on a 3D screen ═════════ -->
+<section class="showcase" id="crm" aria-label="Clutek CRM, step by step">
+  <div class="sc-track" id="scTrack">
+    <div class="sc-stage">
+      <ol class="sc-list" id="scList">
+        <li data-clip="dashboard"><button type="button"><span class="num">01</span><span><strong>Start your day with a plan</strong><em>Your pipeline, today's to-dos and what needs attention, on one home page. Tick tasks off as you go.</em></span></button></li>
+        <li data-clip="web-lead"><button type="button"><span class="num">02</span><span><strong>Website visitors become leads</strong><em>Someone fills in the form on your website and a new lead appears in the CRM, ready to work.</em></span></button></li>
+        <li data-clip="nurture"><button type="button"><span class="num">03</span><span><strong>Drip campaigns, sent for you</strong><em>Add the lead to a drip campaign. The CRM sends each email on schedule and logs it on the lead.</em></span></button></li>
+        <li data-clip="convert"><button type="button"><span class="num">04</span><span><strong>Turn the lead into a deal</strong><em>When the lead is ready, one click creates the company, the contact and the deal.</em></span></button></li>
+        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Quote with your own products</strong><em>Pick products from your price list, create the quote and email it as a branded PDF.</em></span></button></li>
+        <li data-clip="invoice"><button type="button"><span class="num">06</span><span><strong>Send the invoice</strong><em>Once the quote is accepted, send the invoice PDF from the same deal.</em></span></button></li>
+        <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>Close it in your pipeline</strong><em>Mark the deal as won and watch your pipeline update.</em></span></button></li>
+      </ol>
+
+      <div class="display-wrap" id="laptopWrap">
+        <div class="display" id="laptop">
+          <div class="bezel">
+            <div class="screen" id="screen">
+<!--VIDEOS-->
+              <div class="glare" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note wrap">Real screen recordings of Clutek CRM, shown with a demo company and made-up data.</p>
+</section>
+
+<!-- ═════════ CUSTOMIZATION ═════════ -->
+<section class="custom" id="custom" aria-labelledby="custom-title">
+  <div class="wrap custom-wrap">
+    <div class="custom-copy">
+      <p class="eyebrow">Made for your business</p>
+      <h2 id="custom-title">Shaped around your business.<br><span class="grad">Not set in stone.</span></h2>
+      <p class="lead">Every business sells differently. Clutek CRM is customized for each client, so it fits the way you work instead of forcing you into someone else's process.</p>
+      <ul class="custom-list">
+        <li><strong>Your own data</strong>Track what your business runs on: projects, shipments, properties, contracts, with the details you need.</li>
+        <li><strong>Your sales stages</strong>Stages and step-by-step guidance that match how you really sell.</li>
+        <li><strong>Your screens</strong>Each team sees the information and buttons it needs, and nothing else.</li>
+        <li><strong>Your rules and automation</strong>Checks that keep your data clean, new leads sent to the right person, and automation that runs your process for you.</li>
+        <li><strong>Your documents</strong>Quote, invoice and email templates in your brand.</li>
+        <li><strong>Your access</strong>Roles and permissions decide who sees and edits what.</li>
+      </ul>
+      <p class="custom-end">And when your business changes, the CRM changes with it.</p>
+    </div>
+
+    <div class="biz" id="biz">
+      <div class="biz-tabs" role="tablist" aria-label="Example businesses">
+        <button type="button" role="tab" aria-selected="true" data-biz="0">Logistics</button>
+        <button type="button" role="tab" aria-selected="false" data-biz="1">Construction</button>
+        <button type="button" role="tab" aria-selected="false" data-biz="2">Professional services</button>
+      </div>
+      <div class="biz-stage">
+        <div class="biz-card on" role="tabpanel" data-biz="0">
+          <div class="biz-head"><span class="obj">Shipment</span><h3>SHP-1042 · Montréal → Toronto</h3></div>
+          <ol class="biz-path" style="--cur:2"><li>Quote</li><li>Booked</li><li>In transit</li><li>Delivered</li><li>Invoiced</li></ol>
+          <dl class="biz-fields"><div><dt>Trucks</dt><dd>3</dd></div><div><dt>Pickup window</dt><dd>Jan 12, 8 to 10 AM</dd></div><div><dt>Hazardous goods</dt><dd>No</dd></div><div><dt>Driver</dt><dd>M. Roy</dd></div></dl>
+          <p class="biz-rule"><b>Automation</b>When a shipment is delivered, an invoicing task goes to accounting.</p>
+        </div>
+        <div class="biz-card" role="tabpanel" data-biz="1">
+          <div class="biz-head"><span class="obj">Project</span><h3>Rosemont triplex renovation</h3></div>
+          <ol class="biz-path" style="--cur:2"><li>Site visit</li><li>Estimate</li><li>Permit</li><li>Build</li><li>Handover</li></ol>
+          <dl class="biz-fields"><div><dt>Site address</dt><dd>5120 Rue Molson</dd></div><div><dt>Area</dt><dd>2,400 sq ft</dd></div><div><dt>Permit number</dt><dd>2027-0418</dd></div><div><dt>Site lead</dt><dd>J. Gagnon</dd></div></dl>
+          <p class="biz-rule"><b>Rule</b>A project can't move to Build without a permit number.</p>
+        </div>
+        <div class="biz-card" role="tabpanel" data-biz="2">
+          <div class="biz-head"><span class="obj">Engagement</span><h3>Annual audit 2027</h3></div>
+          <ol class="biz-path" style="--cur:3"><li>Discovery</li><li>Proposal</li><li>Signed</li><li>Delivery</li><li>Renewal</li></ol>
+          <dl class="biz-fields"><div><dt>Retainer hours</dt><dd>120 h</dd></div><div><dt>Hours used</dt><dd>64 h</dd></div><div><dt>Partner in charge</dt><dd>A. Martin</dd></div><div><dt>Renewal date</dt><dd>Dec 1, 2027</dd></div></dl>
+          <p class="biz-rule"><b>Routing</b>New audit requests go straight to the audit team.</p>
+        </div>
+      </div>
+      <p class="biz-note">Examples with made-up data. Same CRM, set up three different ways.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FEATURES ═════════ -->
+<section class="caps" id="features" aria-labelledby="caps-title">
+  <div class="wrap">
+    <p class="eyebrow">And a lot more</p>
+    <h2 id="caps-title">Everything your team needs.<br><span class="grad">Nothing it doesn't.</span></h2>
+    <div class="cap-grid">
+      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span><h3>Pipeline board</h3><p>See every deal by stage, with totals that update as deals move.</p></div>
+      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><h3>Email built in</h3><p>Write, send and save emails from any lead, contact or deal, with templates and your signature.</p></div>
+      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></span><h3>Drip campaigns</h3><p>Automatic emails, calls and reminders on the schedule you set.</p></div>
+      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.5 3h7l9.4 9.4a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0Z"/><circle cx="8" cy="8" r="1.6"/></svg></span><h3>Products and prices</h3><p>Your products and prices, ready to add to any deal or quote.</p></div>
+      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg></span><h3>Tasks and calendar</h3><p>To-dos, meetings and reminders, linked to the right lead or deal.</p></div>
+      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Search everything</h3><p>One search box finds leads, contacts, companies and deals as you type.</p></div>
+      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="5" width="3" height="12" rx="1"/><rect x="16" y="8" width="3" height="9" rx="1"/></svg></span><h3>Reports and dashboards</h3><p>Know your numbers, and get reports by email on your schedule.</p></div>
+      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/></svg></span><h3>Undo and restore</h3><p>Deleted something by mistake? Restore it in a click.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ WHY CLUTEK ═════════ -->
+<section class="why" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <p class="eyebrow">Why Clutek</p>
+    <h2 id="why-title">A CRM that fits how you sell.</h2>
+    <div class="why-grid">
+      <div class="why-card tilt"><span class="n">01</span><h3>Set up around your process</h3><p>We configure your stages, fields, email templates and quote templates with you, so the CRM matches how your team already works.</p></div>
+      <div class="why-card tilt"><span class="n">02</span><h3>Bring your data with you</h3><p>We import any data you have, not just contacts, companies and deals: products, projects, orders, assets or anything else you track, from spreadsheets or the CRM you use today.</p></div>
+      <div class="why-card tilt"><span class="n">03</span><h3>Talk to the people who build it</h3><p>A local team in Montreal, in English or French, that knows the product inside out.</p></div>
+    </div>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Demo</h3><p>We show you the CRM with your own sales process.</p></li>
+      <li><span class="num">2</span><h3>Setup</h3><p>We configure it for your team and connect your website form.</p></li>
+      <li><span class="num">3</span><h3>Import</h3><p>We move your data in and check it with you.</p></li>
+      <li><span class="num">4</span><h3>Go live</h3><p>We train your team and stay with you after launch.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════ FAQ ═════════ -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faq-title">Common questions</h2>
+<!--FAQ_ITEMS-->
+  </div>
+</section>
+
+<!-- ═════════ CONTACT ═════════ -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-wrap">
+    <div class="contact-left">
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact-title">See Clutek CRM<br><span class="grad">with your own data.</span></h2>
+      <p>Book a demo and we'll walk you through the CRM using your own sales process. We reply within 24 hours. No pitch, no pressure.</p>
+      <ul class="contact-info">
+        <li><span>Email</span><a href="mailto:hello@clutek.ca">hello@clutek.ca</a></li>
+        <li><span>Location</span>Montréal, Québec, Canada</li>
+        <li><span>Languages</span>English · Français</li>
+      </ul>
+    </div>
+    <div class="contact-right">
+      <form action="#contact" method="POST" class="contact-form" id="contactForm">
+        <div class="hp-field" aria-hidden="true">
+          <label for="hp_website">Leave this field empty</label>
+          <input id="hp_website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="row">
+          <label>First name<input id="first_name" maxlength="40" name="first_name" type="text" autocomplete="given-name" placeholder="John" required></label>
+          <label>Last name<input id="last_name" maxlength="80" name="last_name" type="text" autocomplete="family-name" placeholder="Smith" required></label>
+        </div>
+        <label>Work email<input id="email" maxlength="80" name="email" type="email" autocomplete="email" placeholder="john@company.com" required></label>
+        <div class="row">
+          <label>Company<input id="company" maxlength="40" name="company" type="text" autocomplete="organization" placeholder="Acme Corp"></label>
+          <label>Phone (optional)<input id="phone" maxlength="40" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+()\-. ]*" placeholder="514 555-0123"></label>
+        </div>
+        <label>Tell us about your team<textarea id="description" name="description" rows="4" placeholder="How many people sell, and what you use today..." required></textarea></label>
+        <button type="submit" class="btn btn-block">Book my demo →</button>
+        <p class="form-error" id="formError" role="alert" hidden>Sorry, your message didn't go through. Please try again, or email us at <a href="mailto:hello@clutek.ca">hello@clutek.ca</a>.</p>
+        <p class="form-privacy">Your information is sent directly and securely to our CRM.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-wrap">
+    <div class="footer-brand"><img src="/assets/brand/clutek-logo.svg" alt="Clutek" width="120" height="27"><span>Always a Clu ahead.</span></div>
+    <nav aria-label="Footer">
+      <a href="#crm">The CRM</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="/fr/" lang="fr">Français</a>
+    </nav>
+    <p>© <span id="year">2026</span> Clutek Inc. · Montréal</p>
+  </div>
+</footer>
+
+<div class="thanks" id="thanks" role="status" hidden>
+  <div class="thanks-card">
+    <img src="/assets/brand/clutek-icon.svg" alt="" width="72" height="72">
+    <h3>Thanks, we got it.</h3>
+    <p>We'll reach out within 24 hours to book your demo.</p>
+    <button class="btn" id="thanksClose">Back to the site</button>
+  </div>
+</div>
+
+<script src="/assets/3d/form.js" defer></script>
+<script type="module" src="/assets/3d/app.js"></script>
+</body>
+</html>

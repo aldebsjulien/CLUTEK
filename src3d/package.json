@@ -1,0 +1,6 @@
+{
+  "name": "clutek-3d",
+  "private": true,
+  "description": "Source for /assets/3d/app.js. Run: sh src3d/build.sh",
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.187.0" }
+}
