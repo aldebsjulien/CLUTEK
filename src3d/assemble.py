@@ -50,14 +50,28 @@ def videos(labels, folder):
                    f'poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(label)}"><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>')
     return '\n'.join(out)
 
+# Our CSS and JS get ?v=<content hash> in the page, so browsers that kept an older copy fetch the new one after each change.
+VERSIONED = ['assets/3d/site3d.css', 'assets/3d/crm-ui.css', 'assets/3d/form.js', 'assets/3d/app.js']
+
+def versioned(page):
+    import hashlib
+    for path in VERSIONED:
+        digest = hashlib.sha1(open(path, 'rb').read()).hexdigest()[:10]
+        link = '"/' + path + '"'
+        if link not in page:
+            raise SystemExit(f'{path} is not linked from the page')
+        page = page.replace(link, '"/' + path + '?v=' + digest + '"')
+    return page
+
 def build(head, body, faq, clip_labels, folder, out):
     faq_json = json.dumps([{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
                           ensure_ascii=False, indent=2).replace('\n', '\n      ')
     head = head.replace('<!--FAQ_JSON-->', faq_json)
     items = '\n'.join(f'    <details class="faq-item">\n      <summary>{html.escape(q)}</summary>\n      <p>{html.escape(a)}</p>\n    </details>' for q, a in faq)
     body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--VIDEOS-->', videos(clip_labels, folder))
-    open(out, 'w', encoding='utf-8').write(head + body)
-    print(out, len(head + body))
+    page = versioned(head + body)
+    open(out, 'w', encoding='utf-8').write(page)
+    print(out, len(page))
 
 def translate(text, pairs, what):
     for en, fr in pairs:
