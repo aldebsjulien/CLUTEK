@@ -402,8 +402,11 @@ if (tryApp) {
       const r = drag.el.getBoundingClientRect();
       drag.on = true; drag.ox = e.clientX - r.left; drag.oy = e.clientY - r.top;
       drag.ghost = drag.el.cloneNode(true);
+      drag.ghost.classList.remove('pop', 'dragging');
       drag.ghost.classList.add('try-ghost'); drag.ghost.removeAttribute('data-id'); drag.ghost.style.width = r.width + 'px';
       drag.ghost.querySelector('.try-hint')?.remove();
+      // Place the copy under the pointer before it is shown, so it never appears at the corner of the page.
+      drag.ghost.style.transform = `translate(${r.left}px,${r.top}px) rotate(2.5deg)`;
       document.body.appendChild(drag.ghost);
       drag.el.classList.add('dragging'); document.body.classList.add('try-dragging');
     }

@@ -254,7 +254,7 @@ main,footer{position:relative;z-index:2}
 .try-card.dragging{opacity:.35}
 .try-card.pop{animation:trypop .45s ease}
 @keyframes trypop{40%{transform:scale(1.06)}}
-.try-ghost{position:fixed;left:0;top:0;z-index:60;margin:0;pointer-events:none;box-shadow:0 18px 40px -10px rgba(11,27,43,.45)}
+.try-ghost{position:fixed;left:0;top:0;z-index:60;margin:0;pointer-events:none;transition:none;animation:none;box-shadow:0 18px 40px -10px rgba(11,27,43,.45)}
 body.try-dragging,body.try-dragging *{cursor:grabbing!important;user-select:none}
 .try-hint{position:absolute;top:-.7rem;right:.5rem;font-size:.68rem;font-weight:800;color:#fff;background:var(--teal);padding:.15rem .55rem;border-radius:999px;white-space:nowrap;animation:tryhint 1.6s ease-in-out infinite}
 @keyframes tryhint{50%{transform:translateX(5px)}}
