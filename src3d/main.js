@@ -205,3 +205,224 @@ function start3D() {
   }
   requestAnimationFrame(frame);
 }
+
+// Licence calculator in the pricing section: what per-user licences would cost over 3 years.
+const calc = document.getElementById('calc');
+if (calc) {
+  const users = document.getElementById('calcUsers'), price = document.getElementById('calcPrice'), total = document.getElementById('calcTotal');
+  const money = new Intl.NumberFormat(document.documentElement.lang === 'fr' ? 'fr-CA' : 'en-CA',
+    { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+  const clamp = (v, max) => Math.min(max, Math.max(0, Number(v) || 0));
+  const update = () => { total.textContent = money.format(Math.round(clamp(users.value, 1000)) * clamp(price.value, 1000) * 36); };
+  users.addEventListener('input', update);
+  price.addEventListener('input', update);
+  update();
+}
+
+// "Try it with your business": an industry pipeline the visitor can drag deals in (made-up data).
+const tryApp = document.getElementById('tryApp');
+if (tryApp) {
+  const FR = document.documentElement.lang === 'fr', L = FR ? 1 : 0;
+  const T = FR
+    ? { won: 'Gagné !', cheer: 'Bien joué. Imaginez maintenant vos vraies affaires ici.', drag: 'Glissez-moi', rename: "Nom de l'étape", deals: n => n + (n > 1 ? ' affaires' : ' affaire') }
+    : { won: 'Won!', cheer: 'Nice one. Now picture your real deals here.', drag: 'Drag me', rename: 'Stage name', deals: n => n + (n === 1 ? ' deal' : ' deals') };
+  // [English, French] pairs. Deals: [name EN, name FR, detail EN, detail FR, amount, starting stage, owner initials]
+  const INDUSTRIES = [
+    { name: ['Logistics', 'Logistique'],
+      stages: [['New request', 'Rate quoted', 'Trial load', 'Negotiation', 'Contract signed'],
+               ['Nouvelle demande', 'Tarif soumis', "Chargement d'essai", 'Négociation', 'Contrat signé']],
+      deals: [['Harbourline Freight', 'Harbourline Freight', 'Montréal → Toronto, weekly', 'Montréal → Toronto, hebdo', 48000, 3, 'MC'],
+              ['Nordic Foods', 'Aliments Nordik', 'Reefer, 3 trucks', 'Réfrigéré, 3 camions', 36500, 2, 'JL'],
+              ['Vertex Retail', 'Vertex Détail', 'Cross-dock, Laval', 'Transbordement, Laval', 22000, 1, 'SB'],
+              ['Maple Paper Co.', 'Papiers Érable', 'Flatbed, monthly', 'Plateau, mensuel', 15800, 0, 'AT'],
+              ['Atlas Pharma', 'Atlas Pharma', 'Temperature-controlled', 'Température contrôlée', 64000, 0, 'MC'],
+              ['Boréal Lumber', 'Bois Boréal', 'Ottawa → Québec', 'Ottawa → Québec', 27500, 4, 'JL']] },
+    { name: ['Construction', 'Construction'],
+      stages: [['Lead', 'Site visit', 'Estimate sent', 'Bid review', 'Contract signed'],
+               ['Prospect', 'Visite de chantier', 'Estimation envoyée', "Évaluation de l'offre", 'Contrat signé']],
+      deals: [['Rivière Condos', 'Condos Rivière', 'Phase 2, 48 units', 'Phase 2, 48 unités', 1200000, 2, 'AT'],
+              ['Laval clinic', 'Clinique de Laval', 'Interior renovation', 'Rénovation intérieure', 340000, 1, 'MC'],
+              ['Warehouse roof', "Toiture d'entrepôt", 'Saint-Laurent', 'Saint-Laurent', 96000, 3, 'SB'],
+              ['Office fit-out', 'Aménagement de bureaux', '3rd floor, 9,000 sq ft', '3e étage, 9 000 pi²', 210000, 0, 'JL'],
+              ['School gym', "Gymnase d'école", 'Public tender', "Appel d'offres public", 480000, 0, 'AT']] },
+    { name: ['Professional services', 'Services professionnels'],
+      stages: [['Inquiry', 'Discovery call', 'Proposal', 'Engagement letter', 'Engaged'],
+               ['Demande', 'Appel découverte', 'Proposition', 'Lettre de mission', 'Mandat signé']],
+      deals: [['Groupe Lavoie', 'Groupe Lavoie', 'Year-end audit', 'Audit de fin d’année', 28000, 3, 'AM'],
+              ['Bélanger Inc.', 'Bélanger inc.', 'Tax planning', 'Planification fiscale', 9500, 2, 'JL'],
+              ['Northstar Labs', 'Laboratoires Northstar', 'Payroll outsourcing', 'Impartition de la paie', 14000, 1, 'SB'],
+              ['Kestrel Media', 'Médias Kestrel', 'Due diligence', 'Vérification diligente', 42000, 0, 'AM'],
+              ['Côté & Sons', 'Côté & Fils', 'Monthly bookkeeping', 'Tenue de livres mensuelle', 7200, 0, 'MC']] },
+    { name: ['Real estate', 'Immobilier'],
+      stages: [['New buyer', 'Showing', 'Offer made', 'Inspection', 'Sold'],
+               ['Nouvel acheteur', 'Visite', 'Offre déposée', 'Inspection', 'Vendu']],
+      deals: [['Plateau duplex', 'Duplex au Plateau', 'Young family', 'Jeune famille', 865000, 3, 'SB'],
+              ['Griffintown condo', 'Condo à Griffintown', '2 bedrooms, river view', '2 chambres, vue sur le fleuve', 529000, 2, 'MC'],
+              ['Brossard bungalow', 'Bungalow à Brossard', 'First-time buyers', 'Premiers acheteurs', 612000, 1, 'JL'],
+              ['Rosemont triplex', 'Triplex à Rosemont', 'Investor', 'Investisseur', 1050000, 0, 'AT'],
+              ['Laurentians chalet', 'Chalet dans les Laurentides', 'Weekend home', 'Résidence secondaire', 740000, 0, 'SB']] },
+  ];
+  const fresh = ind => ({ stages: ind.stages[L].slice(), deals: ind.deals.map((d, id) => ({ id, name: d[L], detail: d[2 + L], amount: d[4], stage: d[5], owner: d[6] })) });
+  const state = INDUSTRIES.map(fresh);
+  const money = new Intl.NumberFormat(FR ? 'fr-CA' : 'en-CA', { style: 'currency', currency: 'CAD', notation: 'compact', maximumFractionDigits: 1 });
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const inds = tryApp.querySelector('.try-inds'), board = document.getElementById('tryBoard');
+  const wonEl = document.getElementById('tryWon'), toast = document.getElementById('tryToast');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, hint = true, shownWon = 0, drag = null, ignoreClickUntil = 0;
+
+  const last = () => state[cur].stages.length - 1;
+  const wonSum = () => state[cur].deals.filter(d => d.stage === last()).reduce((a, d) => a + d.amount, 0);
+  function hintId() {
+    const open = state[cur].deals.filter(d => d.stage < last());
+    return open.length ? open.reduce((a, d) => (d.stage > a.stage ? d : a)).id : -1;
+  }
+  function render(focusId) {
+    const s = state[cur], h = hint ? hintId() : -1;
+    board.innerHTML = s.stages.map((name, i) => {
+      const deals = s.deals.filter(d => d.stage === i), total = deals.reduce((a, d) => a + d.amount, 0);
+      return `<div class="try-col${i === last() ? ' win' : ''}" data-stage="${i}">
+        <div class="try-head"><input class="try-name" data-stage="${i}" value="${esc(name)}" maxlength="28" spellcheck="false" aria-label="${esc(T.rename)} ${i + 1}">
+        <span class="try-sum">${T.deals(deals.length)} · ${money.format(total)}</span></div>
+        <div class="try-cards">${deals.map(d => `<button type="button" class="try-card${i === last() ? ' won' : ''}" data-id="${d.id}">
+          <span class="try-card-name">${esc(d.name)}</span><span class="try-card-detail">${esc(d.detail)}</span>
+          <span class="try-card-foot"><b>${money.format(d.amount)}</b><i aria-hidden="true">${d.owner}</i></span>
+          ${d.id === h ? `<span class="try-hint" aria-hidden="true">${T.drag} →</span>` : ''}</button>`).join('')}</div></div>`;
+    }).join('');
+    if (focusId != null) board.querySelector(`[data-id="${focusId}"]`)?.focus({ preventScroll: true });
+    countTo(wonSum());
+  }
+  function countTo(target) {
+    const from = shownWon, t0 = performance.now();
+    shownWon = target;
+    if (reduced || from === target) { wonEl.textContent = money.format(target); return; }
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / 700), v = from + (target - from) * (1 - (1 - k) ** 3);
+      wonEl.textContent = money.format(Math.round(v));
+      if (k < 1 && shownWon === target) requestAnimationFrame(step);
+    })(t0);
+  }
+  function move(id, to, keyboard) {
+    const d = state[cur].deals.find(x => x.id === id);
+    to = Math.max(0, Math.min(last(), to));
+    if (!d || d.stage === to) return;
+    const entering = to === last();
+    d.stage = to;
+    hint = false;
+    render(keyboard ? id : null);
+    const el = board.querySelector(`[data-id="${id}"]`);
+    el?.classList.add('pop');
+    el?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    if (entering) celebrate(d, el);
+  }
+  function celebrate(d, el) {
+    toast.innerHTML = `<b>${T.won} ${esc(d.name)}, ${money.format(d.amount)}.</b> ${T.cheer}`;
+    toast.classList.add('show');
+    clearTimeout(celebrate.timer);
+    celebrate.timer = setTimeout(() => toast.classList.remove('show'), 4200);
+    if (!reduced) confetti(el);
+  }
+  function confetti(from) {
+    const box = tryApp.getBoundingClientRect(), r = (from || tryApp).getBoundingClientRect();
+    const c = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1);
+    c.className = 'try-confetti'; c.width = box.width * dpr; c.height = box.height * dpr;
+    tryApp.appendChild(c);
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const x0 = r.left - box.left + r.width / 2, y0 = r.top - box.top + r.height / 3;
+    const colors = ['#00C4E0', '#00D48A', '#0E7490', '#0F9F86', '#FFB547', '#FF6B6B'];
+    const P = Array.from({ length: 110 }, () => {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.4, v = 4 + Math.random() * 8;
+      return { x: x0, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: colors[(Math.random() * colors.length) | 0] };
+    });
+    const t0 = performance.now();
+    (function frame(t) {
+      const k = (t - t0) / 1600;
+      g.clearRect(0, 0, box.width, box.height);
+      g.globalAlpha = Math.max(0, 1 - k * k);
+      for (const p of P) {
+        p.vy += 0.24; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore();
+      }
+      if (k < 1) requestAnimationFrame(frame); else c.remove();
+    })(t0);
+  }
+
+  inds.innerHTML = INDUSTRIES.map((ind, i) => `<button type="button" role="radio" aria-checked="${i === cur}" data-i="${i}">${ind.name[L]}</button>`).join('');
+  inds.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || +b.dataset.i === cur) return;
+    cur = +b.dataset.i;
+    [...inds.children].forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    shownWon = wonSum();
+    render();
+  });
+  inds.addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const n = INDUSTRIES.length, i = (cur + (e.key === 'ArrowRight' ? 1 : n - 1)) % n;
+    inds.children[i].click(); inds.children[i].focus(); e.preventDefault();
+  });
+  document.getElementById('tryReset').addEventListener('click', () => { state[cur] = fresh(INDUSTRIES[cur]); render(); });
+
+  // Click (or tap) moves a deal one stage forward; arrow keys move it either way.
+  board.addEventListener('click', e => {
+    const el = e.target.closest('.try-card');
+    if (!el || performance.now() < ignoreClickUntil) return;
+    const d = state[cur].deals.find(x => x.id === +el.dataset.id);
+    if (d.stage < last()) move(d.id, d.stage + 1, e.detail === 0);
+  });
+  board.addEventListener('keydown', e => {
+    if (e.target.matches('.try-name')) { if (e.key === 'Enter') e.target.blur(); return; }
+    const el = e.target.closest('.try-card');
+    if (!el || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const d = state[cur].deals.find(x => x.id === +el.dataset.id);
+    move(d.id, d.stage + (e.key === 'ArrowRight' ? 1 : -1), true);
+    e.preventDefault();
+  });
+  board.addEventListener('change', e => {
+    if (!e.target.matches('.try-name')) return;
+    const i = +e.target.dataset.stage, v = e.target.value.trim();
+    if (v) state[cur].stages[i] = v; else e.target.value = state[cur].stages[i];
+  });
+
+  // Drag and drop with pointer events (mouse, pen and touch; touch keeps vertical scrolling).
+  const colAt = (x, y) => document.elementFromPoint(x, y)?.closest('.try-col');
+  const endDrag = () => {
+    if (!drag) return;
+    if (drag.on) { drag.ghost.remove(); drag.el.classList.remove('dragging'); drag.over?.classList.remove('over'); document.body.classList.remove('try-dragging'); }
+    drag = null;
+  };
+  board.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.try-card');
+    if (el && e.button === 0) drag = { el, id: +el.dataset.id, x: e.clientX, y: e.clientY, pid: e.pointerId, on: false };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    if (!drag.on) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      const r = drag.el.getBoundingClientRect();
+      drag.on = true; drag.ox = e.clientX - r.left; drag.oy = e.clientY - r.top;
+      drag.ghost = drag.el.cloneNode(true);
+      drag.ghost.classList.remove('pop', 'dragging');
+      drag.ghost.classList.add('try-ghost'); drag.ghost.removeAttribute('data-id'); drag.ghost.style.width = r.width + 'px';
+      drag.ghost.querySelector('.try-hint')?.remove();
+      // Place the copy under the pointer before it is shown, so it never appears at the corner of the page.
+      drag.ghost.style.transform = `translate(${r.left}px,${r.top}px) rotate(2.5deg)`;
+      document.body.appendChild(drag.ghost);
+      drag.el.classList.add('dragging'); document.body.classList.add('try-dragging');
+    }
+    drag.ghost.style.transform = `translate(${e.clientX - drag.ox}px,${e.clientY - drag.oy}px) rotate(2.5deg)`;
+    const col = colAt(e.clientX, e.clientY);
+    if (col !== drag.over) { drag.over?.classList.remove('over'); col?.classList.add('over'); drag.over = col; }
+    const b = board.getBoundingClientRect();
+    if (e.clientX < b.left + 40) board.scrollLeft -= 12; else if (e.clientX > b.right - 40) board.scrollLeft += 12;
+  });
+  window.addEventListener('pointerup', e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const { on, id } = drag, col = on && colAt(e.clientX, e.clientY);
+    endDrag();
+    if (on) { ignoreClickUntil = performance.now() + 350; if (col) move(id, +col.dataset.stage); }
+  });
+  window.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.pid) endDrag(); });
+
+  render();
+}

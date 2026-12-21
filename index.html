@@ -86,6 +86,22 @@
         },
         {
           "@type": "Question",
+          "name": "Do we really own our CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Your copy of the CRM runs on website, database and email accounts in your name, and you can export all your data at any time. There are no licence fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What will we pay each month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, however many users you have. A care plan for updates, support and changes is optional."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can leads from my website go straight into the CRM?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -145,6 +161,7 @@
   <nav class="nav-links" aria-label="Main">
     <a href="#crm">The CRM</a>
     <a href="#custom">Customization</a>
+    <a href="#pricing">Pricing</a>
     <a href="#features">Features</a>
     <a href="#faq">FAQ</a>
     <a href="/fr/" lang="fr" hreflang="fr-ca">FR</a>
@@ -153,7 +170,7 @@
   <button class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#crm">The CRM</a><a href="#custom">Customization</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>
+  <a href="#crm">The CRM</a><a href="#custom">Customization</a><a href="#pricing">Pricing</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>
 </div>
 
 <main id="main">
@@ -167,6 +184,7 @@
     <a class="btn" href="#crm">See it in action</a>
     <a class="btn btn-ghost" href="#contact">Book a demo</a>
   </div>
+  <p class="hero-note">No licence fees · No per-user pricing · Yours to keep</p>
 </section>
 
 <!-- ═════════ CRM STORY: real screen recordings on a 3D screen ═════════ -->
@@ -253,6 +271,69 @@
   </div>
 </section>
 
+<!-- ═════════ TRY IT ═════════ -->
+<section class="try" id="try" aria-labelledby="try-title">
+  <div class="wrap">
+    <p class="eyebrow">Try it</p>
+    <h2 id="try-title">Try it with <span class="grad">your business.</span></h2>
+    <p class="lead">Pick your industry and the pipeline changes to fit. Drag a deal to the last stage, or click it to move it forward. You can even rename the stages.</p>
+    <div class="try-app" id="tryApp">
+      <div class="try-bar">
+        <div class="try-inds" role="radiogroup" aria-label="Industry"></div>
+        <div class="try-kpi"><span>Won this month</span><strong id="tryWon">$0</strong></div>
+      </div>
+      <div class="try-board" id="tryBoard" role="group" aria-label="Sales pipeline"></div>
+      <div class="try-foot"><p class="try-note">Made-up data. Your own CRM gets your stages, fields and rules.</p><button type="button" class="try-reset" id="tryReset">Start over</button></div>
+      <p class="try-toast" id="tryToast" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ PRICING ═════════ -->
+<section class="own" id="pricing" aria-labelledby="own-title">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2 id="own-title">Your CRM. <span class="grad">Yours to keep.</span></h2>
+    <p class="lead">No licences and no per-user fees. You pay once to set it up, and your CRM runs on accounts in your name.</p>
+    <div class="own-grid">
+      <div class="own-card tilt">
+        <p class="own-tag">Paid once</p>
+        <h3>Setup</h3>
+        <p class="own-price">Quoted for your business</p>
+        <p>We shape the CRM around how you sell, import your data and train your team.</p>
+      </div>
+      <div class="own-card tilt">
+        <p class="own-tag">Paid to the providers</p>
+        <h3>Hosting</h3>
+        <p class="own-price">Under $100 USD a month</p>
+        <p>In most cases, for your whole team. Your website, database and email accounts are in your name, and you pay those companies directly.</p>
+      </div>
+      <div class="own-card tilt">
+        <p class="own-tag">Optional</p>
+        <h3>Care plan</h3>
+        <p class="own-price">Only if you want it</p>
+        <p>Updates, support in French and English, and hours for changes. Or pay only for the changes you ask for.</p>
+      </div>
+    </div>
+    <ul class="own-list">
+      <li>Add your whole team at no extra cost</li>
+      <li>Export all your data anytime</li>
+    </ul>
+    <div class="calc" id="calc">
+      <div class="calc-copy">
+        <h3>What would per-user licences cost you?</h3>
+        <p>Most CRMs charge for every person on your team, every month. Try your own numbers.</p>
+      </div>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="calcUsers">Users</label><input id="calcUsers" type="number" min="1" max="1000" step="1" value="10" inputmode="numeric"></div>
+        <div class="calc-field"><label for="calcPrice">Price per user, per month ($)</label><input id="calcPrice" type="number" min="0" max="1000" step="1" value="65" inputmode="decimal"></div>
+      </div>
+      <p class="calc-out" aria-live="polite"><span><span class="calc-total" id="calcTotal">$23,400</span> in licences over 3 years.</span><strong>With Clutek CRM: $0 in licences.</strong></p>
+    </div>
+    <div class="own-cta"><a class="btn" href="#contact">Get your setup quote</a></div>
+  </div>
+</section>
+
 <!-- ═════════ FEATURES ═════════ -->
 <section class="caps" id="features" aria-labelledby="caps-title">
   <div class="wrap">
@@ -302,6 +383,14 @@
     <details class="faq-item">
       <summary>Can Clutek CRM be customized for our business?</summary>
       <p>Yes, that&#x27;s the point of it. We set up the data you track, your sales stages, your screens, your rules and automation, and your quote and email templates. When your business changes, the CRM changes with it.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do we really own our CRM?</summary>
+      <p>Yes. Your copy of the CRM runs on website, database and email accounts in your name, and you can export all your data at any time. There are no licence fees.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What will we pay each month?</summary>
+      <p>Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, however many users you have. A care plan for updates, support and changes is optional.</p>
     </details>
     <details class="faq-item">
       <summary>Can leads from my website go straight into the CRM?</summary>
@@ -370,6 +459,7 @@
     <div class="footer-brand"><img src="/assets/brand/clutek-logo.svg" alt="Clutek" width="120" height="27"><span>Always a Clu ahead.</span></div>
     <nav aria-label="Footer">
       <a href="#crm">The CRM</a>
+      <a href="#pricing">Pricing</a>
       <a href="#features">Features</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -381,7 +471,19 @@
 
 <div class="thanks" id="thanks" role="status" hidden>
   <div class="thanks-card">
-    <img src="/assets/brand/clutek-icon.svg" alt="" width="72" height="72">
+    <p class="thanks-kicker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>You just became a lead in Clutek CRM</p>
+    <div class="lead-card" aria-label="Your new lead">
+      <div class="lead-top"><span class="lead-obj">Lead</span><span class="lead-badge">New</span></div>
+      <p class="lead-name" id="leadName"></p>
+      <p class="lead-co" id="leadCo"></p>
+      <dl class="lead-fields">
+        <div><dt>Email</dt><dd id="leadEmail"></dd></div>
+        <div id="leadPhoneRow"><dt>Phone</dt><dd id="leadPhone"></dd></div>
+        <div><dt>Lead source</dt><dd>Website form</dd></div>
+        <div><dt>Created</dt><dd>Just now</dd></div>
+      </dl>
+      <ol class="lead-path"><li class="on">New</li><li>Contacted</li><li>Demo booked</li><li>Customer</li></ol>
+    </div>
     <h3>Thanks, we got it.</h3>
     <p>We'll reach out within 24 hours to book your demo.</p>
     <button class="btn" id="thanksClose">Back to the site</button>
