@@ -205,3 +205,16 @@ function start3D() {
   }
   requestAnimationFrame(frame);
 }
+
+// Licence calculator in the pricing section: what per-user licences would cost over 3 years.
+const calc = document.getElementById('calc');
+if (calc) {
+  const users = document.getElementById('calcUsers'), price = document.getElementById('calcPrice'), total = document.getElementById('calcTotal');
+  const money = new Intl.NumberFormat(document.documentElement.lang === 'fr' ? 'fr-CA' : 'en-CA',
+    { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+  const clamp = (v, max) => Math.min(max, Math.max(0, Number(v) || 0));
+  const update = () => { total.textContent = money.format(Math.round(clamp(users.value, 1000)) * clamp(price.value, 1000) * 36); };
+  users.addEventListener('input', update);
+  price.addEventListener('input', update);
+  update();
+}

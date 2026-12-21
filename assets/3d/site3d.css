@@ -189,3 +189,32 @@ main,footer{position:relative;z-index:2}
 .biz-note{margin-top:1rem;font-size:.8rem;color:var(--muted);text-align:center}
 @media (max-width:980px){.custom-wrap{grid-template-columns:1fr;gap:2.5rem}}
 @media (max-width:640px){.custom{padding:5rem 0}.custom-list{grid-template-columns:1fr}.biz{padding:1rem}.biz-path li{font-size:.68rem;padding:.5rem .15rem}.biz-tabs button{font-size:.82rem;padding:.55rem .4rem}}
+
+/* pricing: own your CRM, no licence fees */
+.hero-note{margin-top:1.3rem;font-size:.92rem;font-weight:600;color:var(--muted)}
+.own{padding:7rem 0;position:relative}
+.own .lead{margin-bottom:2.5rem}
+.own-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.own-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.own-card:hover{border-color:rgba(14,116,144,.35)}
+.own-tag{font-size:.8rem;font-weight:800;color:var(--teal);margin-bottom:.9rem}
+.own-card h3{margin-bottom:.2rem}
+.own-price{font-size:1.3rem;font-weight:800;color:var(--ink);line-height:1.25;margin-bottom:.9rem}
+.own-card p:last-child{color:var(--muted);font-size:.96rem}
+.own-list{list-style:none;display:flex;flex-wrap:wrap;gap:.9rem 2.2rem;margin-top:2rem}
+.own-list li{display:flex;align-items:center;gap:.6rem;font-weight:600;color:var(--ink)}
+.own-list li:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;
+  background:rgba(15,159,134,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F9F86' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.calc{margin-top:2.5rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.4rem 2.5rem;align-items:center;padding:2rem;border-radius:var(--radius);
+  background:linear-gradient(120deg,rgba(0,196,224,.10),rgba(0,212,138,.10));border:1px solid rgba(14,116,144,.18)}
+.calc-copy p{color:var(--muted);font-size:.96rem}
+.calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:end}
+.calc-field label{display:block;font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+.calc-field input{width:100%;background:#fff;border:1px solid #D5DEE7;border-radius:12px;padding:.7rem .9rem;color:var(--ink);font:700 1.1rem var(--font)}
+.calc-field input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,116,144,.15)}
+.calc-out{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;padding-top:1.2rem;border-top:1px solid rgba(14,116,144,.18);font-size:1.05rem}
+.calc-total{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:900;color:var(--ink);letter-spacing:-.02em;margin-right:.35rem}
+.calc-out strong{font-size:1.15rem;color:var(--teal2)}
+.own-cta{margin-top:2.2rem}
+@media (max-width:980px){.own-grid,.calc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.own{padding:5rem 0}.own-card,.calc{padding:1.5rem}.calc-fields{grid-template-columns:minmax(0,1fr)}}
