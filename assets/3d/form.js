@@ -53,7 +53,19 @@
   }
 
   var thanks = document.getElementById('thanks');
+  // Shows the visitor their request as the new lead it just became (only what they typed, in their own browser).
+  function fillLead() {
+    var v = function (name) { return ((form.elements[name] && form.elements[name].value) || '').trim(); };
+    var set = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; return el; };
+    set('leadName', (v('first_name') + ' ' + v('last_name')).trim());
+    set('leadCo', v('company')).hidden = !v('company');
+    set('leadEmail', v('email'));
+    set('leadPhone', v('phone'));
+    var phoneRow = document.getElementById('leadPhoneRow');
+    if (phoneRow) phoneRow.hidden = !v('phone');
+  }
   function showThanks() {
+    fillLead();
     thanks.hidden = false;
     document.getElementById('thanksClose').focus();
   }
