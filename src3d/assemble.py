@@ -11,7 +11,7 @@ FAQ = [
      "and your quote and email templates. When your business changes, the CRM changes with it."),
     ("Do we really own our CRM?",
      "Yes. Your copy of the CRM runs on website, database and email accounts in your name, and you can export all your data "
-     "at any time. There are no licence fees, and if Clutek ever closes, you receive the code."),
+     "at any time. There are no licence fees."),
     ("What will we pay each month?",
      "Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, "
      "however many users you have. A care plan for updates, support and changes is optional."),
