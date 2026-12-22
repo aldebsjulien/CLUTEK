@@ -1,6 +1,6 @@
 /* CRM story: real screen recordings on a floating 3D screen */
 .showcase{position:relative}
-.sc-track{position:relative;height:calc(7 * 85vh)}
+.sc-track{position:relative;height:calc(7 * 57vh)}
 .sc-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:3vw;align-items:center;padding:5rem 3vw 3rem;max-width:1600px;margin:0 auto}
 .sc-list{list-style:none;display:grid;gap:.35rem}
 .sc-list button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;gap:1rem;width:100%;padding:.8rem 1.1rem;border-radius:14px;border:1px solid transparent;transition:background .35s,border-color .35s,opacity .35s,box-shadow .35s;opacity:.55;overflow:hidden}
@@ -10,8 +10,11 @@
 .sc-list strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:.1rem}
 .sc-list em{display:block;font-style:normal;color:var(--muted);font-size:.92rem;line-height:1.45;max-height:0;overflow:hidden;transition:max-height .45s}
 .sc-list li.on button{opacity:1;background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
-.sc-list li.on em{max-height:6em}
+.sc-list li.on em{max-height:8em}
 .sc-list li.on button:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--cyan),var(--green))}
+.also{text-align:center;text-wrap:balance;max-width:66rem;margin:-1.5rem auto .7rem;line-height:1.5}
+.also strong{color:var(--ink)}
+.also+.note{margin-top:0}
 .note{text-align:center;color:var(--muted);font-size:.85rem;margin:-2rem auto 0;padding-bottom:3rem}
 
 /* the screen: a floating 3D display that plays the recordings */
@@ -27,12 +30,13 @@
 
 /* phones and small tablets: screen on top, current step below */
 @media (max-width:900px){
-  .sc-track{height:calc(7 * 75vh)}
+  .sc-track{height:calc(7 * 52vh)}
   .sc-stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:1rem;padding:4.5rem 1rem 1.5rem}
   .display-wrap{order:-1}
   .display{--lw:100%}
   .sc-list li:not(.on){display:none}
   .sc-list li.on button{padding:1rem}
+  .also{margin-top:1rem}
   .note{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){

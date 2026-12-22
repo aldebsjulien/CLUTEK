@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clutek CRM | Du prospect web à la vente conclue, dans un seul CRM</title>
-<meta name="description" content="Clutek CRM réunit les prospects de votre site web, les campagnes de courriels automatisés, les affaires, les soumissions et les factures dans un seul CRM simple. Adapté à votre entreprise, configuré avec vous en français ou en anglais.">
+<meta name="description" content="Clutek CRM : prospects web, campagnes de courriels automatisés, affaires et soumissions que vos clients signent en ligne, dans un seul CRM simple, adapté à votre entreprise.">
 <meta name="author" content="Clutek Inc.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#F5F8FB">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clutek.ca/fr/">
 <meta property="og:title" content="Clutek CRM : du prospect web à la vente conclue">
-<meta property="og:description" content="Prospects web, campagnes de courriels automatisés, affaires, soumissions et factures dans un seul CRM simple, adapté à votre entreprise.">
+<meta property="og:description" content="Prospects web, campagnes de courriels automatisés, affaires et soumissions que vos clients signent en ligne, dans un seul CRM simple, adapté à votre entreprise.">
 <meta property="og:image" content="https://clutek.ca/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
 <meta property="og:site_name" content="Clutek">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Clutek CRM : du prospect web à la vente conclue">
-<meta name="twitter:description" content="Prospects web, campagnes de courriels automatisés, affaires, soumissions et factures dans un seul CRM simple, adapté à votre entreprise.">
+<meta name="twitter:description" content="Prospects web, campagnes de courriels automatisés, affaires et soumissions que vos clients signent en ligne, dans un seul CRM simple, adapté à votre entreprise.">
 <meta name="twitter:image" content="https://clutek.ca/og-image.png">
 <script type="application/ld+json">
 {
@@ -54,7 +54,7 @@
       "name": "Clutek CRM",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Un CRM pour les équipes de vente en croissance : formulaires de site web, campagnes de courriels automatisés, prospects, entreprises, affaires et tableau du pipeline, produits et prix, soumissions et factures en PDF, tâches et calendrier.",
+      "description": "Un CRM pour les équipes de vente en croissance : formulaires de site web, campagnes de courriels automatisés, prospects, entreprises, affaires et tableau du pipeline, produits et prix, soumissions signées en ligne, factures, tâches et calendrier.",
       "publisher": { "@id": "https://clutek.ca/#business" }
     },
     {
@@ -121,7 +121,15 @@
           "name": "Puis-je envoyer des soumissions et des factures depuis le CRM ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui. Ajoutez des produits de votre liste de prix à une affaire, créez la soumission et envoyez-la en PDF à vos couleurs. Quand le client l'accepte, envoyez la facture de la même façon, depuis la même affaire."
+            "text": "Oui. Ajoutez des produits de votre liste de prix à une affaire, créez la soumission, puis envoyez-la par courriel : un lien privé que votre client peut signer, ou un PDF à vos couleurs. Les factures partent de la même façon, depuis la même affaire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment un client signe-t-il une soumission dans l'Espace client ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous lui envoyez un lien privé. Il ouvre la soumission sur son téléphone ou son ordinateur, sans créer de compte, puis tape ou dessine sa signature et entre un code à 6 chiffres reçu par courriel. Chacun reçoit le PDF signé, qui indique qui a signé et quand, et l'affaire passe à « gagnée » toute seule. Certains documents, comme les actes notariés, exigent plus que ce type de signature : en cas de doute, demandez à votre avocat."
           }
         },
         {
@@ -148,8 +156,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/3d/site3d.css?v=a104a2ce1a">
-<link rel="stylesheet" href="/assets/3d/crm-ui.css?v=cef8bfa065">
+<link rel="stylesheet" href="/assets/3d/site3d.css?v=2214ada6c5">
+<link rel="stylesheet" href="/assets/3d/crm-ui.css?v=65af16096f">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -160,9 +168,9 @@
   <a class="nav-logo" href="/fr/" aria-label="Accueil Clutek"><img src="/assets/brand/clutek-logo.svg" alt="Clutek" width="148" height="34"></a>
   <nav class="nav-links" aria-label="Main">
     <a href="#crm">Le CRM</a>
+    <a href="#deal-room">Signature en ligne</a>
     <a href="#custom">Personnalisation</a>
     <a href="#pricing">Tarifs</a>
-    <a href="#features">Fonctionnalités</a>
     <a href="#faq">FAQ</a>
     <a href="/" lang="en" hreflang="en-ca">EN</a>
     <a class="btn btn-sm" href="#contact">Réserver une démo</a>
@@ -170,16 +178,16 @@
   <button class="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#crm">Le CRM</a><a href="#custom">Personnalisation</a><a href="#pricing">Tarifs</a><a href="#features">Fonctionnalités</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>
+  <a href="#crm">Le CRM</a><a href="#deal-room">Signature en ligne</a><a href="#custom">Personnalisation</a><a href="#pricing">Tarifs</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>
 </div>
 
 <main id="main">
 
 <!-- ═════════ HERO ═════════ -->
 <section class="hero" id="top">
-  <p class="pill"><span class="dot"></span>Clutek CRM · Fait pour votre entreprise</p>
+  <a class="pill pill-link" href="#deal-room"><span class="tag-new">Nouveau</span>Vos soumissions signées en ligne<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <h1>Du premier clic<br>à la <span class="grad">vente conclue.</span></h1>
-  <p class="lead">Captez les prospects de votre site web, nourrissez-les avec des campagnes de courriels automatisés, envoyez soumissions et factures, et concluez vos ventes, dans un CRM taillé pour votre entreprise.</p>
+  <p class="lead">Captez les prospects de votre site web, nourrissez-les avec des campagnes de courriels automatisés, envoyez des soumissions que vos clients signent en ligne et concluez vos ventes, dans un CRM taillé pour votre entreprise.</p>
   <div class="hero-cta">
     <a class="btn" href="#crm">Voir le CRM en action</a>
     <a class="btn btn-ghost" href="#contact">Réserver une démo</a>
@@ -196,9 +204,9 @@
         <li data-clip="web-lead"><button type="button"><span class="num">02</span><span><strong>Vos visiteurs deviennent des prospects</strong><em>Quelqu'un remplit le formulaire de votre site et un nouveau prospect apparaît dans le CRM, prêt à être traité.</em></span></button></li>
         <li data-clip="nurture"><button type="button"><span class="num">03</span><span><strong>Des campagnes de courriels envoyées pour vous</strong><em>Ajoutez le prospect à une campagne de courriels automatisés. Le CRM envoie chaque courriel au bon moment et le consigne sur le prospect.</em></span></button></li>
         <li data-clip="convert"><button type="button"><span class="num">04</span><span><strong>Du prospect à l'affaire</strong><em>Quand le prospect est prêt, un clic crée l'entreprise, le contact et l'affaire.</em></span></button></li>
-        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Une soumission avec vos produits</strong><em>Choisissez vos produits dans votre liste de prix, créez la soumission et envoyez-la en PDF à vos couleurs.</em></span></button></li>
-        <li data-clip="invoice"><button type="button"><span class="num">06</span><span><strong>Envoyez la facture</strong><em>Une fois la soumission acceptée, envoyez la facture en PDF depuis la même affaire.</em></span></button></li>
-        <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>Concluez dans votre pipeline</strong><em>Marquez l'affaire comme gagnée et voyez votre pipeline se mettre à jour.</em></span></button></li>
+        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Une soumission avec vos produits</strong><em>Choisissez vos produits dans votre liste de prix, créez la soumission et envoyez un lien privé à votre client par courriel.</em></span></button></li>
+        <li data-clip="deal-room"><button type="button"><span class="num">06</span><span><strong>Votre client signe en ligne</strong><em>Dans son Espace client, il ouvre le lien, lit la soumission et la signe. Aucun compte à créer.</em></span></button></li>
+        <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>L'affaire se conclut toute seule</strong><em>Vous recevez une notification, chacun reçoit le PDF signé, et l'affaire passe à « gagnée » dans votre pipeline.</em></span></button></li>
       </ol>
 
       <div class="display-wrap" id="laptopWrap">
@@ -209,9 +217,9 @@
                 <video class="clip" data-clip="web-lead" muted playsinline preload="none" poster="/assets/crm/fr/web-lead.webp" aria-label="Un formulaire web crée un nouveau prospect"><source src="/assets/crm/fr/web-lead.mp4" type="video/mp4"></video>
                 <video class="clip" data-clip="nurture" muted playsinline preload="none" poster="/assets/crm/fr/nurture.webp" aria-label="Le prospect est ajouté à une campagne automatisée et les courriels sont envoyés"><source src="/assets/crm/fr/nurture.mp4" type="video/mp4"></video>
                 <video class="clip" data-clip="convert" muted playsinline preload="none" poster="/assets/crm/fr/convert.webp" aria-label="Le prospect devient une affaire"><source src="/assets/crm/fr/convert.mp4" type="video/mp4"></video>
-                <video class="clip" data-clip="quote" muted playsinline preload="none" poster="/assets/crm/fr/quote.webp" aria-label="Ajout de produits et envoi d&#x27;une soumission par courriel"><source src="/assets/crm/fr/quote.mp4" type="video/mp4"></video>
-                <video class="clip" data-clip="invoice" muted playsinline preload="none" poster="/assets/crm/fr/invoice.webp" aria-label="Envoi de la facture par courriel"><source src="/assets/crm/fr/invoice.mp4" type="video/mp4"></video>
-                <video class="clip" data-clip="won" muted playsinline preload="none" poster="/assets/crm/fr/won.webp" aria-label="L&#x27;affaire est marquée comme gagnée dans le pipeline"><source src="/assets/crm/fr/won.mp4" type="video/mp4"></video>
+                <video class="clip" data-clip="quote" muted playsinline preload="none" poster="/assets/crm/fr/quote.webp" aria-label="Ajout de produits, puis envoi de la soumission par un lien privé"><source src="/assets/crm/fr/quote.mp4" type="video/mp4"></video>
+                <video class="clip" data-clip="deal-room" muted playsinline preload="none" poster="/assets/crm/fr/deal-room.webp" aria-label="Le client ouvre la soumission, la signe et confirme avec un code"><source src="/assets/crm/fr/deal-room.mp4" type="video/mp4"></video>
+                <video class="clip" data-clip="won" muted playsinline preload="none" poster="/assets/crm/fr/won.webp" aria-label="La soumission signée fait passer l&#x27;affaire à « gagnée » dans le pipeline"><source src="/assets/crm/fr/won.mp4" type="video/mp4"></video>
               <div class="glare" aria-hidden="true"></div>
             </div>
           </div>
@@ -219,7 +227,54 @@
       </div>
     </div>
   </div>
+  <p class="also wrap"><strong>Aussi inclus :</strong> des rapports envoyés par courriel, une recherche globale et la restauration de ce qui est supprimé par erreur.</p>
   <p class="note wrap">Vraies captures vidéo de Clutek CRM, avec une entreprise de démonstration et des données fictives.</p>
+</section>
+
+<!-- ═════════ DEAL ROOM: the customer signs on a phone, and your side reacts at the same moments ═════════ -->
+<section class="room" id="deal-room" aria-labelledby="room-title">
+  <div class="room-panel">
+    <div class="room-head">
+      <p class="eyebrow"><span class="tag-new">Nouveau</span>L'Espace client</p>
+      <h2 id="room-title">Envoyez un lien.<br><span class="signed">C'est signé.<svg viewBox="0 0 360 34" fill="none" aria-hidden="true"><path pathLength="1" d="M4 20c38-13 70-15 92-9 16 5-2 18-12 13s14-17 46-17 34 14 22 15 8-13 52-13 118 3 150 5c-52 1-104 4-152 13"/></svg></span></h2>
+      <p class="lead">Votre client ouvre la soumission sur une page privée, la lit et la signe sur-le-champ. Aucun compte à créer, rien à imprimer, rien à numériser.</p>
+    </div>
+
+    <div class="room-stage" id="roomStage">
+      <div class="room-scene">
+        <div class="room-paper" data-show="copy"><img src="/assets/crm/fr/signed.webp" width="600" height="776" loading="lazy" alt="Dernière page du PDF signé : la signature, qui a signé, quand, et ce qui s&#x27;est passé"></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="phone-bar" aria-hidden="true"><b>9:41</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="4.7" y="5.5" width="3" height="7.5" rx="1"/><rect x="9.4" y="3" width="3" height="10" rx="1"/><rect x="14.1" y=".5" width="3" height="12.5" rx="1"/><rect x="28.5" y="1.5" width="21" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="30.3" y="3.3" width="17.4" height="7.4" rx="2"/><path d="M51 5.2v3.6c.9-.3 1.5-1 1.5-1.8S51.9 5.5 51 5.2Z" opacity=".5"/></svg></div>
+            <video id="roomVideo" width="720" height="1366" muted playsinline preload="none" poster="/assets/crm/fr/phone.webp" data-marks="{&quot;open&quot;:0,&quot;sign&quot;:5.69,&quot;code&quot;:12.57,&quot;signed&quot;:16.44,&quot;copy&quot;:18.27,&quot;end&quot;:21.06}" aria-label="Un client lit une soumission sur son téléphone, la signe avec le doigt et entre le code reçu par courriel"><source src="/assets/crm/fr/phone.mp4" type="video/mp4"></video>
+            <div class="phone-url" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="10" height="7" rx="1.8"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>crm.northwind-demo.com</span></div>
+          </div>
+        </div>
+        <div class="room-note n1" data-show="open"><span class="room-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><p><small>Dans votre CRM</small><strong>Votre soumission a été ouverte</strong><span>Transports Boréal – Suivi de flotte 2027</span></p></div>
+        <div class="room-note n2" data-show="signed"><span class="room-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5c2.5 0 4-9.5 6.5-9.5s0 8 2.5 8 2-4 4-4 1 3 5 3"/><path d="M3 21h18"/></svg></span><p><small>Dans votre CRM</small><strong>Camille Tremblay a signé la soumission</strong><span>Transports Boréal – Suivi de flotte 2027</span></p></div>
+        <div class="room-note n3" data-show="copy"><span class="room-ico won" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><p><small>Dans votre pipeline</small><strong>79 500 $ gagnés</strong><span>Transports Boréal – Suivi de flotte</span></p></div>
+      </div>
+      <p class="room-cap">Le téléphone de votre client<button type="button" id="roomPause" aria-label="Mettre la vidéo en pause" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></p>
+    </div>
+
+    <div class="room-side">
+      <ol class="room-steps" id="roomSteps">
+        <li><button type="button"><strong>Votre client ouvre le lien</strong><em>Votre soumission, votre logo et un mot de votre part, sur téléphone ou ordinateur.</em></button></li>
+        <li><button type="button"><strong>Il signe avec le doigt</strong><em>Ou il tape son nom, s'il préfère. Il signe exactement la soumission qu'il a lue.</em></button></li>
+        <li><button type="button"><strong>Un code confirme son identité</strong><em>Le code à 6 chiffres est envoyé seulement à l'adresse que vous avez choisie. Il expire après 10 minutes.</em></button></li>
+        <li><button type="button"><strong>L'affaire passe à « gagnée »</strong><em>Toute seule. Chacun reçoit le PDF signé, qui indique qui a signé et quand.</em></button></li>
+      </ol>
+      <a class="btn" href="#contact">Voyez-le avec votre soumission</a>
+    </div>
+
+    <ul class="room-facts">
+      <li><strong>Vous savez quand elle est ouverte</strong>Une notification dans votre CRM, dès que votre client regarde la soumission.</li>
+      <li><strong>En français ou en anglais</strong>Vous choisissez la langue de la page et des courriels pour chaque client.</li>
+      <li><strong>Vous gardez le contrôle</strong>Fixez la date limite pour signer, envoyez une nouvelle version ou désactivez le lien.</li>
+      <li><strong>Inclus dans votre CRM</strong>Aucun abonnement de signature électronique à payer en plus.</li>
+    </ul>
+  </div>
+  <p class="note wrap">Vraie capture vidéo de l'Espace client, avec une entreprise de démonstration et des données fictives.</p>
 </section>
 
 <!-- ═════════ CUSTOMIZATION ═════════ -->
@@ -334,43 +389,6 @@
   </div>
 </section>
 
-<!-- ═════════ FEATURES ═════════ -->
-<section class="caps" id="features" aria-labelledby="caps-title">
-  <div class="wrap">
-    <p class="eyebrow">Et bien plus</p>
-    <h2 id="caps-title">Tout ce dont votre équipe a besoin.<br><span class="grad">Rien de superflu.</span></h2>
-    <div class="cap-grid">
-      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span><h3>Tableau du pipeline</h3><p>Chaque affaire par étape, avec des totaux qui se mettent à jour quand elles avancent.</p></div>
-      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><h3>Courriel intégré</h3><p>Rédigez, envoyez et enregistrez vos courriels depuis un prospect, un contact ou une affaire, avec modèles et signature.</p></div>
-      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></span><h3>Campagnes de courriels automatisés</h3><p>Courriels, appels et rappels automatiques, selon l'horaire que vous choisissez.</p></div>
-      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5V4.5A1.5 1.5 0 0 1 4.5 3h7l9.4 9.4a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0Z"/><circle cx="8" cy="8" r="1.6"/></svg></span><h3>Produits et prix</h3><p>Vos produits et vos prix, prêts à ajouter à une affaire ou une soumission.</p></div>
-      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg></span><h3>Tâches et calendrier</h3><p>Tâches, rencontres et rappels, liés au bon prospect ou à la bonne affaire.</p></div>
-      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Recherche globale</h3><p>Une seule barre de recherche trouve prospects, contacts, entreprises et affaires pendant que vous tapez.</p></div>
-      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="5" width="3" height="12" rx="1"/><rect x="16" y="8" width="3" height="9" rx="1"/></svg></span><h3>Rapports et tableaux de bord</h3><p>Suivez vos chiffres et recevez vos rapports par courriel, à l'horaire voulu.</p></div>
-      <div class="cap tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/></svg></span><h3>Annuler et restaurer</h3><p>Supprimé par erreur ? Restaurez-le en un clic.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═════════ WHY CLUTEK ═════════ -->
-<section class="why" id="why" aria-labelledby="why-title">
-  <div class="wrap">
-    <p class="eyebrow">Pourquoi Clutek</p>
-    <h2 id="why-title">Un CRM adapté à votre façon de vendre.</h2>
-    <div class="why-grid">
-      <div class="why-card tilt"><span class="n">01</span><h3>Configuré selon vos processus</h3><p>Nous configurons avec vous vos étapes, vos champs, vos modèles de courriels et de soumissions, pour que le CRM suive la façon de travailler de votre équipe.</p></div>
-      <div class="why-card tilt"><span class="n">02</span><h3>Vos données vous suivent</h3><p>Nous importons toutes vos données, pas seulement les contacts, entreprises et affaires : produits, projets, commandes, équipements ou tout ce que vous suivez, depuis vos tableurs ou votre CRM actuel.</p></div>
-      <div class="why-card tilt"><span class="n">03</span><h3>Parlez à ceux qui le conçoivent</h3><p>Une équipe locale à Montréal, en français ou en anglais, qui connaît le produit sur le bout des doigts.</p></div>
-    </div>
-    <ol class="steps">
-      <li><span class="num">1</span><h3>Démo</h3><p>Nous vous présentons le CRM avec votre propre processus de vente.</p></li>
-      <li><span class="num">2</span><h3>Configuration</h3><p>Nous le configurons pour votre équipe et branchons le formulaire de votre site.</p></li>
-      <li><span class="num">3</span><h3>Importation</h3><p>Nous importons vos données et les validons avec vous.</p></li>
-      <li><span class="num">4</span><h3>Mise en service</h3><p>Nous formons votre équipe et restons à vos côtés après le lancement.</p></li>
-    </ol>
-  </div>
-</section>
-
 <!-- ═════════ FAQ ═════════ -->
 <section class="faq" id="faq" aria-labelledby="faq-title">
   <div class="wrap narrow">
@@ -402,7 +420,11 @@
     </details>
     <details class="faq-item">
       <summary>Puis-je envoyer des soumissions et des factures depuis le CRM ?</summary>
-      <p>Oui. Ajoutez des produits de votre liste de prix à une affaire, créez la soumission et envoyez-la en PDF à vos couleurs. Quand le client l&#x27;accepte, envoyez la facture de la même façon, depuis la même affaire.</p>
+      <p>Oui. Ajoutez des produits de votre liste de prix à une affaire, créez la soumission, puis envoyez-la par courriel : un lien privé que votre client peut signer, ou un PDF à vos couleurs. Les factures partent de la même façon, depuis la même affaire.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Comment un client signe-t-il une soumission dans l&#x27;Espace client ?</summary>
+      <p>Vous lui envoyez un lien privé. Il ouvre la soumission sur son téléphone ou son ordinateur, sans créer de compte, puis tape ou dessine sa signature et entre un code à 6 chiffres reçu par courriel. Chacun reçoit le PDF signé, qui indique qui a signé et quand, et l&#x27;affaire passe à « gagnée » toute seule. Certains documents, comme les actes notariés, exigent plus que ce type de signature : en cas de doute, demandez à votre avocat.</p>
     </details>
     <details class="faq-item">
       <summary>Pouvez-vous importer nos données d&#x27;un autre CRM ou de tableurs ?</summary>
@@ -459,8 +481,8 @@
     <div class="footer-brand"><img src="/assets/brand/clutek-logo.svg" alt="Clutek" width="120" height="27"><span>Toujours un Clu d'avance.</span></div>
     <nav aria-label="Footer">
       <a href="#crm">Le CRM</a>
+      <a href="#deal-room">Signature en ligne</a>
       <a href="#pricing">Tarifs</a>
-      <a href="#features">Fonctionnalités</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Nous joindre</a>
       <a href="/" lang="en">English</a>
@@ -491,6 +513,6 @@
 </div>
 
 <script src="/assets/3d/form.js?v=96eb5d289d" defer></script>
-<script type="module" src="/assets/3d/app.js?v=1ddb97920b"></script>
+<script type="module" src="/assets/3d/app.js?v=957b0c98ce"></script>
 </body>
 </html>
