@@ -35,7 +35,6 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
     <a href="#deal-room">Deal Room</a>
     <a href="#custom">Customization</a>
     <a href="#pricing">Pricing</a>
-    <a href="#features">Features</a>
     <a href="#faq">FAQ</a>
     <a href="/fr/" lang="fr" hreflang="fr-ca">FR</a>
     <a class="btn btn-sm" href="#contact">Book a demo</a>''',
@@ -43,13 +42,12 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
     <a href="#deal-room">Signature en ligne</a>
     <a href="#custom">Personnalisation</a>
     <a href="#pricing">Tarifs</a>
-    <a href="#features">Fonctionnalités</a>
     <a href="#faq">FAQ</a>
     <a href="/" lang="en" hreflang="en-ca">EN</a>
     <a class="btn btn-sm" href="#contact">Réserver une démo</a>'''),
     ('aria-label="Open menu"', 'aria-label="Ouvrir le menu"'),
-    ('<a href="#crm">The CRM</a><a href="#deal-room">Deal Room</a><a href="#custom">Customization</a><a href="#pricing">Pricing</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>',
-     '<a href="#crm">Le CRM</a><a href="#deal-room">Signature en ligne</a><a href="#custom">Personnalisation</a><a href="#pricing">Tarifs</a><a href="#features">Fonctionnalités</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>'),
+    ('<a href="#crm">The CRM</a><a href="#deal-room">Deal Room</a><a href="#custom">Customization</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>',
+     '<a href="#crm">Le CRM</a><a href="#deal-room">Signature en ligne</a><a href="#custom">Personnalisation</a><a href="#pricing">Tarifs</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>'),
     ('<span class="tag-new">New</span>Get your quotes signed online', '<span class="tag-new">Nouveau</span>Vos soumissions signées en ligne'),
     ('<h1>From first click<br>to <span class="grad">closed deal.</span></h1>', '<h1>Du premier clic<br>à la <span class="grad">vente conclue.</span></h1>'),
     ('Capture leads from your website, nurture them with drip campaigns, send quotes your customers sign online, and close deals, in one CRM shaped around your business.',
@@ -71,6 +69,8 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
      '<strong>Votre client signe en ligne</strong><em>Dans son Espace client, il ouvre le lien, lit la soumission et la signe. Aucun compte à créer.</em>'),
     ('<strong>The deal closes itself</strong><em>You get a notification, you both get the signed PDF, and the deal moves to won in your pipeline.</em>',
      '<strong>L\'affaire se conclut toute seule</strong><em>Vous recevez une notification, chacun reçoit le PDF signé, et l\'affaire passe à « gagnée » dans votre pipeline.</em>'),
+    ('<p class="also wrap"><strong>Also included:</strong> reports sent to your inbox, one search for everything, and a way to restore what gets deleted by mistake.</p>',
+     '<p class="also wrap"><strong>Aussi inclus :</strong> des rapports envoyés par courriel, une recherche globale et la restauration de ce qui est supprimé par erreur.</p>'),
     ('Real screen recordings of Clutek CRM, shown with a demo company and made-up data.',
      'Vraies captures vidéo de Clutek CRM, avec une entreprise de démonstration et des données fictives.'),
     ('<p class="eyebrow"><span class="tag-new">New</span>The Deal Room</p>', '<p class="eyebrow"><span class="tag-new">Nouveau</span>L\'Espace client</p>'),
@@ -134,29 +134,6 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
     ('<dt>Partner in charge</dt>', '<dt>Associé responsable</dt>'), ('<dt>Renewal date</dt><dd>Dec 1, 2027</dd>', '<dt>Renouvellement</dt><dd>1er déc. 2027</dd>'),
     ("<b>Routing</b>New audit requests go straight to the audit team.", "<b>Acheminement</b>Les nouvelles demandes d'audit vont directement à l'équipe d'audit."),
     ('Examples with made-up data. Same CRM, set up three different ways.', 'Exemples avec des données fictives. Le même CRM, configuré de trois façons.'),
-    ('<p class="eyebrow">And a lot more</p>', '<p class="eyebrow">Et bien plus</p>'),
-    ('<h2 id="caps-title">Everything your team needs.<br><span class="grad">Nothing it doesn\'t.</span></h2>',
-     '<h2 id="caps-title">Tout ce dont votre équipe a besoin.<br><span class="grad">Rien de superflu.</span></h2>'),
-    ('<h3>Pipeline board</h3><p>See every deal by stage, with totals that update as deals move.</p>', '<h3>Tableau du pipeline</h3><p>Chaque affaire par étape, avec des totaux qui se mettent à jour quand elles avancent.</p>'),
-    ('<h3>Email built in</h3><p>Write, send and save emails from any lead, contact or deal, with templates and your signature.</p>', '<h3>Courriel intégré</h3><p>Rédigez, envoyez et enregistrez vos courriels depuis un prospect, un contact ou une affaire, avec modèles et signature.</p>'),
-    ('<h3>Drip campaigns</h3><p>Automatic emails, calls and reminders on the schedule you set.</p>', '<h3>Campagnes de courriels automatisés</h3><p>Courriels, appels et rappels automatiques, selon l\'horaire que vous choisissez.</p>'),
-    ('<h3>Products and prices</h3><p>Your products and prices, ready to add to any deal or quote.</p>', '<h3>Produits et prix</h3><p>Vos produits et vos prix, prêts à ajouter à une affaire ou une soumission.</p>'),
-    ('<h3>Tasks and calendar</h3><p>To-dos, meetings and reminders, linked to the right lead or deal.</p>', '<h3>Tâches et calendrier</h3><p>Tâches, rencontres et rappels, liés au bon prospect ou à la bonne affaire.</p>'),
-    ('<h3>Search everything</h3><p>One search box finds leads, contacts, companies and deals as you type.</p>', '<h3>Recherche globale</h3><p>Une seule barre de recherche trouve prospects, contacts, entreprises et affaires pendant que vous tapez.</p>'),
-    ('<h3>Reports and dashboards</h3><p>Know your numbers, and get reports by email on your schedule.</p>', '<h3>Rapports et tableaux de bord</h3><p>Suivez vos chiffres et recevez vos rapports par courriel, à l\'horaire voulu.</p>'),
-    ('<h3>Undo and restore</h3><p>Deleted something by mistake? Restore it in a click.</p>', '<h3>Annuler et restaurer</h3><p>Supprimé par erreur ? Restaurez-le en un clic.</p>'),
-    ('<p class="eyebrow">Why Clutek</p>', '<p class="eyebrow">Pourquoi Clutek</p>'),
-    ('<h2 id="why-title">A CRM that fits how you sell.</h2>', '<h2 id="why-title">Un CRM adapté à votre façon de vendre.</h2>'),
-    ('<h3>Set up around your process</h3><p>We configure your stages, fields, email templates and quote templates with you, so the CRM matches how your team already works.</p>',
-     '<h3>Configuré selon vos processus</h3><p>Nous configurons avec vous vos étapes, vos champs, vos modèles de courriels et de soumissions, pour que le CRM suive la façon de travailler de votre équipe.</p>'),
-    ('<h3>Bring your data with you</h3><p>We import any data you have, not just contacts, companies and deals: products, projects, orders, assets or anything else you track, from spreadsheets or the CRM you use today.</p>',
-     '<h3>Vos données vous suivent</h3><p>Nous importons toutes vos données, pas seulement les contacts, entreprises et affaires : produits, projets, commandes, équipements ou tout ce que vous suivez, depuis vos tableurs ou votre CRM actuel.</p>'),
-    ('<h3>Talk to the people who build it</h3><p>A local team in Montreal, in English or French, that knows the product inside out.</p>',
-     '<h3>Parlez à ceux qui le conçoivent</h3><p>Une équipe locale à Montréal, en français ou en anglais, qui connaît le produit sur le bout des doigts.</p>'),
-    ('<h3>Demo</h3><p>We show you the CRM with your own sales process.</p>', '<h3>Démo</h3><p>Nous vous présentons le CRM avec votre propre processus de vente.</p>'),
-    ('<h3>Setup</h3><p>We configure it for your team and connect your website form.</p>', '<h3>Configuration</h3><p>Nous le configurons pour votre équipe et branchons le formulaire de votre site.</p>'),
-    ('<h3>Import</h3><p>We move your data in and check it with you.</p>', '<h3>Importation</h3><p>Nous importons vos données et les validons avec vous.</p>'),
-    ('<h3>Go live</h3><p>We train your team and stay with you after launch.</p>', '<h3>Mise en service</h3><p>Nous formons votre équipe et restons à vos côtés après le lancement.</p>'),
     ('<h2 id="faq-title">Common questions</h2>', '<h2 id="faq-title">Questions fréquentes</h2>'),
     ('<p class="eyebrow">Get in touch</p>', '<p class="eyebrow">Nous joindre</p>'),
     ('<h2 id="contact-title">See Clutek CRM<br><span class="grad">with your own data.</span></h2>', '<h2 id="contact-title">Découvrez Clutek CRM<br><span class="grad">avec vos propres données.</span></h2>'),
@@ -179,14 +156,12 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
     ('''      <a href="#crm">The CRM</a>
       <a href="#deal-room">Deal Room</a>
       <a href="#pricing">Pricing</a>
-      <a href="#features">Features</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a href="/fr/" lang="fr">Français</a>''',
      '''      <a href="#crm">Le CRM</a>
       <a href="#deal-room">Signature en ligne</a>
       <a href="#pricing">Tarifs</a>
-      <a href="#features">Fonctionnalités</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Nous joindre</a>
       <a href="/" lang="en">English</a>'''),
