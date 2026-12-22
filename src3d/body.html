@@ -7,6 +7,7 @@
   <a class="nav-logo" href="/" aria-label="Clutek home"><img src="/assets/brand/clutek-logo.svg" alt="Clutek" width="148" height="34"></a>
   <nav class="nav-links" aria-label="Main">
     <a href="#crm">The CRM</a>
+    <a href="#deal-room">Deal Room</a>
     <a href="#custom">Customization</a>
     <a href="#pricing">Pricing</a>
     <a href="#features">Features</a>
@@ -17,16 +18,16 @@
   <button class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#crm">The CRM</a><a href="#custom">Customization</a><a href="#pricing">Pricing</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>
+  <a href="#crm">The CRM</a><a href="#deal-room">Deal Room</a><a href="#custom">Customization</a><a href="#pricing">Pricing</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>
 </div>
 
 <main id="main">
 
 <!-- ═════════ HERO ═════════ -->
 <section class="hero" id="top">
-  <p class="pill"><span class="dot"></span>Clutek CRM · Made for your business</p>
+  <a class="pill pill-link" href="#deal-room"><span class="tag-new">New</span>Get your quotes signed online<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <h1>From first click<br>to <span class="grad">closed deal.</span></h1>
-  <p class="lead">Capture leads from your website, nurture them with drip campaigns, send quotes and invoices, and close deals, in one CRM shaped around your business.</p>
+  <p class="lead">Capture leads from your website, nurture them with drip campaigns, send quotes your customers sign online, and close deals, in one CRM shaped around your business.</p>
   <div class="hero-cta">
     <a class="btn" href="#crm">See it in action</a>
     <a class="btn btn-ghost" href="#contact">Book a demo</a>
@@ -43,9 +44,9 @@
         <li data-clip="web-lead"><button type="button"><span class="num">02</span><span><strong>Website visitors become leads</strong><em>Someone fills in the form on your website and a new lead appears in the CRM, ready to work.</em></span></button></li>
         <li data-clip="nurture"><button type="button"><span class="num">03</span><span><strong>Drip campaigns, sent for you</strong><em>Add the lead to a drip campaign. The CRM sends each email on schedule and logs it on the lead.</em></span></button></li>
         <li data-clip="convert"><button type="button"><span class="num">04</span><span><strong>Turn the lead into a deal</strong><em>When the lead is ready, one click creates the company, the contact and the deal.</em></span></button></li>
-        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Quote with your own products</strong><em>Pick products from your price list, create the quote and email it as a branded PDF.</em></span></button></li>
-        <li data-clip="invoice"><button type="button"><span class="num">06</span><span><strong>Send the invoice</strong><em>Once the quote is accepted, send the invoice PDF from the same deal.</em></span></button></li>
-        <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>Close it in your pipeline</strong><em>Mark the deal as won and watch your pipeline update.</em></span></button></li>
+        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Quote with your own products</strong><em>Pick products from your price list, create the quote and email your customer a private link.</em></span></button></li>
+        <li data-clip="deal-room"><button type="button"><span class="num">06</span><span><strong>They sign it online</strong><em>In the Deal Room, your customer opens the link, reads the quote and signs it. No account needed.</em></span></button></li>
+        <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>The deal closes itself</strong><em>You get a notification, you both get the signed PDF, and the deal moves to won in your pipeline.</em></span></button></li>
       </ol>
 
       <div class="display-wrap" id="laptopWrap">
@@ -61,6 +62,52 @@
     </div>
   </div>
   <p class="note wrap">Real screen recordings of Clutek CRM, shown with a demo company and made-up data.</p>
+</section>
+
+<!-- ═════════ DEAL ROOM: the customer signs on a phone, and your side reacts at the same moments ═════════ -->
+<section class="room" id="deal-room" aria-labelledby="room-title">
+  <div class="room-panel">
+    <div class="room-head">
+      <p class="eyebrow"><span class="tag-new">New</span>The Deal Room</p>
+      <h2 id="room-title">Send a link.<br><span class="signed">Get it signed.<svg viewBox="0 0 360 34" fill="none" aria-hidden="true"><path pathLength="1" d="M4 20c38-13 70-15 92-9 16 5-2 18-12 13s14-17 46-17 34 14 22 15 8-13 52-13 118 3 150 5c-52 1-104 4-152 13"/></svg></span></h2>
+      <p class="lead">Your customer opens the quote on a private page, reads it and signs it on the spot. No account, no printing, no scanning.</p>
+    </div>
+
+    <div class="room-stage" id="roomStage">
+      <div class="room-scene">
+        <div class="room-paper" data-show="copy"><!--ROOM_PAPER--></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="phone-bar" aria-hidden="true"><b>9:41</b><i></i><svg viewBox="0 0 54 14" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="4.7" y="5.5" width="3" height="7.5" rx="1"/><rect x="9.4" y="3" width="3" height="10" rx="1"/><rect x="14.1" y=".5" width="3" height="12.5" rx="1"/><rect x="28.5" y="1.5" width="21" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="30.3" y="3.3" width="17.4" height="7.4" rx="2"/><path d="M51 5.2v3.6c.9-.3 1.5-1 1.5-1.8S51.9 5.5 51 5.2Z" opacity=".5"/></svg></div>
+<!--ROOM_VIDEO-->
+            <div class="phone-url" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="10" height="7" rx="1.8"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>crm.northwind-demo.com</span></div>
+          </div>
+        </div>
+        <div class="room-note n1" data-show="open"><span class="room-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><p><small>In your CRM</small><strong>Your quote was opened</strong><span>Harbourline – Fleet tracking 2027</span></p></div>
+        <div class="room-note n2" data-show="signed"><span class="room-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5c2.5 0 4-9.5 6.5-9.5s0 8 2.5 8 2-4 4-4 1 3 5 3"/><path d="M3 21h18"/></svg></span><p><small>In your CRM</small><strong>Claire Bergeron signed the quote</strong><span>Harbourline – Fleet tracking 2027</span></p></div>
+        <div class="room-note n3" data-show="copy"><span class="room-ico won" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><p><small>In your pipeline</small><strong>$109,500 won</strong><span>Harbourline Freight – Fleet tracking</span></p></div>
+      </div>
+      <p class="room-cap">Your customer's phone<button type="button" id="roomPause" aria-label="Pause the video" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></p>
+    </div>
+
+    <div class="room-side">
+      <ol class="room-steps" id="roomSteps">
+        <li><button type="button"><strong>They open your link</strong><em>Your quote, your logo and a note from you, on a phone or a computer.</em></button></li>
+        <li><button type="button"><strong>They sign with a finger</strong><em>Or they type their name, if they prefer. What they sign is exactly the quote they read.</em></button></li>
+        <li><button type="button"><strong>A code confirms it's them</strong><em>The 6-digit code goes only to the email address you chose, and it works for 10 minutes.</em></button></li>
+        <li><button type="button"><strong>The deal moves to won</strong><em>By itself. You both get the signed PDF, which shows who signed it and when.</em></button></li>
+      </ol>
+      <a class="btn" href="#contact">See it with your own quote</a>
+    </div>
+
+    <ul class="room-facts">
+      <li><strong>You know when they open it</strong>A notification in your CRM, the moment they look at your quote.</li>
+      <li><strong>English or French</strong>You choose the language of the page and the emails for each customer.</li>
+      <li><strong>You stay in control</strong>Set the last day to sign, send a new version or turn the link off.</li>
+      <li><strong>Part of your CRM</strong>No separate e-signature subscription to pay for.</li>
+    </ul>
+  </div>
+  <p class="note wrap">Real screen recording of the Deal Room, shown with a demo company and made-up data.</p>
 </section>
 
 <!-- ═════════ CUSTOMIZATION ═════════ -->
@@ -265,6 +312,7 @@
     <div class="footer-brand"><img src="/assets/brand/clutek-logo.svg" alt="Clutek" width="120" height="27"><span>Always a Clu ahead.</span></div>
     <nav aria-label="Footer">
       <a href="#crm">The CRM</a>
+      <a href="#deal-room">Deal Room</a>
       <a href="#pricing">Pricing</a>
       <a href="#features">Features</a>
       <a href="#faq">FAQ</a>

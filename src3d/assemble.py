@@ -22,8 +22,12 @@ FAQ = [
      "Yes. Drip campaigns send a series of emails and reminders on the schedule you choose, from your own email domain. "
      "Every email is saved on the lead, and you can pause or stop a campaign at any time."),
     ("Can I send quotes and invoices from the CRM?",
-     "Yes. Add products from your price list to a deal, create a quote and email it as a branded PDF. "
-     "When the client accepts, send the invoice the same way from the same deal."),
+     "Yes. Add products from your price list to a deal, create a quote, then email it as a private link your customer can sign, "
+     "or as a branded PDF. Invoices go out the same way, from the same deal."),
+    ("How do customers sign a quote in the Deal Room?",
+     "You send them a private link. They open the quote on a phone or a computer, without creating an account, then type or draw their "
+     "signature and enter a 6-digit code sent to their email. You both get the signed PDF, which shows who signed and when, and the deal "
+     "moves to won by itself. Some documents, like notarized ones, need more than this kind of signature: ask your lawyer if you're not sure."),
     ("Can you move our data from another CRM or from spreadsheets?",
      "Yes. We can import any set of data, not just contacts, companies and deals: products, projects, orders, assets, history or anything else you track. We check the result with you before you go live."),
     ("How do I get started?",
@@ -36,10 +40,15 @@ CLIPS = [  # file name, accessible label
     ("web-lead", "A website form creates a new lead"),
     ("nurture", "The lead is added to a drip campaign and the emails are sent"),
     ("convert", "Turning the lead into a deal"),
-    ("quote", "Adding products and emailing a quote"),
-    ("invoice", "Emailing the invoice"),
-    ("won", "Marking the deal as won in the pipeline"),
+    ("quote", "Adding products, then emailing the quote as a private link"),
+    ("deal-room", "The customer opens the quote, signs it and confirms with a code"),
+    ("won", "The signed quote moves the deal to won in the pipeline"),
 ]
+# Deal Room section: what the phone video and the signed page show. ROOM_MARKS holds the moments of the video (in seconds)
+# that light up the steps and the cards around the phone, so it changes with every new recording.
+ROOM_LABELS = ("A customer reads a quote on a phone, signs it with a finger and enters the code from their email",
+               "Last page of the signed PDF: the signature, who signed, when, and what happened")
+ROOM_MARKS = json.load(open('src3d/room.json', encoding='utf-8'))
 
 def videos(labels, folder):
     out = []
@@ -49,6 +58,13 @@ def videos(labels, folder):
         out.append(f'                <video class="clip{" on" if i == 0 else ""}" data-clip="{name}" muted playsinline preload="{pre}" '
                    f'poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(label)}"><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>')
     return '\n'.join(out)
+
+def room(labels, folder):
+    video, paper = map(html.escape, labels)
+    marks = html.escape(json.dumps(ROOM_MARKS['fr' if folder else 'en'], separators=(',', ':')))
+    return (f'            <video id="roomVideo" width="720" height="1366" muted playsinline preload="none" poster="/assets/crm/{folder}phone.webp" '
+            f'data-marks="{marks}" aria-label="{video}"><source src="/assets/crm/{folder}phone.mp4" type="video/mp4"></video>',
+            f'<img src="/assets/crm/{folder}signed.webp" width="600" height="776" loading="lazy" alt="{paper}">')
 
 # Our CSS and JS get ?v=<content hash> in the page, so browsers that kept an older copy fetch the new one after each change.
 VERSIONED = ['assets/3d/site3d.css', 'assets/3d/crm-ui.css', 'assets/3d/form.js', 'assets/3d/app.js']
@@ -63,12 +79,13 @@ def versioned(page):
         page = page.replace(link, '"/' + path + '?v=' + digest + '"')
     return page
 
-def build(head, body, faq, clip_labels, folder, out):
+def build(head, body, faq, clip_labels, room_labels, folder, out):
     faq_json = json.dumps([{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
                           ensure_ascii=False, indent=2).replace('\n', '\n      ')
     head = head.replace('<!--FAQ_JSON-->', faq_json)
     items = '\n'.join(f'    <details class="faq-item">\n      <summary>{html.escape(q)}</summary>\n      <p>{html.escape(a)}</p>\n    </details>' for q, a in faq)
-    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--VIDEOS-->', videos(clip_labels, folder))
+    phone, paper = room(room_labels, folder)
+    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--VIDEOS-->', videos(clip_labels, folder)).replace('<!--ROOM_VIDEO-->', phone).replace('<!--ROOM_PAPER-->', paper)
     page = versioned(head + body)
     open(out, 'w', encoding='utf-8').write(page)
     print(out, len(page))
@@ -85,6 +102,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fr
 head = open('src3d/head.html', encoding='utf-8').read()
 body = open('src3d/body.html', encoding='utf-8').read()
-build(head, body, FAQ, dict(CLIPS), '', 'index.html')
+build(head, body, FAQ, dict(CLIPS), ROOM_LABELS, '', 'index.html')
 os.makedirs('fr', exist_ok=True)
-build(translate(head, fr.HEAD, 'head.html'), translate(body, fr.BODY, 'body.html'), fr.FAQ, fr.CLIP_LABELS, 'fr/', 'fr/index.html')  # French clips: the CRM in French
+build(translate(head, fr.HEAD, 'head.html'), translate(body, fr.BODY, 'body.html'), fr.FAQ, fr.CLIP_LABELS, fr.ROOM_LABELS, 'fr/', 'fr/index.html')  # French clips: the CRM in French

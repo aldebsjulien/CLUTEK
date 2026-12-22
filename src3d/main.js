@@ -107,6 +107,67 @@ new IntersectionObserver(([e]) => {
 }).observe(track);
 onScroll();
 
+/* ───────── Deal Room: a real signing on a phone. The steps and the cards around it follow the video ───────── */
+const room = document.getElementById('roomStage');
+if (room) {
+  const section = room.closest('.room'), scene = room.querySelector('.room-scene'), video = document.getElementById('roomVideo');
+  const steps = [...document.getElementById('roomSteps').children], cards = [...room.querySelectorAll('[data-show]')], pause = document.getElementById('roomPause');
+  const marks = JSON.parse(video.dataset.marks);
+  const starts = [marks.open, marks.sign, marks.code, marks.signed], ends = [...starts.slice(1), marks.end];
+  const LATER = 0.7;    // a notification shows up a moment after what it is about
+  const HOLD = 3200;    // time to look at the end before it starts again (ms)
+  let seen = false, stopped = reduceMotion, again = 0;
+
+  const play = () => { if (seen && !stopped) video.play().catch(() => {}); };
+  function paint() {
+    const t = video.currentTime;
+    let on = starts.length - 1;
+    while (on > 0 && t < starts[on]) on--;
+    steps.forEach((li, k) => li.classList.toggle('on', k === on));
+    steps[on].firstElementChild.style.setProperty('--p', MathUtils.clamp((t - starts[on]) / (ends[on] - starts[on]), 0, 1).toFixed(4));
+    cards.forEach(c => c.classList.toggle('show', reduceMotion || t >= marks[c.dataset.show] + LATER));
+  }
+  (function follow() { if (seen) paint(); requestAnimationFrame(follow); })();
+  paint();
+
+  video.addEventListener('ended', () => { again = setTimeout(() => { video.currentTime = 0; play(); }, HOLD); });
+  steps.forEach((li, k) => li.addEventListener('click', () => {
+    clearTimeout(again);
+    video.preload = 'auto';
+    video.currentTime = starts[k] + 0.01;
+    paint(); play();
+  }));
+  pause.addEventListener('click', () => {
+    stopped = !stopped;
+    pause.setAttribute('aria-pressed', String(stopped));
+    clearTimeout(again);
+    if (stopped) video.pause(); else { if (video.ended) video.currentTime = 0; play(); }
+  });
+  pause.setAttribute('aria-pressed', String(stopped));
+
+  // Load the video when it gets close, and play it only while it is on screen.
+  new IntersectionObserver(([e], self) => { if (e.isIntersecting) { video.preload = 'auto'; self.disconnect(); } }, { rootMargin: '900px 0px' }).observe(section);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) section.classList.add('in'); }, { threshold: 0.2 }).observe(section);
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    clearTimeout(again);
+    if (!seen) video.pause();
+    else { if (video.ended) video.currentTime = 0; play(); }
+  }, { threshold: 0.35 }).observe(scene);
+
+  // The phone turns towards you as it comes in, then leans with the pointer.
+  const wide = matchMedia('(min-width: 1081px)');
+  const turn = () => {
+    const r = room.getBoundingClientRect(), k = reduceMotion ? 1 : MathUtils.clamp((innerHeight - r.top) / innerHeight, 0, 1);
+    scene.style.setProperty('--ry', `${(wide.matches ? -40 + k * 23 : -26 + k * 15) + tiltX * 12}deg`);
+    scene.style.setProperty('--rx', `${14 - k * 9 - tiltY * 8}deg`);
+  };
+  addEventListener('scroll', turn, { passive: true });
+  addEventListener('resize', turn);
+  if (finePointer && !reduceMotion) addEventListener('pointermove', turn, { passive: true });
+  turn();
+}
+
 /* ───────── Customization: the same CRM set up for three businesses ───────── */
 const biz = document.getElementById('biz');
 if (biz) {

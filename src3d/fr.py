@@ -3,20 +3,20 @@
 HEAD = [
     ('<html lang="en">', '<html lang="fr">'),
     ('<title>Clutek CRM | From website lead to closed deal, in one CRM</title>', '<title>Clutek CRM | Du prospect web à la vente conclue, dans un seul CRM</title>'),
-    ('content="Clutek CRM brings website leads, drip campaigns, deals, quotes and invoices into one simple CRM. Shaped around your business, set up with you in English or French."',
-     'content="Clutek CRM réunit les prospects de votre site web, les campagnes de courriels automatisés, les affaires, les soumissions et les factures dans un seul CRM simple. Adapté à votre entreprise, configuré avec vous en français ou en anglais."'),
+    ('content="Clutek CRM: website leads, drip campaigns, deals and quotes your customers sign online, in one simple CRM. Shaped around your business, in English or French."',
+     'content="Clutek CRM : prospects web, campagnes de courriels automatisés, affaires et soumissions que vos clients signent en ligne, dans un seul CRM simple, adapté à votre entreprise."'),
     ('<link rel="canonical" href="https://clutek.ca/">', '<link rel="canonical" href="https://clutek.ca/fr/">'),
     ('<meta property="og:url" content="https://clutek.ca/">', '<meta property="og:url" content="https://clutek.ca/fr/">'),
     ('<meta property="og:title" content="Clutek CRM: from website lead to closed deal">', '<meta property="og:title" content="Clutek CRM : du prospect web à la vente conclue">'),
-    ('<meta property="og:description" content="Website leads, drip campaigns, deals, quotes and invoices in one simple CRM, shaped around your business.">',
-     '<meta property="og:description" content="Prospects web, campagnes de courriels automatisés, affaires, soumissions et factures dans un seul CRM simple, adapté à votre entreprise.">'),
+    ('<meta property="og:description" content="Website leads, drip campaigns, deals and quotes your customers sign online, in one simple CRM shaped around your business.">',
+     '<meta property="og:description" content="Prospects web, campagnes de courriels automatisés, affaires et soumissions que vos clients signent en ligne, dans un seul CRM simple, adapté à votre entreprise.">'),
     ('<meta property="og:locale" content="en_CA">\n<meta property="og:locale:alternate" content="fr_CA">', '<meta property="og:locale" content="fr_CA">\n<meta property="og:locale:alternate" content="en_CA">'),
     ('<meta name="twitter:title" content="Clutek CRM: from website lead to closed deal">', '<meta name="twitter:title" content="Clutek CRM : du prospect web à la vente conclue">'),
-    ('<meta name="twitter:description" content="Website leads, drip campaigns, deals, quotes and invoices in one simple CRM, shaped around your business.">',
-     '<meta name="twitter:description" content="Prospects web, campagnes de courriels automatisés, affaires, soumissions et factures dans un seul CRM simple, adapté à votre entreprise.">'),
+    ('<meta name="twitter:description" content="Website leads, drip campaigns, deals and quotes your customers sign online, in one simple CRM shaped around your business.">',
+     '<meta name="twitter:description" content="Prospects web, campagnes de courriels automatisés, affaires et soumissions que vos clients signent en ligne, dans un seul CRM simple, adapté à votre entreprise.">'),
     ('"slogan": "Always a Clu ahead",', '"slogan": "Toujours un Clu d\'avance",'),
-    ('"description": "A CRM for growing sales teams: website forms, drip email campaigns, leads, companies, deals and a pipeline board, products and prices, quotes and invoices as PDFs, tasks and calendar.",',
-     '"description": "Un CRM pour les équipes de vente en croissance : formulaires de site web, campagnes de courriels automatisés, prospects, entreprises, affaires et tableau du pipeline, produits et prix, soumissions et factures en PDF, tâches et calendrier.",'),
+    ('"description": "A CRM for growing sales teams: website forms, drip email campaigns, leads, companies, deals and a pipeline board, products and prices, quotes signed online, invoices, tasks and calendar.",',
+     '"description": "Un CRM pour les équipes de vente en croissance : formulaires de site web, campagnes de courriels automatisés, prospects, entreprises, affaires et tableau du pipeline, produits et prix, soumissions signées en ligne, factures, tâches et calendrier.",'),
     ('"inLanguage": ["en-CA", "fr-CA"]', '"inLanguage": "fr-CA"'),
 ]
 
@@ -32,6 +32,7 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
     ('<a class="skip" href="#main">Skip to content</a>', '<a class="skip" href="#main">Aller au contenu</a>'),
     ('<a class="nav-logo" href="/" aria-label="Clutek home">', '<a class="nav-logo" href="/fr/" aria-label="Accueil Clutek">'),
     ('''    <a href="#crm">The CRM</a>
+    <a href="#deal-room">Deal Room</a>
     <a href="#custom">Customization</a>
     <a href="#pricing">Pricing</a>
     <a href="#features">Features</a>
@@ -39,6 +40,7 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
     <a href="/fr/" lang="fr" hreflang="fr-ca">FR</a>
     <a class="btn btn-sm" href="#contact">Book a demo</a>''',
      '''    <a href="#crm">Le CRM</a>
+    <a href="#deal-room">Signature en ligne</a>
     <a href="#custom">Personnalisation</a>
     <a href="#pricing">Tarifs</a>
     <a href="#features">Fonctionnalités</a>
@@ -46,12 +48,12 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
     <a href="/" lang="en" hreflang="en-ca">EN</a>
     <a class="btn btn-sm" href="#contact">Réserver une démo</a>'''),
     ('aria-label="Open menu"', 'aria-label="Ouvrir le menu"'),
-    ('<a href="#crm">The CRM</a><a href="#custom">Customization</a><a href="#pricing">Pricing</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>',
-     '<a href="#crm">Le CRM</a><a href="#custom">Personnalisation</a><a href="#pricing">Tarifs</a><a href="#features">Fonctionnalités</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>'),
-    ('Clutek CRM · Made for your business', 'Clutek CRM · Fait pour votre entreprise'),
+    ('<a href="#crm">The CRM</a><a href="#deal-room">Deal Room</a><a href="#custom">Customization</a><a href="#pricing">Pricing</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/fr/" lang="fr">Français</a><a class="btn" href="#contact">Book a demo</a>',
+     '<a href="#crm">Le CRM</a><a href="#deal-room">Signature en ligne</a><a href="#custom">Personnalisation</a><a href="#pricing">Tarifs</a><a href="#features">Fonctionnalités</a><a href="#faq">FAQ</a><a href="/" lang="en">English</a><a class="btn" href="#contact">Réserver une démo</a>'),
+    ('<span class="tag-new">New</span>Get your quotes signed online', '<span class="tag-new">Nouveau</span>Vos soumissions signées en ligne'),
     ('<h1>From first click<br>to <span class="grad">closed deal.</span></h1>', '<h1>Du premier clic<br>à la <span class="grad">vente conclue.</span></h1>'),
-    ('Capture leads from your website, nurture them with drip campaigns, send quotes and invoices, and close deals, in one CRM shaped around your business.',
-     'Captez les prospects de votre site web, nourrissez-les avec des campagnes de courriels automatisés, envoyez soumissions et factures, et concluez vos ventes, dans un CRM taillé pour votre entreprise.'),
+    ('Capture leads from your website, nurture them with drip campaigns, send quotes your customers sign online, and close deals, in one CRM shaped around your business.',
+     'Captez les prospects de votre site web, nourrissez-les avec des campagnes de courriels automatisés, envoyez des soumissions que vos clients signent en ligne et concluez vos ventes, dans un CRM taillé pour votre entreprise.'),
     ('<a class="btn" href="#crm">See it in action</a>', '<a class="btn" href="#crm">Voir le CRM en action</a>'),
     ('<a class="btn btn-ghost" href="#contact">Book a demo</a>', '<a class="btn btn-ghost" href="#contact">Réserver une démo</a>'),
     ('aria-label="Clutek CRM, step by step"', 'aria-label="Clutek CRM, étape par étape"'),
@@ -63,14 +65,37 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
      '<strong>Des campagnes de courriels envoyées pour vous</strong><em>Ajoutez le prospect à une campagne de courriels automatisés. Le CRM envoie chaque courriel au bon moment et le consigne sur le prospect.</em>'),
     ('<strong>Turn the lead into a deal</strong><em>When the lead is ready, one click creates the company, the contact and the deal.</em>',
      '<strong>Du prospect à l\'affaire</strong><em>Quand le prospect est prêt, un clic crée l\'entreprise, le contact et l\'affaire.</em>'),
-    ('<strong>Quote with your own products</strong><em>Pick products from your price list, create the quote and email it as a branded PDF.</em>',
-     '<strong>Une soumission avec vos produits</strong><em>Choisissez vos produits dans votre liste de prix, créez la soumission et envoyez-la en PDF à vos couleurs.</em>'),
-    ('<strong>Send the invoice</strong><em>Once the quote is accepted, send the invoice PDF from the same deal.</em>',
-     '<strong>Envoyez la facture</strong><em>Une fois la soumission acceptée, envoyez la facture en PDF depuis la même affaire.</em>'),
-    ('<strong>Close it in your pipeline</strong><em>Mark the deal as won and watch your pipeline update.</em>',
-     '<strong>Concluez dans votre pipeline</strong><em>Marquez l\'affaire comme gagnée et voyez votre pipeline se mettre à jour.</em>'),
+    ('<strong>Quote with your own products</strong><em>Pick products from your price list, create the quote and email your customer a private link.</em>',
+     '<strong>Une soumission avec vos produits</strong><em>Choisissez vos produits dans votre liste de prix, créez la soumission et envoyez un lien privé à votre client par courriel.</em>'),
+    ('<strong>They sign it online</strong><em>In the Deal Room, your customer opens the link, reads the quote and signs it. No account needed.</em>',
+     '<strong>Votre client signe en ligne</strong><em>Dans son Espace client, il ouvre le lien, lit la soumission et la signe. Aucun compte à créer.</em>'),
+    ('<strong>The deal closes itself</strong><em>You get a notification, you both get the signed PDF, and the deal moves to won in your pipeline.</em>',
+     '<strong>L\'affaire se conclut toute seule</strong><em>Vous recevez une notification, chacun reçoit le PDF signé, et l\'affaire passe à « gagnée » dans votre pipeline.</em>'),
     ('Real screen recordings of Clutek CRM, shown with a demo company and made-up data.',
      'Vraies captures vidéo de Clutek CRM, avec une entreprise de démonstration et des données fictives.'),
+    ('<p class="eyebrow"><span class="tag-new">New</span>The Deal Room</p>', '<p class="eyebrow"><span class="tag-new">Nouveau</span>L\'Espace client</p>'),
+    ('Send a link.<br><span class="signed">Get it signed.<svg', 'Envoyez un lien.<br><span class="signed">C\'est signé.<svg'),
+    ('Your customer opens the quote on a private page, reads it and signs it on the spot. No account, no printing, no scanning.',
+     'Votre client ouvre la soumission sur une page privée, la lit et la signe sur-le-champ. Aucun compte à créer, rien à imprimer, rien à numériser.'),
+    ('<small>In your CRM</small><strong>Your quote was opened</strong>', '<small>Dans votre CRM</small><strong>Votre soumission a été ouverte</strong>'),
+    ('<small>In your CRM</small><strong>Claire Bergeron signed the quote</strong>', '<small>Dans votre CRM</small><strong>Camille Tremblay a signé la soumission</strong>'),
+    ('<span>Harbourline – Fleet tracking 2027</span>', '<span>Transports Boréal – Suivi de flotte 2027</span>'),
+    ('<small>In your pipeline</small><strong>$109,500 won</strong><span>Harbourline Freight – Fleet tracking</span>', '<small>Dans votre pipeline</small><strong>79 500 $ gagnés</strong><span>Transports Boréal – Suivi de flotte</span>'),
+    ('<p class="room-cap">Your customer\'s phone<button type="button" id="roomPause" aria-label="Pause the video"', '<p class="room-cap">Le téléphone de votre client<button type="button" id="roomPause" aria-label="Mettre la vidéo en pause"'),
+    ('<strong>They open your link</strong><em>Your quote, your logo and a note from you, on a phone or a computer.</em>',
+     '<strong>Votre client ouvre le lien</strong><em>Votre soumission, votre logo et un mot de votre part, sur téléphone ou ordinateur.</em>'),
+    ('<strong>They sign with a finger</strong><em>Or they type their name, if they prefer. What they sign is exactly the quote they read.</em>',
+     '<strong>Il signe avec le doigt</strong><em>Ou il tape son nom, s\'il préfère. Il signe exactement la soumission qu\'il a lue.</em>'),
+    ('<strong>A code confirms it\'s them</strong><em>The 6-digit code goes only to the email address you chose, and it works for 10 minutes.</em>',
+     '<strong>Un code confirme son identité</strong><em>Le code à 6 chiffres est envoyé seulement à l\'adresse que vous avez choisie. Il expire après 10 minutes.</em>'),
+    ('<strong>The deal moves to won</strong><em>By itself. You both get the signed PDF, which shows who signed it and when.</em>',
+     '<strong>L\'affaire passe à « gagnée »</strong><em>Toute seule. Chacun reçoit le PDF signé, qui indique qui a signé et quand.</em>'),
+    ('>See it with your own quote</a>', '>Voyez-le avec votre soumission</a>'),
+    ('<strong>You know when they open it</strong>A notification in your CRM, the moment they look at your quote.', '<strong>Vous savez quand elle est ouverte</strong>Une notification dans votre CRM, dès que votre client regarde la soumission.'),
+    ('<strong>English or French</strong>You choose the language of the page and the emails for each customer.', '<strong>En français ou en anglais</strong>Vous choisissez la langue de la page et des courriels pour chaque client.'),
+    ('<strong>You stay in control</strong>Set the last day to sign, send a new version or turn the link off.', '<strong>Vous gardez le contrôle</strong>Fixez la date limite pour signer, envoyez une nouvelle version ou désactivez le lien.'),
+    ('<strong>Part of your CRM</strong>No separate e-signature subscription to pay for.', '<strong>Inclus dans votre CRM</strong>Aucun abonnement de signature électronique à payer en plus.'),
+    ('Real screen recording of the Deal Room, shown with a demo company and made-up data.', 'Vraie capture vidéo de l\'Espace client, avec une entreprise de démonstration et des données fictives.'),
     ('<p class="eyebrow">Made for your business</p>', '<p class="eyebrow">Fait pour votre entreprise</p>'),
     ('<h2 id="custom-title">Shaped around your business.<br><span class="grad">Not set in stone.</span></h2>',
      '<h2 id="custom-title">Taillé pour votre entreprise.<br><span class="grad">Rien n\'est figé.</span></h2>'),
@@ -152,12 +177,14 @@ BODY = [  # whole sections are translated first, as blocks, before shorter pairs
     ('Your information is sent directly and securely to our CRM.', 'Vos informations sont envoyées directement et de façon sécurisée à notre CRM.'),
     ('<span>Always a Clu ahead.</span>', '<span>Toujours un Clu d\'avance.</span>'),
     ('''      <a href="#crm">The CRM</a>
+      <a href="#deal-room">Deal Room</a>
       <a href="#pricing">Pricing</a>
       <a href="#features">Features</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a href="/fr/" lang="fr">Français</a>''',
      '''      <a href="#crm">Le CRM</a>
+      <a href="#deal-room">Signature en ligne</a>
       <a href="#pricing">Tarifs</a>
       <a href="#features">Fonctionnalités</a>
       <a href="#faq">FAQ</a>
@@ -188,8 +215,13 @@ FAQ = [
      "Oui. Les campagnes envoient une série de courriels et de rappels selon l'horaire que vous choisissez, depuis votre propre domaine. "
      "Chaque courriel est consigné sur le prospect, et vous pouvez mettre une campagne en pause ou l'arrêter à tout moment."),
     ("Puis-je envoyer des soumissions et des factures depuis le CRM ?",
-     "Oui. Ajoutez des produits de votre liste de prix à une affaire, créez la soumission et envoyez-la en PDF à vos couleurs. "
-     "Quand le client l'accepte, envoyez la facture de la même façon, depuis la même affaire."),
+     "Oui. Ajoutez des produits de votre liste de prix à une affaire, créez la soumission, puis envoyez-la par courriel : un lien privé "
+     "que votre client peut signer, ou un PDF à vos couleurs. Les factures partent de la même façon, depuis la même affaire."),
+    ("Comment un client signe-t-il une soumission dans l'Espace client ?",
+     "Vous lui envoyez un lien privé. Il ouvre la soumission sur son téléphone ou son ordinateur, sans créer de compte, puis tape ou dessine "
+     "sa signature et entre un code à 6 chiffres reçu par courriel. Chacun reçoit le PDF signé, qui indique qui a signé et quand, et l'affaire "
+     "passe à « gagnée » toute seule. Certains documents, comme les actes notariés, exigent plus que ce type de signature : en cas de doute, "
+     "demandez à votre avocat."),
     ("Pouvez-vous importer nos données d'un autre CRM ou de tableurs ?",
      "Oui. Nous pouvons importer n'importe quel ensemble de données, pas seulement les contacts, entreprises et affaires : produits, projets, commandes, équipements, historique ou tout ce que vous suivez. Nous validons le résultat avec vous avant la mise en service."),
     ("Comment commencer ?",
@@ -202,7 +234,10 @@ CLIP_LABELS = {
     "web-lead": "Un formulaire web crée un nouveau prospect",
     "nurture": "Le prospect est ajouté à une campagne automatisée et les courriels sont envoyés",
     "convert": "Le prospect devient une affaire",
-    "quote": "Ajout de produits et envoi d'une soumission par courriel",
-    "invoice": "Envoi de la facture par courriel",
-    "won": "L'affaire est marquée comme gagnée dans le pipeline",
+    "quote": "Ajout de produits, puis envoi de la soumission par un lien privé",
+    "deal-room": "Le client ouvre la soumission, la signe et confirme avec un code",
+    "won": "La soumission signée fait passer l'affaire à « gagnée » dans le pipeline",
 }
+
+ROOM_LABELS = ("Un client lit une soumission sur son téléphone, la signe avec le doigt et entre le code reçu par courriel",
+               "Dernière page du PDF signé : la signature, qui a signé, quand, et ce qui s'est passé")
