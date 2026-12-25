@@ -1,6 +1,6 @@
 # Builds index.html and fr/index.html from src3d/head.html, src3d/body.html and the French copy in src3d/fr.py.
 # Fills in the FAQ (visible items + FAQPage JSON-LD) and the CRM screen recordings. Run from the repository root: python3 src3d/assemble.py
-import html, json
+import hashlib, html, json, re
 
 FAQ = [
     ("What is Clutek CRM?",
@@ -62,22 +62,19 @@ def videos(labels, folder):
 def room(labels, folder):
     video, paper = map(html.escape, labels)
     marks = html.escape(json.dumps(ROOM_MARKS['fr' if folder else 'en'], separators=(',', ':')))
-    return (f'            <video id="roomVideo" width="720" height="1366" muted playsinline preload="none" poster="/assets/crm/{folder}phone.webp" '
+    return (f'            <video id="roomVideo" width="780" height="1480" muted playsinline preload="none" poster="/assets/crm/{folder}phone.webp" '
             f'data-marks="{marks}" aria-label="{video}"><source src="/assets/crm/{folder}phone.mp4" type="video/mp4"></video>',
             f'<img src="/assets/crm/{folder}signed.webp" width="600" height="776" loading="lazy" alt="{paper}">')
 
-# Our CSS and JS get ?v=<content hash> in the page, so browsers that kept an older copy fetch the new one after each change.
+# Our CSS, JS, recordings and pictures get ?v=<content hash> in the page, so browsers that kept an older copy fetch the new one after each change.
 VERSIONED = ['assets/3d/site3d.css', 'assets/3d/crm-ui.css', 'assets/3d/form.js', 'assets/3d/app.js']
 
 def versioned(page):
-    import hashlib
     for path in VERSIONED:
-        digest = hashlib.sha1(open(path, 'rb').read()).hexdigest()[:10]
-        link = '"/' + path + '"'
-        if link not in page:
+        if f'"/{path}"' not in page:
             raise SystemExit(f'{path} is not linked from the page')
-        page = page.replace(link, '"/' + path + '?v=' + digest + '"')
-    return page
+    digest = lambda path: hashlib.sha1(open(path, 'rb').read()).hexdigest()[:10]
+    return re.sub(r'"/(assets/(?:3d|crm)/[\w./-]+)"', lambda m: f'"/{m[1]}?v={digest(m[1])}"', page)
 
 def build(head, body, faq, clip_labels, room_labels, folder, out):
     faq_json = json.dumps([{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
