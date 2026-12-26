@@ -30,6 +30,9 @@ FAQ = [
      "moves to won by itself. Some documents, like notarized ones, need more than this kind of signature: ask your lawyer if you're not sure."),
     ("Can you move our data from another CRM or from spreadsheets?",
      "Yes. We can import any set of data, not just contacts, companies and deals: products, projects, orders, assets, history or anything else you track. We check the result with you before you go live."),
+    ("Can Clutek build us a new website, or modernize the one we have?",
+     "Yes. We can build you a new website or give your current one a modern look: faster, mobile-friendly, in English and French. "
+     "We can also connect its contact form to your CRM, so every request becomes a lead right away."),
     ("How do I get started?",
      "Book a demo with the form below or write to hello@clutek.ca. We reply within 24 hours and show you the CRM "
      "with your own sales process."),
