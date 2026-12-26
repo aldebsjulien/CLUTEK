@@ -165,7 +165,7 @@ main,footer{position:relative;z-index:2}
 .biz-rule b{display:block;font-size:.75rem;color:#9A6700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.15rem}
 .biz-note{margin-top:1rem;font-size:.8rem;color:var(--muted);text-align:center}
 @media (max-width:980px){.custom-wrap{grid-template-columns:1fr;gap:2.5rem}}
-@media (max-width:640px){.custom{padding:5rem 0}.custom-list{grid-template-columns:1fr}.biz{padding:1rem}.biz-path li{font-size:.68rem;padding:.5rem .15rem}.biz-tabs button{font-size:.82rem;padding:.55rem .4rem}}
+@media (max-width:640px){.custom{padding:5rem 0}.custom-list{grid-template-columns:1fr}.biz{padding:1rem}.biz-path{gap:2px}.biz-path li{flex:1 1 auto;font-size:.64rem;letter-spacing:-.01em;padding:.5rem 6px}.biz-tabs{gap:.2rem}.biz-tabs button{flex:1 1 auto;font-size:.8rem;padding:.55rem .3rem}}
 
 /* pricing: own your CRM, no licence fees */
 .hero-note{margin-top:1.3rem;font-size:.92rem;font-weight:600;color:var(--muted)}
