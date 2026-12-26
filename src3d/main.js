@@ -285,13 +285,13 @@ const tryApp = document.getElementById('tryApp');
 if (tryApp) {
   const FR = document.documentElement.lang === 'fr', L = FR ? 1 : 0;
   const T = FR
-    ? { won: 'Gagné !', cheer: 'Bien joué. Imaginez maintenant vos vraies affaires ici.', drag: 'Glissez-moi', rename: "Nom de l'étape", deals: n => n + (n > 1 ? ' affaires' : ' affaire') }
+    ? { won: 'Gagné !', cheer: 'Bien joué ! Imaginez maintenant vos vraies ventes ici.', drag: 'Glissez-moi', rename: "Nom de l'étape", deals: n => n + (n > 1 ? ' affaires' : ' affaire') }
     : { won: 'Won!', cheer: 'Nice one. Now picture your real deals here.', drag: 'Drag me', rename: 'Stage name', deals: n => n + (n === 1 ? ' deal' : ' deals') };
   // [English, French] pairs. Deals: [name EN, name FR, detail EN, detail FR, amount, starting stage, owner initials]
   const INDUSTRIES = [
     { name: ['Logistics', 'Logistique'],
       stages: [['New request', 'Rate quoted', 'Trial load', 'Negotiation', 'Contract signed'],
-               ['Nouvelle demande', 'Tarif soumis', "Chargement d'essai", 'Négociation', 'Contrat signé']],
+               ['Nouvelle demande', 'Prix soumis', "Chargement d'essai", 'Négociation', 'Contrat signé']],
       deals: [['Harbourline Freight', 'Harbourline Freight', 'Montréal → Toronto, weekly', 'Montréal → Toronto, hebdo', 48000, 3, 'MC'],
               ['Nordic Foods', 'Aliments Nordik', 'Reefer, 3 trucks', 'Réfrigéré, 3 camions', 36500, 2, 'JL'],
               ['Vertex Retail', 'Vertex Détail', 'Cross-dock, Laval', 'Transbordement, Laval', 22000, 1, 'SB'],
