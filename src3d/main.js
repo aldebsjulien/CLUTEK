@@ -285,41 +285,41 @@ const tryApp = document.getElementById('tryApp');
 if (tryApp) {
   const FR = document.documentElement.lang === 'fr', L = FR ? 1 : 0;
   const T = FR
-    ? { won: 'Gagné !', cheer: 'Bien joué ! Imaginez maintenant vos vraies ventes ici.', drag: 'Glissez-moi', rename: "Nom de l'étape", deals: n => n + (n > 1 ? ' affaires' : ' affaire') }
+    ? { won: 'Gagné!', cheer: 'Bien joué! Imaginez maintenant vos vraies ventes ici.', drag: 'Glissez-moi', rename: 'Nom de l’étape', deals: n => n + (n > 1 ? ' affaires' : ' affaire') }
     : { won: 'Won!', cheer: 'Nice one. Now picture your real deals here.', drag: 'Drag me', rename: 'Stage name', deals: n => n + (n === 1 ? ' deal' : ' deals') };
   // [English, French] pairs. Deals: [name EN, name FR, detail EN, detail FR, amount, starting stage, owner initials]
   const INDUSTRIES = [
     { name: ['Logistics', 'Logistique'],
       stages: [['New request', 'Rate quoted', 'Trial load', 'Negotiation', 'Contract signed'],
-               ['Nouvelle demande', 'Prix soumis', "Chargement d'essai", 'Négociation', 'Contrat signé']],
-      deals: [['Harbourline Freight', 'Harbourline Freight', 'Montréal → Toronto, weekly', 'Montréal → Toronto, hebdo', 48000, 3, 'MC'],
-              ['Nordic Foods', 'Aliments Nordik', 'Reefer, 3 trucks', 'Réfrigéré, 3 camions', 36500, 2, 'JL'],
+               ['Nouvelle demande', 'Prix soumis', 'Livraison d’essai', 'Négociation', 'Contrat signé']],
+      deals: [['Harbourline Freight', 'Harbourline Freight', 'Montréal → Toronto, weekly', 'Montréal → Toronto, chaque semaine', 48000, 3, 'MC'],
+              ['Nordic Foods', 'Aliments Nordik', 'Reefer, 3 trucks', '3 camions réfrigérés', 36500, 2, 'JL'],
               ['Vertex Retail', 'Vertex Détail', 'Cross-dock, Laval', 'Transbordement, Laval', 22000, 1, 'SB'],
-              ['Maple Paper Co.', 'Papiers Érable', 'Flatbed, monthly', 'Plateau, mensuel', 15800, 0, 'AT'],
+              ['Maple Paper Co.', 'Papiers Érable', 'Flatbed, monthly', 'Remorque plateau, chaque mois', 15800, 0, 'AT'],
               ['Atlas Pharma', 'Atlas Pharma', 'Temperature-controlled', 'Température contrôlée', 64000, 0, 'MC'],
               ['Boréal Lumber', 'Bois Boréal', 'Ottawa → Québec', 'Ottawa → Québec', 27500, 4, 'JL']] },
     { name: ['Construction', 'Construction'],
       stages: [['Lead', 'Site visit', 'Estimate sent', 'Bid review', 'Contract signed'],
-               ['Prospect', 'Visite de chantier', 'Estimation envoyée', "Évaluation de l'offre", 'Contrat signé']],
-      deals: [['Rivière Condos', 'Condos Rivière', 'Phase 2, 48 units', 'Phase 2, 48 unités', 1200000, 2, 'AT'],
+               ['Prospect', 'Visite de chantier', 'Estimation envoyée', 'Offre à l’étude', 'Contrat signé']],
+      deals: [['Rivière Condos', 'Condos Rivière', 'Phase 2, 48 units', 'Phase 2, 48 logements', 1200000, 2, 'AT'],
               ['Laval clinic', 'Clinique de Laval', 'Interior renovation', 'Rénovation intérieure', 340000, 1, 'MC'],
-              ['Warehouse roof', "Toiture d'entrepôt", 'Saint-Laurent', 'Saint-Laurent', 96000, 3, 'SB'],
+              ['Warehouse roof', 'Toiture d’entrepôt', 'Saint-Laurent', 'Saint-Laurent', 96000, 3, 'SB'],
               ['Office fit-out', 'Aménagement de bureaux', '3rd floor, 9,000 sq ft', '3e étage, 9 000 pi²', 210000, 0, 'JL'],
-              ['School gym', "Gymnase d'école", 'Public tender', "Appel d'offres public", 480000, 0, 'AT']] },
+              ['School gym', 'Gymnase d’école', 'Public tender', 'Appel d’offres public', 480000, 0, 'AT']] },
     { name: ['Professional services', 'Services professionnels'],
       stages: [['Inquiry', 'Discovery call', 'Proposal', 'Engagement letter', 'Engaged'],
-               ['Demande', 'Appel découverte', 'Proposition', 'Lettre de mission', 'Mandat signé']],
+               ['Demande', 'Premier appel', 'Proposition', 'Lettre de mission', 'Mandat signé']],
       deals: [['Groupe Lavoie', 'Groupe Lavoie', 'Year-end audit', 'Audit de fin d’année', 28000, 3, 'AM'],
               ['Bélanger Inc.', 'Bélanger inc.', 'Tax planning', 'Planification fiscale', 9500, 2, 'JL'],
               ['Northstar Labs', 'Laboratoires Northstar', 'Payroll outsourcing', 'Impartition de la paie', 14000, 1, 'SB'],
-              ['Kestrel Media', 'Médias Kestrel', 'Due diligence', 'Vérification diligente', 42000, 0, 'AM'],
+              ['Kestrel Media', 'Médias Kestrel', 'Due diligence', 'Vérification avant achat', 42000, 0, 'AM'],
               ['Côté & Sons', 'Côté & Fils', 'Monthly bookkeeping', 'Tenue de livres mensuelle', 7200, 0, 'MC']] },
     { name: ['Real estate', 'Immobilier'],
       stages: [['New buyer', 'Showing', 'Offer made', 'Inspection', 'Sold'],
                ['Nouvel acheteur', 'Visite', 'Offre déposée', 'Inspection', 'Vendu']],
       deals: [['Plateau duplex', 'Duplex au Plateau', 'Young family', 'Jeune famille', 865000, 3, 'SB'],
               ['Griffintown condo', 'Condo à Griffintown', '2 bedrooms, river view', '2 chambres, vue sur le fleuve', 529000, 2, 'MC'],
-              ['Brossard bungalow', 'Bungalow à Brossard', 'First-time buyers', 'Premiers acheteurs', 612000, 1, 'JL'],
+              ['Brossard bungalow', 'Bungalow à Brossard', 'First-time buyers', 'Premier achat', 612000, 1, 'JL'],
               ['Rosemont triplex', 'Triplex à Rosemont', 'Investor', 'Investisseur', 1050000, 0, 'AT'],
               ['Laurentians chalet', 'Chalet dans les Laurentides', 'Weekend home', 'Résidence secondaire', 740000, 0, 'SB']] },
   ];
