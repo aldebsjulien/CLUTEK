@@ -14,7 +14,8 @@ FAQ = [
      "at any time. There are no licence fees."),
     ("What will we pay each month?",
      "Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, "
-     "however many users you have. A care plan for updates, support and changes is optional."),
+     "however many users you have. If you turn on the AI assistant, you also pay for what you use of it, up to the monthly limit you set. "
+     "A care plan for updates, support and changes is optional."),
     ("Can leads from my website go straight into the CRM?",
      "Yes. Clutek CRM gives you a contact form to put on your website. Every submission creates a lead in the CRM, "
      "ready to assign, call or add to a drip campaign."),
@@ -28,6 +29,14 @@ FAQ = [
      "You send them a private link. They open the quote on a phone or a computer, without creating an account, then type or draw their "
      "signature and enter a 6-digit code sent to their email. You both get the signed PDF, which shows who signed and when, and the deal "
      "moves to won by itself. Some documents, like notarized ones, need more than this kind of signature: ask your lawyer if you're not sure."),
+    ("What can the AI assistant do?",
+     "Ask it in your own words, out loud or in writing, in English or French. It plans your day, sums up a deal before a call, and prepares a lead, a deal, "
+     "a quote with its products or a task for you. You check it first, and nothing is saved until you approve it. It can write an email for you, "
+     "but it doesn't send it. Like any AI, it can be wrong, so read before you approve."),
+    ("Where does our data go when we use the AI assistant?",
+     "The assistant uses Claude, an AI made by the company Anthropic. Your question, and the records needed to answer it, are sent to Anthropic in the United States, "
+     "through an account in your name. Under its commercial terms, Anthropic can't use them to train its models. The assistant only sees what the person asking is allowed to see. "
+     "You can also hide some information from it, and it stays off until you turn it on."),
     ("Can you move our data from another CRM or from spreadsheets?",
      "Yes. We can import any set of data, not just contacts, companies and deals: products, projects, orders, assets, history or anything else you track. We check the result with you before you go live."),
     ("Can Clutek build us a new website, or modernize the one we have?",
@@ -39,11 +48,11 @@ FAQ = [
 ]
 
 CLIPS = [  # file name, accessible label
-    ("dashboard", "Home page: ticking off today's tasks"),
+    ("dashboard", "The AI assistant plans the day and adds a task to today's list"),
     ("web-lead", "A website form creates a new lead"),
     ("nurture", "The lead is added to a drip campaign and the emails are sent"),
     ("convert", "Turning the lead into a deal"),
-    ("quote", "Adding products, then emailing the quote as a private link"),
+    ("quote", "Asking the AI assistant for a quote out loud, checking and approving it, then opening it with its three products and its total"),
     ("deal-room", "The customer opens the quote, signs it and confirms with a code"),
     ("won", "The signed quote moves the deal to won in the pipeline"),
 ]
@@ -52,14 +61,18 @@ CLIPS = [  # file name, accessible label
 ROOM_LABELS = ("A customer reads a quote on a phone, signs it with a finger and enters the code from their email",
                "Last page of the signed PDF: the signature, who signed, when, and what happened")
 ROOM_MARKS = json.load(open('src3d/room.json', encoding='utf-8'))
+# The same for the steps of the story whose text is ticked off as the video plays: each line's data-from is one of these moments.
+STORY_MARKS = json.load(open('src3d/story.json', encoding='utf-8'))
 
 def videos(labels, folder):
     out = []
     for i, (name, _) in enumerate(CLIPS):
         label = labels[name]
         pre = 'auto' if i == 0 else 'none'
+        marks = STORY_MARKS['fr' if folder else 'en'].get(name)
+        marks = f' data-marks="{html.escape(json.dumps(marks, separators=(",", ":")))}"' if marks else ''
         out.append(f'                <video class="clip{" on" if i == 0 else ""}" data-clip="{name}" muted playsinline preload="{pre}" '
-                   f'poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(label)}"><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>')
+                   f'poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(label)}"{marks}><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>')
     return '\n'.join(out)
 
 def room(labels, folder):
