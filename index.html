@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clutek CRM | From website lead to closed deal, in one CRM</title>
-<meta name="description" content="Clutek CRM: website leads, drip campaigns, deals and quotes your customers sign online, in one simple CRM. Shaped around your business, in English or French.">
+<meta name="description" content="Clutek CRM: website leads, drip campaigns, quotes prepared by an AI assistant and signed online, in one simple CRM. In English or French.">
 <meta name="author" content="Clutek Inc.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#F5F8FB">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clutek.ca/">
 <meta property="og:title" content="Clutek CRM: from website lead to closed deal">
-<meta property="og:description" content="Website leads, drip campaigns, deals and quotes your customers sign online, in one simple CRM shaped around your business.">
+<meta property="og:description" content="Website leads, drip campaigns, quotes prepared by an AI assistant and signed online, in one simple CRM shaped around your business.">
 <meta property="og:image" content="https://clutek.ca/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
 <meta property="og:site_name" content="Clutek">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Clutek CRM: from website lead to closed deal">
-<meta name="twitter:description" content="Website leads, drip campaigns, deals and quotes your customers sign online, in one simple CRM shaped around your business.">
+<meta name="twitter:description" content="Website leads, drip campaigns, quotes prepared by an AI assistant and signed online, in one simple CRM shaped around your business.">
 <meta name="twitter:image" content="https://clutek.ca/og-image.png">
 <script type="application/ld+json">
 {
@@ -54,7 +54,7 @@
       "name": "Clutek CRM",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "A CRM for growing sales teams: website forms, drip email campaigns, leads, companies, deals and a pipeline board, products and prices, quotes signed online, invoices, tasks and calendar.",
+      "description": "A CRM for growing sales teams: website forms, drip email campaigns, leads, companies, deals and a pipeline board, an AI assistant, products and prices, quotes signed online, invoices, tasks and calendar.",
       "publisher": { "@id": "https://clutek.ca/#business" }
     },
     {
@@ -97,7 +97,7 @@
           "name": "What will we pay each month?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, however many users you have. A care plan for updates, support and changes is optional."
+            "text": "Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, however many users you have. If you turn on the AI assistant, you also pay for what you use of it, up to the monthly limit you set. A care plan for updates, support and changes is optional."
           }
         },
         {
@@ -134,6 +134,22 @@
         },
         {
           "@type": "Question",
+          "name": "What can the AI assistant do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask it in your own words, out loud or in writing, in English or French. It plans your day, sums up a deal before a call, and prepares a lead, a deal, a quote with its products or a task for you. You check it first, and nothing is saved until you approve it. It can write an email for you, but it doesn't send it. Like any AI, it can be wrong, so read before you approve."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does our data go when we use the AI assistant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The assistant uses Claude, an AI made by the company Anthropic. Your question, and the records needed to answer it, are sent to Anthropic in the United States, through an account in your name. Under its commercial terms, Anthropic can't use them to train its models. The assistant only sees what the person asking is allowed to see. You can also hide some information from it, and it stays off until you turn it on."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can you move our data from another CRM or from spreadsheets?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -165,7 +181,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/3d/site3d.css?v=084af0a359">
-<link rel="stylesheet" href="/assets/3d/crm-ui.css?v=65af16096f">
+<link rel="stylesheet" href="/assets/3d/crm-ui.css?v=215091d541">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -193,7 +209,7 @@
 
 <!-- ═════════ HERO ═════════ -->
 <section class="hero" id="top">
-  <a class="pill pill-link" href="#deal-room"><span class="tag-new">New</span>Get your quotes signed online<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="pill pill-link" href="#crm" data-step="quote"><span class="tag-new">New</span>AI that prepares your quotes<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <h1>From first click<br>to <span class="grad">closed deal.</span></h1>
   <p class="lead">Capture leads from your website, nurture them with drip campaigns, send quotes your customers sign online, and close deals, in one CRM shaped around your business.</p>
   <div class="hero-cta">
@@ -208,12 +224,12 @@
   <div class="sc-track" id="scTrack">
     <div class="sc-stage">
       <ol class="sc-list" id="scList">
-        <li data-clip="dashboard"><button type="button"><span class="num">01</span><span><strong>Start your day with a plan</strong><em>Your pipeline, today's to-dos and what needs attention, on one home page. Tick tasks off as you go.</em></span></button></li>
+        <li data-clip="dashboard"><button type="button"><span class="num">01</span><span><strong>Start your day with a plan&nbsp;<b class="ai">AI</b></strong><em>Ask the assistant to plan your day. It tells you what to do first, and why, and adds the tasks you approve.</em></span></button></li>
         <li data-clip="web-lead"><button type="button"><span class="num">02</span><span><strong>Website visitors become leads</strong><em>Someone fills in the form on your website and a new lead appears in the CRM, ready to work.</em></span></button></li>
         <li data-clip="nurture"><button type="button"><span class="num">03</span><span><strong>Drip campaigns, sent for you</strong><em>Add the lead to a drip campaign. The CRM sends each email on schedule and logs it on the lead.</em></span></button></li>
         <li data-clip="convert"><button type="button"><span class="num">04</span><span><strong>Turn the lead into a deal</strong><em>When the lead is ready, one click creates the company, the contact and the deal.</em></span></button></li>
-        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Quote with your own products</strong><em>Pick products from your price list, create the quote and email your customer a private link.</em></span></button></li>
-        <li data-clip="deal-room"><button type="button"><span class="num">06</span><span><strong>They sign it online</strong><em>In the Deal Room, your customer opens the link, reads the quote and signs it. No account needed.</em></span></button></li>
+        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Say it, and the quote is ready&nbsp;<b class="ai">AI</b></strong><em><span class="beat" data-from="start">Ask for it out loud.</span> <span class="beat" data-from="check">The assistant adds each product from your price list.</span> <span class="beat" data-from="approve">You check it and approve it.</span> <span class="beat" data-from="deal">The quote is saved, ready to email.</span> <span class="beat-or">Or build it by hand.</span></em></span></button></li>
+        <li data-clip="deal-room"><button type="button"><span class="num">06</span><span><strong>They sign it online</strong><em>Email a private link. Your customer opens the Deal Room, reads the quote and signs it. No account needed.</em></span></button></li>
         <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>The deal closes itself</strong><em>You get a notification, you both get the signed PDF, and the deal moves to won in your pipeline.</em></span></button></li>
       </ol>
 
@@ -221,13 +237,13 @@
         <div class="display" id="laptop">
           <div class="bezel">
             <div class="screen" id="screen">
-                <video class="clip on" data-clip="dashboard" muted playsinline preload="auto" poster="/assets/crm/dashboard.webp?v=fcd71c8c6b" aria-label="Home page: ticking off today&#x27;s tasks"><source src="/assets/crm/dashboard.mp4?v=75182170f5" type="video/mp4"></video>
-                <video class="clip" data-clip="web-lead" muted playsinline preload="none" poster="/assets/crm/web-lead.webp?v=51d9e61fe6" aria-label="A website form creates a new lead"><source src="/assets/crm/web-lead.mp4?v=493f6e8b3b" type="video/mp4"></video>
-                <video class="clip" data-clip="nurture" muted playsinline preload="none" poster="/assets/crm/nurture.webp?v=5003d1073c" aria-label="The lead is added to a drip campaign and the emails are sent"><source src="/assets/crm/nurture.mp4?v=9bf6890fc9" type="video/mp4"></video>
-                <video class="clip" data-clip="convert" muted playsinline preload="none" poster="/assets/crm/convert.webp?v=37413408e7" aria-label="Turning the lead into a deal"><source src="/assets/crm/convert.mp4?v=8683cbd0a3" type="video/mp4"></video>
-                <video class="clip" data-clip="quote" muted playsinline preload="none" poster="/assets/crm/quote.webp?v=64872af53f" aria-label="Adding products, then emailing the quote as a private link"><source src="/assets/crm/quote.mp4?v=42e810c7f0" type="video/mp4"></video>
-                <video class="clip" data-clip="deal-room" muted playsinline preload="none" poster="/assets/crm/deal-room.webp?v=dc374b9b5a" aria-label="The customer opens the quote, signs it and confirms with a code"><source src="/assets/crm/deal-room.mp4?v=a82384a06b" type="video/mp4"></video>
-                <video class="clip" data-clip="won" muted playsinline preload="none" poster="/assets/crm/won.webp?v=da933dce73" aria-label="The signed quote moves the deal to won in the pipeline"><source src="/assets/crm/won.mp4?v=e67e309b1c" type="video/mp4"></video>
+                <video class="clip on" data-clip="dashboard" muted playsinline preload="auto" poster="/assets/crm/dashboard.webp?v=1a7cb182ff" aria-label="The AI assistant plans the day and adds a task to today&#x27;s list"><source src="/assets/crm/dashboard.mp4?v=7119e1d48d" type="video/mp4"></video>
+                <video class="clip" data-clip="web-lead" muted playsinline preload="none" poster="/assets/crm/web-lead.webp?v=b87b77f113" aria-label="A website form creates a new lead"><source src="/assets/crm/web-lead.mp4?v=e0acb83b8b" type="video/mp4"></video>
+                <video class="clip" data-clip="nurture" muted playsinline preload="none" poster="/assets/crm/nurture.webp?v=3e6b2bf392" aria-label="The lead is added to a drip campaign and the emails are sent"><source src="/assets/crm/nurture.mp4?v=44d1e2b528" type="video/mp4"></video>
+                <video class="clip" data-clip="convert" muted playsinline preload="none" poster="/assets/crm/convert.webp?v=b89d33c423" aria-label="Turning the lead into a deal"><source src="/assets/crm/convert.mp4?v=bf64b51ff0" type="video/mp4"></video>
+                <video class="clip" data-clip="quote" muted playsinline preload="none" poster="/assets/crm/quote.webp?v=192c8f267c" aria-label="Asking the AI assistant for a quote out loud, checking and approving it, then opening it with its three products and its total" data-marks="{&quot;check&quot;:8.7,&quot;approve&quot;:16.02,&quot;deal&quot;:18.47,&quot;end&quot;:21.71}"><source src="/assets/crm/quote.mp4?v=6466c1be1b" type="video/mp4"></video>
+                <video class="clip" data-clip="deal-room" muted playsinline preload="none" poster="/assets/crm/deal-room.webp?v=1d6e34054d" aria-label="The customer opens the quote, signs it and confirms with a code"><source src="/assets/crm/deal-room.mp4?v=0a25c10632" type="video/mp4"></video>
+                <video class="clip" data-clip="won" muted playsinline preload="none" poster="/assets/crm/won.webp?v=b576bfd894" aria-label="The signed quote moves the deal to won in the pipeline"><source src="/assets/crm/won.mp4?v=8eb853199f" type="video/mp4"></video>
               <div class="glare" aria-hidden="true"></div>
             </div>
           </div>
@@ -236,7 +252,7 @@
     </div>
   </div>
   <p class="also wrap"><strong>Also included:</strong> reports sent to your inbox, one search for everything, and a way to restore what gets deleted by mistake.</p>
-  <p class="note wrap">Real screen recordings of Clutek CRM, shown with a demo company and made-up data.</p>
+  <p class="note wrap">Real screen recordings of Clutek CRM, shown with a demo company and made-up data. The assistant's answers were written for the demo.</p>
 </section>
 
 <!-- ═════════ DEAL ROOM: the customer signs on a phone, and your side reacts at the same moments ═════════ -->
@@ -381,6 +397,7 @@
     <ul class="own-list">
       <li>Add your whole team at no extra cost</li>
       <li>Export all your data anytime</li>
+      <li>AI assistant with no per-user fee: pay only for what you use</li>
     </ul>
     <div class="calc" id="calc">
       <div class="calc-copy">
@@ -416,7 +433,7 @@
     </details>
     <details class="faq-item">
       <summary>What will we pay each month?</summary>
-      <p>Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, however many users you have. A care plan for updates, support and changes is optional.</p>
+      <p>Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, however many users you have. If you turn on the AI assistant, you also pay for what you use of it, up to the monthly limit you set. A care plan for updates, support and changes is optional.</p>
     </details>
     <details class="faq-item">
       <summary>Can leads from my website go straight into the CRM?</summary>
@@ -433,6 +450,14 @@
     <details class="faq-item">
       <summary>How do customers sign a quote in the Deal Room?</summary>
       <p>You send them a private link. They open the quote on a phone or a computer, without creating an account, then type or draw their signature and enter a 6-digit code sent to their email. You both get the signed PDF, which shows who signed and when, and the deal moves to won by itself. Some documents, like notarized ones, need more than this kind of signature: ask your lawyer if you&#x27;re not sure.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What can the AI assistant do?</summary>
+      <p>Ask it in your own words, out loud or in writing, in English or French. It plans your day, sums up a deal before a call, and prepares a lead, a deal, a quote with its products or a task for you. You check it first, and nothing is saved until you approve it. It can write an email for you, but it doesn&#x27;t send it. Like any AI, it can be wrong, so read before you approve.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Where does our data go when we use the AI assistant?</summary>
+      <p>The assistant uses Claude, an AI made by the company Anthropic. Your question, and the records needed to answer it, are sent to Anthropic in the United States, through an account in your name. Under its commercial terms, Anthropic can&#x27;t use them to train its models. The assistant only sees what the person asking is allowed to see. You can also hide some information from it, and it stays off until you turn it on.</p>
     </details>
     <details class="faq-item">
       <summary>Can you move our data from another CRM or from spreadsheets?</summary>
@@ -525,6 +550,6 @@
 </div>
 
 <script src="/assets/3d/form.js?v=96eb5d289d" defer></script>
-<script type="module" src="/assets/3d/app.js?v=e3817e3cd5"></script>
+<script type="module" src="/assets/3d/app.js?v=8c5aaa03c7"></script>
 </body>
 </html>

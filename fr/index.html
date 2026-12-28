@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clutek CRM | Du premier contact à la vente conclue, dans un seul CRM</title>
-<meta name="description" content="Clutek CRM : recevez les demandes de votre site web, relancez vos prospects par courriel et faites signer vos soumissions en ligne. Un CRM simple, adapté à votre entreprise.">
+<meta name="description" content="Clutek CRM : recevez les demandes de votre site web, relancez vos prospects, préparez vos soumissions avec un assistant IA et faites-les signer en ligne.">
 <meta name="author" content="Clutek Inc.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#F5F8FB">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clutek.ca/fr/">
 <meta property="og:title" content="Clutek CRM : du premier contact à la vente conclue">
-<meta property="og:description" content="Recevez les demandes de votre site web, relancez vos prospects par courriel et faites signer vos soumissions en ligne. Un CRM simple, adapté à votre entreprise.">
+<meta property="og:description" content="Recevez les demandes de votre site web, relancez vos prospects, préparez vos soumissions avec un assistant IA et faites-les signer en ligne.">
 <meta property="og:image" content="https://clutek.ca/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
 <meta property="og:site_name" content="Clutek">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Clutek CRM : du premier contact à la vente conclue">
-<meta name="twitter:description" content="Recevez les demandes de votre site web, relancez vos prospects par courriel et faites signer vos soumissions en ligne. Un CRM simple, adapté à votre entreprise.">
+<meta name="twitter:description" content="Recevez les demandes de votre site web, relancez vos prospects, préparez vos soumissions avec un assistant IA et faites-les signer en ligne.">
 <meta name="twitter:image" content="https://clutek.ca/og-image.png">
 <script type="application/ld+json">
 {
@@ -54,7 +54,7 @@
       "name": "Clutek CRM",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Un CRM pour les équipes de vente qui grandissent : formulaires web, courriels automatiques, prospects, entreprises, affaires, pipeline de ventes, produits et prix, soumissions signées en ligne, factures, tâches et calendrier.",
+      "description": "Un CRM pour les équipes de vente qui grandissent : formulaires web, courriels automatiques, prospects, entreprises, affaires, pipeline de ventes, assistant IA, produits et prix, soumissions signées en ligne, factures, tâches et calendrier.",
       "publisher": { "@id": "https://clutek.ca/#business" }
     },
     {
@@ -97,7 +97,7 @@
           "name": "Combien allons-nous payer chaque mois?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Seulement l’hébergement, que vous payez directement aux fournisseurs : généralement moins de 100 $ US par mois pour toute votre équipe, peu importe le nombre d’utilisateurs. Le forfait de soutien (mises à jour, aide et modifications) est facultatif."
+            "text": "Seulement l’hébergement, que vous payez directement aux fournisseurs : généralement moins de 100 $ US par mois pour toute votre équipe, peu importe le nombre d’utilisateurs. Si vous activez l’assistant IA, vous payez aussi ce que vous utilisez, jusqu’à la limite mensuelle que vous fixez. Le forfait de soutien (mises à jour, aide et modifications) est facultatif."
           }
         },
         {
@@ -134,6 +134,22 @@
         },
         {
           "@type": "Question",
+          "name": "Que peut faire l’assistant IA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Posez-lui vos questions dans vos mots, à voix haute ou par écrit, en français ou en anglais. Il planifie votre journée, résume une affaire avant un appel et prépare pour vous un prospect, une affaire, une soumission avec ses produits ou une tâche. Vous vérifiez d’abord, et rien n’est enregistré sans votre accord. Il peut rédiger un courriel, mais il ne l’envoie pas à votre place. Comme toute IA, il peut se tromper : relisez avant d’approuver."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Où vont nos données quand on utilise l’assistant IA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’assistant utilise Claude, l’IA de l’entreprise Anthropic. Votre question et les fiches nécessaires pour y répondre sont envoyées à Anthropic, aux États-Unis, avec un compte à votre nom. Selon ses conditions commerciales, Anthropic ne peut pas s’en servir pour entraîner ses modèles. L’assistant voit seulement ce que la personne qui pose la question a le droit de voir. Vous pouvez aussi lui cacher certaines informations, et il reste désactivé tant que vous ne l’activez pas."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Pouvez-vous importer nos données d’un autre CRM ou de fichiers Excel?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -165,7 +181,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/3d/site3d.css?v=084af0a359">
-<link rel="stylesheet" href="/assets/3d/crm-ui.css?v=65af16096f">
+<link rel="stylesheet" href="/assets/3d/crm-ui.css?v=215091d541">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -193,7 +209,7 @@
 
 <!-- ═════════ HERO ═════════ -->
 <section class="hero" id="top">
-  <a class="pill pill-link" href="#deal-room"><span class="tag-new">Nouveau</span>Faites signer vos soumissions en ligne<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="pill pill-link" href="#crm" data-step="quote"><span class="tag-new">Nouveau</span>L’IA prépare vos soumissions<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <h1>Du premier clic<br>à la <span class="grad">vente conclue.</span></h1>
   <p class="lead">Recevez les demandes de votre site web, relancez vos prospects avec des courriels automatiques, faites signer vos soumissions en ligne et concluez vos ventes. Le tout dans un seul CRM, adapté à votre entreprise.</p>
   <div class="hero-cta">
@@ -208,12 +224,12 @@
   <div class="sc-track" id="scTrack">
     <div class="sc-stage">
       <ol class="sc-list" id="scList">
-        <li data-clip="dashboard"><button type="button"><span class="num">01</span><span><strong>Votre journée, déjà organisée</strong><em>Votre pipeline, vos tâches du jour et ce qui demande votre attention, sur une seule page. Cochez vos tâches au fur et à mesure.</em></span></button></li>
+        <li data-clip="dashboard"><button type="button"><span class="num">01</span><span><strong>Votre journée, déjà organisée&nbsp;<b class="ai">IA</b></strong><em>Demandez à l’assistant de planifier votre journée. Il vous dit quoi faire en premier et pourquoi, puis ajoute les tâches que vous approuvez.</em></span></button></li>
         <li data-clip="web-lead"><button type="button"><span class="num">02</span><span><strong>Vos visiteurs deviennent des prospects</strong><em>Quelqu’un remplit le formulaire de votre site, et un nouveau prospect apparaît dans le CRM, prêt à être contacté.</em></span></button></li>
         <li data-clip="nurture"><button type="button"><span class="num">03</span><span><strong>Des relances automatiques par courriel</strong><em>Ajoutez le prospect à une campagne de courriels. Le CRM envoie chaque message au bon moment et en garde une copie dans la fiche du prospect.</em></span></button></li>
         <li data-clip="convert"><button type="button"><span class="num">04</span><span><strong>Le prospect devient une affaire</strong><em>Quand le prospect est prêt à acheter, un seul clic crée l’entreprise, le contact et l’affaire.</em></span></button></li>
-        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Une soumission avec vos produits</strong><em>Choisissez vos produits dans votre liste de prix, créez la soumission et envoyez à votre client un lien privé par courriel.</em></span></button></li>
-        <li data-clip="deal-room"><button type="button"><span class="num">06</span><span><strong>Votre client signe en ligne</strong><em>Dans l’Espace client, il ouvre le lien, lit la soumission et la signe. Pas besoin de créer un compte.</em></span></button></li>
+        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Dites-le, la soumission est prête&nbsp;<b class="ai">IA</b></strong><em><span class="beat" data-from="start">Demandez-la à voix haute.</span> <span class="beat" data-from="check">L’assistant ajoute les produits de votre liste de prix.</span> <span class="beat" data-from="approve">Vous vérifiez et vous approuvez.</span> <span class="beat" data-from="deal">La soumission est enregistrée, prête à envoyer.</span> <span class="beat-or">Ou faites-la à la main.</span></em></span></button></li>
+        <li data-clip="deal-room"><button type="button"><span class="num">06</span><span><strong>Votre client signe en ligne</strong><em>Envoyez un lien privé par courriel. Votre client lit la soumission et la signe dans l’Espace client, sans créer de compte.</em></span></button></li>
         <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>La vente se conclut d’elle-même</strong><em>Vous recevez une notification, le PDF signé est envoyé à votre client et à vous, et l’affaire passe à « gagnée » dans votre pipeline.</em></span></button></li>
       </ol>
 
@@ -221,13 +237,13 @@
         <div class="display" id="laptop">
           <div class="bezel">
             <div class="screen" id="screen">
-                <video class="clip on" data-clip="dashboard" muted playsinline preload="auto" poster="/assets/crm/fr/dashboard.webp?v=7b51f57924" aria-label="Page d’accueil : les tâches du jour cochées une à une"><source src="/assets/crm/fr/dashboard.mp4?v=cbf142bcce" type="video/mp4"></video>
-                <video class="clip" data-clip="web-lead" muted playsinline preload="none" poster="/assets/crm/fr/web-lead.webp?v=eb4189dcec" aria-label="Un formulaire web crée un nouveau prospect"><source src="/assets/crm/fr/web-lead.mp4?v=e4f915d8e0" type="video/mp4"></video>
-                <video class="clip" data-clip="nurture" muted playsinline preload="none" poster="/assets/crm/fr/nurture.webp?v=75e980bf83" aria-label="Le prospect est ajouté à une campagne et les courriels sont envoyés"><source src="/assets/crm/fr/nurture.mp4?v=671a37841c" type="video/mp4"></video>
-                <video class="clip" data-clip="convert" muted playsinline preload="none" poster="/assets/crm/fr/convert.webp?v=b6e52ff561" aria-label="Le prospect devient une affaire"><source src="/assets/crm/fr/convert.mp4?v=7db0b46afc" type="video/mp4"></video>
-                <video class="clip" data-clip="quote" muted playsinline preload="none" poster="/assets/crm/fr/quote.webp?v=f64c24bab8" aria-label="Des produits sont ajoutés, puis la soumission est envoyée par lien privé"><source src="/assets/crm/fr/quote.mp4?v=f34a3bd34e" type="video/mp4"></video>
-                <video class="clip" data-clip="deal-room" muted playsinline preload="none" poster="/assets/crm/fr/deal-room.webp?v=b3edf70f4f" aria-label="Le client ouvre la soumission, la signe et confirme avec un code"><source src="/assets/crm/fr/deal-room.mp4?v=e5e72d1173" type="video/mp4"></video>
-                <video class="clip" data-clip="won" muted playsinline preload="none" poster="/assets/crm/fr/won.webp?v=d71601259c" aria-label="La soumission signée fait passer l’affaire à « gagnée » dans le pipeline"><source src="/assets/crm/fr/won.mp4?v=faee91bb03" type="video/mp4"></video>
+                <video class="clip on" data-clip="dashboard" muted playsinline preload="auto" poster="/assets/crm/fr/dashboard.webp?v=1907224b2c" aria-label="L’assistant IA planifie la journée et ajoute une tâche à la liste du jour"><source src="/assets/crm/fr/dashboard.mp4?v=622d1a4817" type="video/mp4"></video>
+                <video class="clip" data-clip="web-lead" muted playsinline preload="none" poster="/assets/crm/fr/web-lead.webp?v=899291f0b5" aria-label="Un formulaire web crée un nouveau prospect"><source src="/assets/crm/fr/web-lead.mp4?v=ae3af1b6d1" type="video/mp4"></video>
+                <video class="clip" data-clip="nurture" muted playsinline preload="none" poster="/assets/crm/fr/nurture.webp?v=825fe8c3b1" aria-label="Le prospect est ajouté à une campagne et les courriels sont envoyés"><source src="/assets/crm/fr/nurture.mp4?v=db519ca9a4" type="video/mp4"></video>
+                <video class="clip" data-clip="convert" muted playsinline preload="none" poster="/assets/crm/fr/convert.webp?v=38ac8dbaef" aria-label="Le prospect devient une affaire"><source src="/assets/crm/fr/convert.mp4?v=59101f47f0" type="video/mp4"></video>
+                <video class="clip" data-clip="quote" muted playsinline preload="none" poster="/assets/crm/fr/quote.webp?v=876e44a463" aria-label="Une soumission demandée à voix haute à l’assistant IA, vérifiée, approuvée, puis ouverte avec ses trois produits et son total" data-marks="{&quot;check&quot;:9.24,&quot;approve&quot;:16.67,&quot;deal&quot;:19.12,&quot;end&quot;:22.36}"><source src="/assets/crm/fr/quote.mp4?v=c0c83fcc3a" type="video/mp4"></video>
+                <video class="clip" data-clip="deal-room" muted playsinline preload="none" poster="/assets/crm/fr/deal-room.webp?v=1360516800" aria-label="Le client ouvre la soumission, la signe et confirme avec un code"><source src="/assets/crm/fr/deal-room.mp4?v=01b97bab79" type="video/mp4"></video>
+                <video class="clip" data-clip="won" muted playsinline preload="none" poster="/assets/crm/fr/won.webp?v=0944fc2632" aria-label="La soumission signée fait passer l’affaire à « gagnée » dans le pipeline"><source src="/assets/crm/fr/won.mp4?v=99d044f671" type="video/mp4"></video>
               <div class="glare" aria-hidden="true"></div>
             </div>
           </div>
@@ -236,7 +252,7 @@
     </div>
   </div>
   <p class="also wrap"><strong>Aussi inclus :</strong> vos rapports envoyés par courriel, une seule barre de recherche pour tout trouver et la récupération de ce qui a été supprimé par erreur.</p>
-  <p class="note wrap">Vidéos filmées dans Clutek CRM. L’entreprise et les données sont fictives.</p>
+  <p class="note wrap">Vidéos filmées dans Clutek CRM. L’entreprise et les données sont fictives. Les réponses de l’assistant ont été écrites pour la démonstration.</p>
 </section>
 
 <!-- ═════════ DEAL ROOM: the customer signs on a phone, and your side reacts at the same moments ═════════ -->
@@ -381,6 +397,7 @@
     <ul class="own-list">
       <li>Ajoutez toute votre équipe sans frais supplémentaires</li>
       <li>Exportez toutes vos données quand vous voulez</li>
+      <li>Assistant IA sans frais par utilisateur : vous payez seulement ce que vous utilisez</li>
     </ul>
     <div class="calc" id="calc">
       <div class="calc-copy">
@@ -416,7 +433,7 @@
     </details>
     <details class="faq-item">
       <summary>Combien allons-nous payer chaque mois?</summary>
-      <p>Seulement l’hébergement, que vous payez directement aux fournisseurs : généralement moins de 100 $ US par mois pour toute votre équipe, peu importe le nombre d’utilisateurs. Le forfait de soutien (mises à jour, aide et modifications) est facultatif.</p>
+      <p>Seulement l’hébergement, que vous payez directement aux fournisseurs : généralement moins de 100 $ US par mois pour toute votre équipe, peu importe le nombre d’utilisateurs. Si vous activez l’assistant IA, vous payez aussi ce que vous utilisez, jusqu’à la limite mensuelle que vous fixez. Le forfait de soutien (mises à jour, aide et modifications) est facultatif.</p>
     </details>
     <details class="faq-item">
       <summary>Est-ce que les demandes de notre site web arrivent directement dans le CRM?</summary>
@@ -433,6 +450,14 @@
     <details class="faq-item">
       <summary>Comment nos clients signent-ils une soumission en ligne?</summary>
       <p>Vous envoyez un lien privé à votre client. Il ouvre la soumission sur son téléphone ou son ordinateur, sans créer de compte. Il tape ou dessine sa signature, puis entre un code à 6 chiffres reçu par courriel. Votre client et vous recevez le PDF signé, avec le nom du signataire, la date et l’heure, et l’affaire passe automatiquement à « gagnée ». Certains documents, comme les actes notariés, exigent plus que ce type de signature. En cas de doute, consultez votre avocat.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Que peut faire l’assistant IA?</summary>
+      <p>Posez-lui vos questions dans vos mots, à voix haute ou par écrit, en français ou en anglais. Il planifie votre journée, résume une affaire avant un appel et prépare pour vous un prospect, une affaire, une soumission avec ses produits ou une tâche. Vous vérifiez d’abord, et rien n’est enregistré sans votre accord. Il peut rédiger un courriel, mais il ne l’envoie pas à votre place. Comme toute IA, il peut se tromper : relisez avant d’approuver.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Où vont nos données quand on utilise l’assistant IA?</summary>
+      <p>L’assistant utilise Claude, l’IA de l’entreprise Anthropic. Votre question et les fiches nécessaires pour y répondre sont envoyées à Anthropic, aux États-Unis, avec un compte à votre nom. Selon ses conditions commerciales, Anthropic ne peut pas s’en servir pour entraîner ses modèles. L’assistant voit seulement ce que la personne qui pose la question a le droit de voir. Vous pouvez aussi lui cacher certaines informations, et il reste désactivé tant que vous ne l’activez pas.</p>
     </details>
     <details class="faq-item">
       <summary>Pouvez-vous importer nos données d’un autre CRM ou de fichiers Excel?</summary>
@@ -525,6 +550,6 @@
 </div>
 
 <script src="/assets/3d/form.js?v=96eb5d289d" defer></script>
-<script type="module" src="/assets/3d/app.js?v=e3817e3cd5"></script>
+<script type="module" src="/assets/3d/app.js?v=8c5aaa03c7"></script>
 </body>
 </html>

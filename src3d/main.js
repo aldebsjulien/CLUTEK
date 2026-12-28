@@ -45,6 +45,12 @@ const laptop = document.getElementById('laptop');
 const items = [...list.children];
 const clips = items.map(li => document.querySelector(`video.clip[data-clip="${li.dataset.clip}"]`));
 let current = -1, inView = false, tiltX = 0, tiltY = 0;
+// What happens in a step, line by line: <span class="beat" data-from="approve">. Each line is ticked off as the video gets past it.
+const beats = items.map((li, k) => {
+  const marks = JSON.parse(clips[k].dataset.marks || '{}'), lines = [...li.querySelectorAll('.beat')];
+  if (reduceMotion) lines.forEach(el => el.classList.add('done')); // the videos don't play: nothing to follow
+  return lines.map((el, n) => ({ el, from: marks[el.dataset.from] ?? 0, to: marks[lines[n + 1]?.dataset.from] ?? marks.end ?? Infinity }));
+});
 
 function show(i) {
   if (i === current) return;
@@ -75,7 +81,11 @@ clips.forEach((v, k) => v.addEventListener('ended', () => {
 // The progress line under the current step follows the video frame by frame.
 (function progress() {
   const v = clips[current];
-  if (v && v.duration) items[current].querySelector('button').style.setProperty('--p', (v.currentTime / v.duration).toFixed(4));
+  if (v && v.duration) {
+    const t = v.currentTime;
+    items[current].querySelector('button').style.setProperty('--p', (t / v.duration).toFixed(4));
+    if (!reduceMotion) for (const { el, from, to } of beats[current]) { el.classList.toggle('now', t >= from && t < to); el.classList.toggle('done', t >= to); }
+  }
   requestAnimationFrame(progress);
 })();
 
@@ -94,11 +104,15 @@ if (finePointer && !reduceMotion) addEventListener('pointermove', e => {
   tiltX = e.clientX / innerWidth - 0.5; tiltY = e.clientY / innerHeight - 0.5; onScroll();
 }, { passive: true });
 
+const goTo = i => scrollTo({ top: stepTop(i), behavior: reduceMotion ? 'auto' : 'smooth' });
 list.addEventListener('click', e => {
-  const li = e.target.closest('li'); if (!li) return;
-  const i = items.indexOf(li);
-  scrollTo({ top: stepTop(i), behavior: reduceMotion ? 'auto' : 'smooth' });
+  const li = e.target.closest('li'); if (li) goTo(items.indexOf(li));
 });
+// A link to one step of the story, such as the "New" line at the top of the page: <a href="#crm" data-step="quote">.
+document.querySelectorAll('a[data-step]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  goTo(items.findIndex(li => li.dataset.clip === a.dataset.step));
+}));
 
 new IntersectionObserver(([e]) => {
   inView = e.isIntersecting;
