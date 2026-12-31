@@ -50,7 +50,7 @@ FAQ = [
 CLIPS = [  # file name, accessible label
     ("dashboard", "The AI assistant plans the day and adds a task to today's list"),
     ("web-lead", "A website form creates a new lead"),
-    ("nurture", "The lead is added to a drip campaign and the emails are sent"),
+    ("nurture", "The lead is added to a drip campaign: three emails go out by themselves on their days, the customer replies and the campaign stops"),
     ("convert", "Turning the lead into a deal"),
     ("quote", "Asking the AI assistant for a quote out loud, checking and approving it, then opening it with its three products and its total"),
     ("deal-room", "The customer opens the quote, signs it and confirms with a code"),
