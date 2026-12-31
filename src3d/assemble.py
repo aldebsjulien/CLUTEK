@@ -64,16 +64,24 @@ ROOM_MARKS = json.load(open('src3d/room.json', encoding='utf-8'))
 # The same for the steps of the story whose text is ticked off as the video plays: each line's data-from is one of these moments.
 STORY_MARKS = json.load(open('src3d/story.json', encoding='utf-8'))
 
-def videos(labels, folder):
+PAUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>'
+
+def screens(labels, folder, body):
+    """One screen per step of the story, under the step's title. The titles come from the list of steps."""
+    titles = dict(re.findall(r'<li data-clip="([\w-]+)">.*?<strong>(.*?)</strong>', body))
     out = []
     for i, (name, _) in enumerate(CLIPS):
-        label = labels[name]
-        pre = 'auto' if i == 0 else 'none'
         marks = STORY_MARKS['fr' if folder else 'en'].get(name)
         marks = f' data-marks="{html.escape(json.dumps(marks, separators=(",", ":")))}"' if marks else ''
-        out.append(f'                <video class="clip{" on" if i == 0 else ""}" data-clip="{name}" muted playsinline preload="{pre}" '
-                   f'poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(label)}"{marks}><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>')
-    return '\n'.join(out)
+        out.append(f'''      <div class="sc-step" data-clip="{name}">
+        <p class="sc-tag" aria-hidden="true"><span class="num">{i + 1:02}</span>{titles[name]}</p>
+        <div class="display-wrap"><div class="display"><div class="bezel"><div class="screen">
+          <video class="clip" muted playsinline preload="{'auto' if i == 0 else 'none'}" width="1920" height="1200" poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(labels[name])}"{marks}><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div></div></div></div>
+        <button type="button" class="sc-pause" aria-label="{'Mettre la vidéo en pause' if folder else 'Pause the video'}" aria-pressed="false">{PAUSE}</button>
+      </div>''')
+    return '    <div class="sc-screens">\n' + '\n'.join(out) + '\n    </div>'
 
 def room(labels, folder):
     video, paper = map(html.escape, labels)
@@ -98,7 +106,7 @@ def build(head, body, faq, clip_labels, room_labels, folder, out):
     head = head.replace('<!--FAQ_JSON-->', faq_json)
     items = '\n'.join(f'    <details class="faq-item">\n      <summary>{html.escape(q)}</summary>\n      <p>{html.escape(a)}</p>\n    </details>' for q, a in faq)
     phone, paper = room(room_labels, folder)
-    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--VIDEOS-->', videos(clip_labels, folder)).replace('<!--ROOM_VIDEO-->', phone).replace('<!--ROOM_PAPER-->', paper)
+    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--SCREENS-->', screens(clip_labels, folder, body)).replace('<!--ROOM_VIDEO-->', phone).replace('<!--ROOM_PAPER-->', paper)
     page = versioned(head + body)
     open(out, 'w', encoding='utf-8').write(page)
     print(out, len(page))

@@ -1,8 +1,7 @@
-/* CRM story: real screen recordings on a floating 3D screen */
+/* CRM story: seven real screen recordings on floating screens that scroll with the page. On a computer, the list of steps stays beside them */
 .showcase{position:relative}
-.sc-track{position:relative;height:calc(7 * 57vh)}
-.sc-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:3vw;align-items:center;padding:5rem 3vw 3rem;max-width:1600px;margin:0 auto}
-.sc-list{list-style:none;display:grid;gap:.35rem}
+.sc-track{--sw:min(1000px,100%,calc((100vh - 11rem)*1.6));display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:3vw;max-width:1600px;margin:0 auto;padding:0 3vw}
+.sc-list{position:sticky;top:0;align-self:start;height:100vh;padding:5rem 0 3rem;list-style:none;display:grid;align-content:center;gap:.35rem}
 .sc-list button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;gap:1rem;width:100%;padding:.8rem 1.1rem;border-radius:14px;border:1px solid transparent;transition:background .35s,border-color .35s,opacity .35s,box-shadow .35s;opacity:.55;overflow:hidden}
 .sc-list button:hover{opacity:.85}
 .sc-list button:focus-visible{outline:2px solid var(--teal)}
@@ -26,37 +25,59 @@
 .also+.note{margin-top:0}
 .note{text-align:center;color:var(--muted);font-size:.85rem;margin:-2rem auto 0;padding-bottom:3rem}
 
-/* the screen: a floating 3D display that plays the recordings */
-.display-wrap{perspective:2400px;perspective-origin:50% 40%;display:flex;justify-content:center;align-items:center;min-width:0}
-.display{--lw:min(1000px,100%);position:relative;width:var(--lw);transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-6deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.display:after{content:"";position:absolute;left:8%;right:8%;bottom:-9%;height:12%;border-radius:50%;background:rgba(11,27,43,.22);filter:blur(26px);transform:translateZ(-60px);z-index:-1}
+/* the screens: floating 3D displays that play the recordings */
+.sc-screens{padding:calc((100vh - var(--sw)/1.6)/2 - 1.6rem) 0 calc((100vh - var(--sw)/1.6)/2 - 1rem)}
+.sc-step{position:relative;width:var(--sw);margin:0 auto}
+.sc-step+.sc-step{margin-top:2.6rem}
+.sc-tag{display:flex;align-items:baseline;gap:.7rem;height:2.6rem;color:var(--ink);font-weight:700;font-size:1.05rem;line-height:1.6rem;opacity:.75;transition:opacity .4s}
+.sc-tag .num{color:var(--teal);font-weight:800;font-size:.85rem}
+.sc-tag .ai{padding:.14em .5em;border-radius:6px;font-size:.68em;font-weight:800;color:var(--ink);background:linear-gradient(110deg,var(--cyan),var(--green))}
+.sc-step.on .sc-tag{opacity:0}
+.sc-pause{all:unset;box-sizing:border-box;position:absolute;right:0;top:100%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;color:var(--muted);visibility:hidden}
+.sc-step.on .sc-pause{visibility:visible}
+.sc-pause svg{box-sizing:content-box;padding:6px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(11,27,43,.14);transition:color .2s}
+.sc-pause:hover svg{color:var(--teal)}
+.sc-pause:focus-visible{outline:2px solid var(--teal);outline-offset:-3px}
+.display-wrap{perspective:2400px;perspective-origin:50% 40%;cursor:pointer}
+.display{position:relative;transform-style:preserve-3d;transform:rotateX(calc(var(--d,0)*-16deg + 4deg - var(--ty,0)*4deg)) rotateY(calc(-3deg + var(--tx,0)*6deg)) scale(calc(1 - max(var(--d,0),0 - var(--d,0))*.06));will-change:transform}
+.display:after{content:"";position:absolute;left:8%;right:8%;bottom:-7%;height:12%;border-radius:50%;background:rgba(11,27,43,.22);filter:blur(26px);transform:translateZ(-60px);z-index:-1}
 .bezel{position:relative;padding:1.3%;border-radius:18px;background:#0b0e12;
   box-shadow:inset 0 0 0 1.5px #c9d0d8,inset 0 0 0 3px #1a1f26,0 50px 90px -40px rgba(11,27,43,.55),0 20px 40px -20px rgba(11,27,43,.25)}
 .screen{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#eef4f8}
-.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
-.clip.on{opacity:1}
+.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen:before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:5px solid rgba(14,116,144,.2);border-top-color:var(--teal);background:rgba(255,255,255,.7);box-shadow:0 0 0 14px rgba(255,255,255,.7);opacity:0;transition:opacity .2s;pointer-events:none}
+.wait .screen:before{opacity:1;transition-delay:.35s;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
 .glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.04) 100%)}
 
 /* short windows, such as a small laptop: the seven steps and the whole screen stay in view */
 @media (min-width:901px) and (max-height:800px){
-  .sc-stage{padding:4rem 3vw 1rem}
-  .sc-list{gap:.15rem}
+  .sc-list{padding:4rem 0 1rem;gap:.15rem}
   .sc-list button{padding:.45rem 1.1rem}
-  .display{--lw:min(1000px,100%,calc((100vh - 6.5rem)*1.6))}
 }
 @media (min-width:901px) and (max-height:640px){
   .sc-list strong{font-size:.98rem}
   .sc-list em{font-size:.86rem;line-height:1.4}
 }
 
-/* phones and small tablets: screen on top, current step below */
+/* phones and small tablets: each step is its text, then its screen */
 @media (max-width:900px){
-  .sc-track{height:calc(7 * 52vh)}
-  .sc-stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:1rem;padding:4.5rem 1rem 1.5rem}
-  .display-wrap{order:-1}
-  .display{--lw:100%}
-  .sc-list li:not(.on){display:none}
-  .sc-list li.on button{padding:1rem}
+  .sc-track{--sw:min(100%,calc((100vh - 5rem)*1.6));display:flex;flex-direction:column;gap:0;padding:0 1rem}
+  .sc-list,.sc-screens{display:contents}
+  .sc-list li:nth-child(1),.sc-step:nth-child(1){order:1}
+  .sc-list li:nth-child(2),.sc-step:nth-child(2){order:2}
+  .sc-list li:nth-child(3),.sc-step:nth-child(3){order:3}
+  .sc-list li:nth-child(4),.sc-step:nth-child(4){order:4}
+  .sc-list li:nth-child(5),.sc-step:nth-child(5){order:5}
+  .sc-list li:nth-child(6),.sc-step:nth-child(6){order:6}
+  .sc-list li:nth-child(7),.sc-step:nth-child(7){order:7}
+  .sc-list li{margin-top:3.4rem}
+  .sc-list li button,.sc-list li.on button{padding:.9rem 1rem;opacity:1}
+  .sc-list em{max-height:none}
+  .sc-tag,.display:after{display:none}
+  .bezel{box-shadow:inset 0 0 0 1.5px #c9d0d8,inset 0 0 0 3px #1a1f26,0 22px 34px -20px rgba(11,27,43,.45)}
+  .sc-list li .num:after{content:"/07";font-weight:600;opacity:.6}
+  .sc-step,.sc-step+.sc-step{margin:1rem auto 0}
   .also{margin-top:1rem}
   .note{margin-top:0}
 }
