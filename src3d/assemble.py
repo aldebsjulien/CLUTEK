@@ -15,7 +15,7 @@ FAQ = [
     ("What will we pay each month?",
      "Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, "
      "however many users you have. If you turn on the AI assistant, you also pay for what you use of it, up to the monthly limit you set. "
-     "A care plan for updates, support and changes is optional."),
+     "A care plan for updates, support, changes and your website is optional."),
     ("Can leads from my website go straight into the CRM?",
      "Yes. Clutek CRM gives you a contact form to put on your website. Every submission creates a lead in the CRM, "
      "ready to assign, call or add to a drip campaign."),
@@ -40,7 +40,8 @@ FAQ = [
     ("Can you move our data from another CRM or from spreadsheets?",
      "Yes. We can import any set of data, not just contacts, companies and deals: products, projects, orders, assets, history or anything else you track. We check the result with you before you go live."),
     ("Can Clutek build us a new website, or modernize the one we have?",
-     "Yes. We can build you a new website or give your current one a modern look: faster, mobile-friendly, in English and French. "
+     "Yes. We can build you a new website, or rebrand and modernize your current one: faster, mobile-friendly, in English and French. "
+     "It can be part of your care plan. "
      "We can also connect its contact form to your CRM, so every request becomes a lead right away."),
     ("How do I get started?",
      "Book a demo with the form below or write to hello@clutek.ca. We reply within 24 hours and show you the CRM "
