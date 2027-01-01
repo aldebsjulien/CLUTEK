@@ -1,4 +1,4 @@
-/* CRM story: seven real screen recordings on floating screens that scroll with the page. On a computer, the list of steps stays beside them */
+/* CRM story: seven videos made with real CRM screens, on floating screens that scroll with the page. On a computer, the list of steps stays beside them */
 .showcase{position:relative}
 .sc-track{--sw:min(1000px,100%,calc((100vh - 11rem)*1.6));display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:3vw;max-width:1600px;margin:0 auto;padding:0 3vw}
 .sc-list{position:sticky;top:0;align-self:start;height:100vh;padding:5rem 0 3rem;list-style:none;display:grid;align-content:center;gap:.35rem}
@@ -78,7 +78,7 @@
   .bezel{box-shadow:inset 0 0 0 1.5px #c9d0d8,inset 0 0 0 3px #1a1f26,0 22px 34px -20px rgba(11,27,43,.45)}
   .sc-list li .num:after{content:"/07";font-weight:600;opacity:.6}
   .sc-step,.sc-step+.sc-step{margin:1rem auto 0}
-  .also{margin-top:1rem}
+  .also{margin-top:2.9rem}
   .note{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){

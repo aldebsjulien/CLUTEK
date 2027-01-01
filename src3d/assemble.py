@@ -49,13 +49,13 @@ FAQ = [
 ]
 
 CLIPS = [  # file name, accessible label
-    ("dashboard", "The AI assistant plans the day and adds a task to today's list"),
-    ("web-lead", "A website form creates a new lead"),
+    ("dashboard", "The AI assistant plans the day: what to do first, and why. A task it prepared is approved and joins today's list"),
+    ("web-lead", "A visitor fills in the form on a website. The lead appears in the CRM, with a notification and everything they wrote"),
     ("nurture", "The lead is added to a drip campaign: three emails go out by themselves on their days, the customer replies and the campaign stops"),
-    ("convert", "Turning the lead into a deal"),
-    ("quote", "Asking the AI assistant for a quote out loud, checking and approving it, then opening it with its three products and its total"),
-    ("deal-room", "The customer opens the quote, signs it and confirms with a code"),
-    ("won", "The signed quote moves the deal to won in the pipeline"),
+    ("convert", "One click turns the lead into a company, a contact and a deal, and its emails come along"),
+    ("quote", "The AI assistant is asked for a quote out loud. It finds three products in the price list, the quote is approved, then opened with its total"),
+    ("deal-room", "The quote goes out as a private link. The customer opens it, signs it and confirms with a code received by email"),
+    ("won", "A notification says the quote is signed, the deal moves to won in the pipeline, and both sides get the signed PDF"),
 ]
 # Deal Room section: what the phone video and the signed page show. ROOM_MARKS holds the moments of the video (in seconds)
 # that light up the steps and the cards around the phone, so it changes with every new recording.
