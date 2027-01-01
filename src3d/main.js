@@ -60,6 +60,8 @@ const offset = i => {
   if (screen.bottom - top > innerHeight - 60) top = screen.top; // a phone held sideways: the text doesn't fit too
   return (top + screen.bottom) / 2 - innerHeight / 2 - (onPhone.matches ? 26 : 16); // a little lower: the menu covers the top
 };
+// The visitor has scrolled more than half of the way to the story, so they are not reading the top of the page any more.
+const arrived = () => scrollY > track.getBoundingClientRect().top;
 const goTo = i => scrollTo({ top: scrollY + offset(i), behavior: reduceMotion ? 'auto' : 'smooth' });
 const play = i => { if (inView && !stopped) clips[i].play().catch(() => {}); };
 const pause = on => {
@@ -85,10 +87,11 @@ clips.forEach((v, k) => {
   // A small wheel turns on the screen while its video is still loading.
   const wait = on => () => screens[k].classList.toggle('wait', on && k === current && !stopped);
   v.addEventListener('waiting', wait(true)); v.addEventListener('playing', wait(false)); v.addEventListener('pause', wait(false));
-  // When a video ends, the page moves on to the next step, unless the visitor is scrolling. The last one plays again.
+  // When a video ends, the page moves on to the next step, unless the visitor is scrolling or still reading the top of the page.
+  // Then the video plays again, like the last one.
   v.addEventListener('ended', () => {
     if (k !== current || !inView || document.hidden) return;
-    if (k < clips.length - 1 && !reduceMotion && performance.now() - moved > 900) goTo(k + 1);
+    if (k < clips.length - 1 && !reduceMotion && arrived() && performance.now() - moved > 900) goTo(k + 1);
     else { v.currentTime = 0; play(k); }
   });
   pauses[k].addEventListener('click', () => pause(!stopped));
