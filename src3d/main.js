@@ -38,13 +38,14 @@ if (!reduceMotion && finePointer) {
   });
 }
 
-/* ───────── CRM story ───────── */
+/* ───────── CRM story: seven screens that scroll with the page. The one in the middle of the window plays ───────── */
 const track = document.getElementById('scTrack');
 const list = document.getElementById('scList');
-const laptop = document.getElementById('laptop');
 const items = [...list.children];
-const clips = items.map(li => document.querySelector(`video.clip[data-clip="${li.dataset.clip}"]`));
-let current = -1, inView = false, tiltX = 0, tiltY = 0;
+const steps = items.map(li => track.querySelector(`.sc-step[data-clip="${li.dataset.clip}"]`));
+const screens = steps.map(s => s.querySelector('.display-wrap')), clips = steps.map(s => s.querySelector('video'));
+const pauses = steps.map(s => s.querySelector('.sc-pause')), onPhone = matchMedia('(max-width:900px)');
+let current = -1, inView = false, stopped = reduceMotion, moved = 0, tiltX = 0, tiltY = 0;
 // What happens in a step, line by line: <span class="beat" data-from="approve">. Each line is ticked off as the video gets past it.
 const beats = items.map((li, k) => {
   const marks = JSON.parse(clips[k].dataset.marks || '{}'), lines = [...li.querySelectorAll('.beat')];
@@ -52,62 +53,79 @@ const beats = items.map((li, k) => {
   return lines.map((el, n) => ({ el, from: marks[el.dataset.from] ?? 0, to: marks[lines[n + 1]?.dataset.from] ?? marks.end ?? Infinity }));
 });
 
+// How far a step is from the middle of the window. On a phone, a step is its text and its screen; on a computer, its screen.
+const offset = i => {
+  const screen = screens[i].getBoundingClientRect();
+  let top = onPhone.matches ? items[i].getBoundingClientRect().top : screen.top;
+  if (screen.bottom - top > innerHeight - 60) top = screen.top; // a phone held sideways: the text doesn't fit too
+  return (top + screen.bottom) / 2 - innerHeight / 2 - (onPhone.matches ? 26 : 16); // a little lower: the menu covers the top
+};
+// The visitor has scrolled more than half of the way to the story, so they are not reading the top of the page any more.
+const arrived = () => scrollY > track.getBoundingClientRect().top;
+const goTo = i => scrollTo({ top: scrollY + offset(i), behavior: reduceMotion ? 'auto' : 'smooth' });
+const play = i => { if (inView && !stopped) clips[i].play().catch(() => {}); };
+const pause = on => {
+  stopped = on;
+  pauses.forEach(b => b.setAttribute('aria-pressed', String(on)));
+  if (on) clips[current].pause(); else { if (clips[current].ended) clips[current].currentTime = 0; play(current); }
+};
+
 function show(i) {
   if (i === current) return;
   current = i;
   items.forEach((li, k) => li.classList.toggle('on', k === i));
-  items[i].querySelector('button').style.setProperty('--p', 0);
-  clips.forEach((v, k) => {
-    v.classList.toggle('on', k === i);
-    if (k === i) {
-      v.preload = 'auto';
-      v.currentTime = 0;
-      if (inView && !reduceMotion) v.play().catch(() => {});
-    } else {
-      v.pause();
-    }
-  });
-  const next = clips[i + 1]; if (next) next.preload = 'auto';
+  steps.forEach((s, k) => s.classList.toggle('on', k === i));
+  items[i].style.setProperty('--p', 0);
+  clips.forEach((v, k) => { if (k !== i) v.pause(); });
+  clips[i].preload = 'auto';
+  clips[i].currentTime = 0;
+  pause(reduceMotion); // someone who asked for less motion starts each video themselves
+  if (clips[i + 1]) clips[i + 1].preload = 'auto'; // the next video is ready before the visitor gets there
 }
 
-// When a clip ends, the page moves on to the next step by itself; the last clip replays.
-const stepTop = i => track.getBoundingClientRect().top + scrollY + (i + 0.5) / items.length * (track.offsetHeight - innerHeight);
-clips.forEach((v, k) => v.addEventListener('ended', () => {
-  if (k !== current || !inView) return;
-  if (k < items.length - 1) scrollTo({ top: stepTop(k + 1), behavior: 'smooth' });
-  else { v.currentTime = 0; v.play().catch(() => {}); }
-}));
+clips.forEach((v, k) => {
+  // A small wheel turns on the screen while its video is still loading.
+  const wait = on => () => screens[k].classList.toggle('wait', on && k === current && !stopped);
+  v.addEventListener('waiting', wait(true)); v.addEventListener('playing', wait(false)); v.addEventListener('pause', wait(false));
+  // When a video ends, the page moves on to the next step, unless the visitor is scrolling or still reading the top of the page.
+  // Then the video plays again, like the last one.
+  v.addEventListener('ended', () => {
+    if (k !== current || !inView || document.hidden) return;
+    if (k < clips.length - 1 && !reduceMotion && arrived() && performance.now() - moved > 900) goTo(k + 1);
+    else { v.currentTime = 0; play(k); }
+  });
+  pauses[k].addEventListener('click', () => pause(!stopped));
+  screens[k].addEventListener('click', () => k === current ? pause(!stopped) : goTo(k));
+});
 
-// The progress line under the current step follows the video frame by frame.
+// The line under the current step follows the video frame by frame.
 (function progress() {
   const v = clips[current];
   if (v && v.duration) {
     const t = v.currentTime;
-    items[current].querySelector('button').style.setProperty('--p', (t / v.duration).toFixed(4));
+    items[current].style.setProperty('--p', (t / v.duration).toFixed(4));
     if (!reduceMotion) for (const { el, from, to } of beats[current]) { el.classList.toggle('now', t >= from && t < to); el.classList.toggle('done', t >= to); }
   }
   requestAnimationFrame(progress);
 })();
 
 function onScroll() {
-  const r = track.getBoundingClientRect();
-  const p = MathUtils.clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 0.9999);
-  show(Math.floor(p * items.length));
-  // The screen straightens up as the story starts, then turns slowly.
-  const enter = MathUtils.clamp((innerHeight - r.top) / innerHeight, 0, 1);
-  laptop.style.setProperty('--rx', `${16 - enter * 10 - tiltY * 4}deg`);
-  laptop.style.setProperty('--ry', `${-8 + p * 12 + tiltX * 6}deg`);
+  const away = steps.map((_, i) => offset(i));
+  let best = current, least = current < 0 ? Infinity : Math.abs(away[current]) - 40; // the current step keeps its place until the next one is clearly closer
+  away.forEach((d, i) => { if (Math.abs(d) < least) { best = i; least = Math.abs(d); } });
+  show(best);
+  // Each screen comes in tilted and straightens up in the middle of the window.
+  if (!reduceMotion) steps.forEach((s, i) => s.style.setProperty('--d', MathUtils.clamp(away[i] / innerHeight, -1, 1).toFixed(3)));
 }
-addEventListener('scroll', onScroll, { passive: true });
+addEventListener('scroll', () => { moved = performance.now(); onScroll(); }, { passive: true });
 addEventListener('resize', onScroll);
+// The screens, and the phone of the next section, lean a little toward the pointer.
 if (finePointer && !reduceMotion) addEventListener('pointermove', e => {
-  tiltX = e.clientX / innerWidth - 0.5; tiltY = e.clientY / innerHeight - 0.5; onScroll();
+  tiltX = e.clientX / innerWidth - 0.5; tiltY = e.clientY / innerHeight - 0.5;
+  if (inView) { track.style.setProperty('--tx', tiltX.toFixed(3)); track.style.setProperty('--ty', tiltY.toFixed(3)); }
 }, { passive: true });
 
-const goTo = i => scrollTo({ top: stepTop(i), behavior: reduceMotion ? 'auto' : 'smooth' });
-list.addEventListener('click', e => {
-  const li = e.target.closest('li'); if (li) goTo(items.indexOf(li));
-});
+list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) goTo(items.indexOf(li)); });
 // A link to one step of the story, such as the "New" line at the top of the page: <a href="#crm" data-step="quote">.
 document.querySelectorAll('a[data-step]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
@@ -116,8 +134,7 @@ document.querySelectorAll('a[data-step]').forEach(a => a.addEventListener('click
 
 new IntersectionObserver(([e]) => {
   inView = e.isIntersecting;
-  const v = clips[current];
-  if (v) inView && !reduceMotion ? v.play().catch(() => {}) : v.pause();
+  if (current >= 0) inView ? play(current) : clips[current].pause();
 }).observe(track);
 onScroll();
 

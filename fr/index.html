@@ -97,7 +97,7 @@
           "name": "Combien allons-nous payer chaque mois?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Seulement l’hébergement, que vous payez directement aux fournisseurs : généralement moins de 100 $ US par mois pour toute votre équipe, peu importe le nombre d’utilisateurs. Si vous activez l’assistant IA, vous payez aussi ce que vous utilisez, jusqu’à la limite mensuelle que vous fixez. Le forfait de soutien (mises à jour, aide et modifications) est facultatif."
+            "text": "Seulement l’hébergement, que vous payez directement aux fournisseurs : généralement moins de 100 $ US par mois pour toute votre équipe, peu importe le nombre d’utilisateurs. Si vous activez l’assistant IA, vous payez aussi ce que vous utilisez, jusqu’à la limite mensuelle que vous fixez. Le forfait de soutien (mises à jour, aide, modifications et site web) est facultatif."
           }
         },
         {
@@ -161,7 +161,7 @@
           "name": "Est-ce que Clutek peut créer un site web ou moderniser notre site actuel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui. Nous pouvons créer un nouveau site web ou moderniser le vôtre : plus rapide, facile à consulter sur un téléphone, en français et en anglais. Nous pouvons aussi relier son formulaire de contact à votre CRM. Chaque demande devient alors automatiquement un prospect."
+            "text": "Oui. Nous pouvons créer un nouveau site web ou moderniser le vôtre, avec ou sans nouvelle image de marque : plus rapide, facile à consulter sur un téléphone, en français et en anglais. Ce travail peut être inclus dans votre forfait de soutien. Nous pouvons aussi relier son formulaire de contact à votre CRM. Chaque demande devient alors automatiquement un prospect."
           }
         },
         {
@@ -181,7 +181,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/3d/site3d.css?v=084af0a359">
-<link rel="stylesheet" href="/assets/3d/crm-ui.css?v=215091d541">
+<link rel="stylesheet" href="/assets/3d/crm-ui.css?v=0aee14985b">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -219,40 +219,79 @@
   <p class="hero-note">Aucuns frais de licence · Aucuns frais par utilisateur · Le CRM vous appartient</p>
 </section>
 
-<!-- ═════════ CRM STORY: real screen recordings on a 3D screen ═════════ -->
+<!-- ═════════ CRM STORY: real screen recordings. Seven screens that scroll with the page; the one in the middle of the window plays ═════════ -->
 <section class="showcase" id="crm" aria-label="Clutek CRM, étape par étape">
   <div class="sc-track" id="scTrack">
-    <div class="sc-stage">
-      <ol class="sc-list" id="scList">
-        <li data-clip="dashboard"><button type="button"><span class="num">01</span><span><strong>Votre journée, déjà organisée&nbsp;<b class="ai">IA</b></strong><em>Demandez à l’assistant de planifier votre journée. Il vous dit quoi faire en premier et pourquoi, puis ajoute les tâches que vous approuvez.</em></span></button></li>
-        <li data-clip="web-lead"><button type="button"><span class="num">02</span><span><strong>Vos visiteurs deviennent des prospects</strong><em>Quelqu’un remplit le formulaire de votre site, et un nouveau prospect apparaît dans le CRM, prêt à être contacté.</em></span></button></li>
-        <li data-clip="nurture"><button type="button"><span class="num">03</span><span><strong>Des relances automatiques par courriel</strong><em>Ajoutez le prospect à une campagne de courriels. Le CRM envoie chaque message au bon moment et en garde une copie dans la fiche du prospect.</em></span></button></li>
-        <li data-clip="convert"><button type="button"><span class="num">04</span><span><strong>Le prospect devient une affaire</strong><em>Quand le prospect est prêt à acheter, un seul clic crée l’entreprise, le contact et l’affaire.</em></span></button></li>
-        <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Dites-le, la soumission est prête&nbsp;<b class="ai">IA</b></strong><em><span class="beat" data-from="start">Demandez-la à voix haute.</span> <span class="beat" data-from="check">L’assistant ajoute les produits de votre liste de prix.</span> <span class="beat" data-from="approve">Vous vérifiez et vous approuvez.</span> <span class="beat" data-from="deal">La soumission est enregistrée, prête à envoyer.</span> <span class="beat-or">Ou faites-la à la main.</span></em></span></button></li>
-        <li data-clip="deal-room"><button type="button"><span class="num">06</span><span><strong>Votre client signe en ligne</strong><em>Envoyez un lien privé par courriel. Votre client lit la soumission et la signe dans l’Espace client, sans créer de compte.</em></span></button></li>
-        <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>La vente se conclut d’elle-même</strong><em>Vous recevez une notification, le PDF signé est envoyé à votre client et à vous, et l’affaire passe à « gagnée » dans votre pipeline.</em></span></button></li>
-      </ol>
-
-      <div class="display-wrap" id="laptopWrap">
-        <div class="display" id="laptop">
-          <div class="bezel">
-            <div class="screen" id="screen">
-                <video class="clip on" data-clip="dashboard" muted playsinline preload="auto" poster="/assets/crm/fr/dashboard.webp?v=1907224b2c" aria-label="L’assistant IA planifie la journée et ajoute une tâche à la liste du jour"><source src="/assets/crm/fr/dashboard.mp4?v=622d1a4817" type="video/mp4"></video>
-                <video class="clip" data-clip="web-lead" muted playsinline preload="none" poster="/assets/crm/fr/web-lead.webp?v=899291f0b5" aria-label="Un formulaire web crée un nouveau prospect"><source src="/assets/crm/fr/web-lead.mp4?v=ae3af1b6d1" type="video/mp4"></video>
-                <video class="clip" data-clip="nurture" muted playsinline preload="none" poster="/assets/crm/fr/nurture.webp?v=825fe8c3b1" aria-label="Le prospect est ajouté à une campagne et les courriels sont envoyés"><source src="/assets/crm/fr/nurture.mp4?v=db519ca9a4" type="video/mp4"></video>
-                <video class="clip" data-clip="convert" muted playsinline preload="none" poster="/assets/crm/fr/convert.webp?v=38ac8dbaef" aria-label="Le prospect devient une affaire"><source src="/assets/crm/fr/convert.mp4?v=59101f47f0" type="video/mp4"></video>
-                <video class="clip" data-clip="quote" muted playsinline preload="none" poster="/assets/crm/fr/quote.webp?v=876e44a463" aria-label="Une soumission demandée à voix haute à l’assistant IA, vérifiée, approuvée, puis ouverte avec ses trois produits et son total" data-marks="{&quot;check&quot;:9.24,&quot;approve&quot;:16.67,&quot;deal&quot;:19.12,&quot;end&quot;:22.36}"><source src="/assets/crm/fr/quote.mp4?v=c0c83fcc3a" type="video/mp4"></video>
-                <video class="clip" data-clip="deal-room" muted playsinline preload="none" poster="/assets/crm/fr/deal-room.webp?v=1360516800" aria-label="Le client ouvre la soumission, la signe et confirme avec un code"><source src="/assets/crm/fr/deal-room.mp4?v=01b97bab79" type="video/mp4"></video>
-                <video class="clip" data-clip="won" muted playsinline preload="none" poster="/assets/crm/fr/won.webp?v=0944fc2632" aria-label="La soumission signée fait passer l’affaire à « gagnée » dans le pipeline"><source src="/assets/crm/fr/won.mp4?v=99d044f671" type="video/mp4"></video>
-              <div class="glare" aria-hidden="true"></div>
-            </div>
-          </div>
-        </div>
+    <ol class="sc-list" id="scList">
+      <li data-clip="dashboard"><button type="button"><span class="num">01</span><span><strong>Votre journée, déjà organisée&nbsp;<b class="ai">IA</b></strong><em><span class="beat" data-from="start">Demandez à l’assistant de planifier votre journée.</span> <span class="beat" data-from="tells">Il vous dit quoi faire en premier, et pourquoi.</span> <span class="beat" data-from="approve">Vous approuvez une tâche, elle s’ajoute à votre liste.</span></em></span></button></li>
+      <li data-clip="web-lead"><button type="button"><span class="num">02</span><span><strong>Vos visiteurs deviennent des prospects</strong><em><span class="beat" data-from="start">Quelqu’un remplit le formulaire de votre site.</span> <span class="beat" data-from="arrives">Le prospect apparaît tout de suite dans votre CRM.</span> <span class="beat" data-from="notified">Vous recevez une notification, avec tout ce qu’il a écrit.</span></em></span></button></li>
+      <li data-clip="nurture"><button type="button"><span class="num">03</span><span><strong>Des relances automatiques par courriel</strong><em><span class="beat" data-from="start">Ajoutez le prospect à une campagne, une seule fois.</span> <span class="beat" data-from="sends">Le CRM envoie chaque courriel le jour prévu.</span> <span class="beat" data-from="stops">Dès qu’il répond, tout s’arrête et le CRM vous avertit.</span></em></span></button></li>
+      <li data-clip="convert"><button type="button"><span class="num">04</span><span><strong>Le prospect devient une affaire</strong><em><span class="beat" data-from="start">Quand le prospect est prêt, cliquez sur Convertir.</span> <span class="beat" data-from="created">L’entreprise, le contact et l’affaire sont créés.</span> <span class="beat" data-from="along">Ses courriels et ses notes suivent.</span></em></span></button></li>
+      <li data-clip="quote"><button type="button"><span class="num">05</span><span><strong>Dites-le, la soumission est prête&nbsp;<b class="ai">IA</b></strong><em><span class="beat" data-from="start">Demandez-la à voix haute.</span> <span class="beat" data-from="finds">L’assistant trouve les produits dans votre liste de prix.</span> <span class="beat" data-from="check">Vous vérifiez et vous approuvez.</span> <span class="beat" data-from="saved">La soumission est enregistrée, prête à envoyer.</span> <span class="beat-or">Ou faites-la à la main.</span></em></span></button></li>
+      <li data-clip="deal-room"><button type="button"><span class="num">06</span><span><strong>Votre client signe en ligne</strong><em><span class="beat" data-from="start">Envoyez la soumission par courriel, avec un lien privé.</span> <span class="beat" data-from="opens">Votre client l’ouvre, sans créer de compte.</span> <span class="beat" data-from="signs">Il signe, et un code confirme son identité.</span></em></span></button></li>
+      <li data-clip="won"><button type="button"><span class="num">07</span><span><strong>La vente se conclut d’elle-même</strong><em><span class="beat" data-from="start">Vous recevez une notification dès la signature.</span> <span class="beat" data-from="moves">L’affaire passe à « gagnée » toute seule.</span> <span class="beat" data-from="pdf">Vous recevez tous les deux le PDF signé.</span></em></span></button></li>
+    </ol>
+    <div class="sc-screens">
+      <div class="sc-step" data-clip="dashboard">
+        <p class="sc-tag" aria-hidden="true"><span class="num">01</span>Votre journée, déjà organisée&nbsp;<b class="ai">IA</b></p>
+        <div class="display-wrap"><div class="display"><div class="bezel"><div class="screen">
+          <video class="clip" muted playsinline preload="auto" width="1920" height="1200" poster="/assets/crm/fr/dashboard.webp?v=f0761a04df" aria-label="L’assistant IA planifie la journée : quoi faire en premier, et pourquoi. Une tâche qu’il a préparée est approuvée et s’ajoute à la liste du jour" data-marks="{&quot;tells&quot;:2.85,&quot;approve&quot;:7.75,&quot;end&quot;:12.9}"><source src="/assets/crm/fr/dashboard.mp4?v=567cf14569" type="video/mp4"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div></div></div></div>
+        <button type="button" class="sc-pause" aria-label="Mettre la vidéo en pause" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="sc-step" data-clip="web-lead">
+        <p class="sc-tag" aria-hidden="true"><span class="num">02</span>Vos visiteurs deviennent des prospects</p>
+        <div class="display-wrap"><div class="display"><div class="bezel"><div class="screen">
+          <video class="clip" muted playsinline preload="none" width="1920" height="1200" poster="/assets/crm/fr/web-lead.webp?v=86958754bd" aria-label="Un visiteur remplit le formulaire d’un site web. Le prospect apparaît dans le CRM, avec une notification et tout ce qu’il a écrit" data-marks="{&quot;arrives&quot;:6,&quot;notified&quot;:8.75,&quot;end&quot;:12.6}"><source src="/assets/crm/fr/web-lead.mp4?v=941d9f94a7" type="video/mp4"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div></div></div></div>
+        <button type="button" class="sc-pause" aria-label="Mettre la vidéo en pause" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="sc-step" data-clip="nurture">
+        <p class="sc-tag" aria-hidden="true"><span class="num">03</span>Des relances automatiques par courriel</p>
+        <div class="display-wrap"><div class="display"><div class="bezel"><div class="screen">
+          <video class="clip" muted playsinline preload="none" width="1920" height="1200" poster="/assets/crm/fr/nurture.webp?v=c46d04d2e2" aria-label="Le prospect est ajouté à une campagne : trois courriels partent tout seuls le jour prévu, le client répond et la campagne s’arrête" data-marks="{&quot;sends&quot;:8.65,&quot;stops&quot;:14.95,&quot;end&quot;:21.55}"><source src="/assets/crm/fr/nurture.mp4?v=9000479c0f" type="video/mp4"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div></div></div></div>
+        <button type="button" class="sc-pause" aria-label="Mettre la vidéo en pause" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="sc-step" data-clip="convert">
+        <p class="sc-tag" aria-hidden="true"><span class="num">04</span>Le prospect devient une affaire</p>
+        <div class="display-wrap"><div class="display"><div class="bezel"><div class="screen">
+          <video class="clip" muted playsinline preload="none" width="1920" height="1200" poster="/assets/crm/fr/convert.webp?v=39a39f739a" aria-label="Un clic transforme le prospect en entreprise, en contact et en affaire, et ses courriels suivent" data-marks="{&quot;created&quot;:6.1,&quot;along&quot;:9.75,&quot;end&quot;:12.3}"><source src="/assets/crm/fr/convert.mp4?v=81bf5bb3c5" type="video/mp4"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div></div></div></div>
+        <button type="button" class="sc-pause" aria-label="Mettre la vidéo en pause" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="sc-step" data-clip="quote">
+        <p class="sc-tag" aria-hidden="true"><span class="num">05</span>Dites-le, la soumission est prête&nbsp;<b class="ai">IA</b></p>
+        <div class="display-wrap"><div class="display"><div class="bezel"><div class="screen">
+          <video class="clip" muted playsinline preload="none" width="1920" height="1200" poster="/assets/crm/fr/quote.webp?v=a789201120" aria-label="Une soumission est demandée à voix haute à l’assistant IA. Il trouve trois produits dans la liste de prix, la soumission est approuvée, puis ouverte avec son total" data-marks="{&quot;finds&quot;:6.25,&quot;check&quot;:10.2,&quot;saved&quot;:12.3,&quot;end&quot;:16.1}"><source src="/assets/crm/fr/quote.mp4?v=af8b52515e" type="video/mp4"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div></div></div></div>
+        <button type="button" class="sc-pause" aria-label="Mettre la vidéo en pause" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="sc-step" data-clip="deal-room">
+        <p class="sc-tag" aria-hidden="true"><span class="num">06</span>Votre client signe en ligne</p>
+        <div class="display-wrap"><div class="display"><div class="bezel"><div class="screen">
+          <video class="clip" muted playsinline preload="none" width="1920" height="1200" poster="/assets/crm/fr/deal-room.webp?v=21580ef399" aria-label="La soumission part par courriel, avec un lien privé. Le client l’ouvre, la signe et confirme avec un code reçu par courriel" data-marks="{&quot;opens&quot;:4.55,&quot;signs&quot;:9,&quot;end&quot;:16.2}"><source src="/assets/crm/fr/deal-room.mp4?v=8041e45927" type="video/mp4"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div></div></div></div>
+        <button type="button" class="sc-pause" aria-label="Mettre la vidéo en pause" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="sc-step" data-clip="won">
+        <p class="sc-tag" aria-hidden="true"><span class="num">07</span>La vente se conclut d’elle-même</p>
+        <div class="display-wrap"><div class="display"><div class="bezel"><div class="screen">
+          <video class="clip" muted playsinline preload="none" width="1920" height="1200" poster="/assets/crm/fr/won.webp?v=c2b535f59d" aria-label="Une notification annonce la signature, l’affaire passe à « gagnée » dans le pipeline, et chacun reçoit le PDF signé" data-marks="{&quot;moves&quot;:4.55,&quot;pdf&quot;:8.6,&quot;end&quot;:11.6}"><source src="/assets/crm/fr/won.mp4?v=0eba927c4d" type="video/mp4"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div></div></div></div>
+        <button type="button" class="sc-pause" aria-label="Mettre la vidéo en pause" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
       </div>
     </div>
   </div>
   <p class="also wrap"><strong>Aussi inclus :</strong> vos rapports envoyés par courriel, une seule barre de recherche pour tout trouver et la récupération de ce qui a été supprimé par erreur.</p>
-  <p class="note wrap">Vidéos filmées dans Clutek CRM. L’entreprise et les données sont fictives. Les réponses de l’assistant ont été écrites pour la démonstration.</p>
+  <p class="note wrap">Vidéos faites avec de vrais écrans de Clutek CRM. L’entreprise et les données sont fictives, et les réponses de l’assistant ont été écrites pour la démonstration. Le téléphone, la boîte de réception et les autres dessins sont des illustrations, et tout va plus vite que dans la réalité.</p>
 </section>
 
 <!-- ═════════ DEAL ROOM: the customer signs on a phone, and your side reacts at the same moments ═════════ -->
@@ -378,7 +417,7 @@
       <div class="own-card tilt">
         <p class="own-tag">Payée une seule fois</p>
         <h3>Installation</h3>
-        <p class="own-price">Prix selon votre projet</p>
+        <p class="own-price">À partir de 4 900 $ CA</p>
         <p>Nous adaptons le CRM à votre façon de vendre, nous importons vos données et nous formons votre équipe.</p>
       </div>
       <div class="own-card tilt">
@@ -391,7 +430,7 @@
         <p class="own-tag">Facultatif</p>
         <h3>Forfait de soutien</h3>
         <p class="own-price">Si vous le souhaitez</p>
-        <p>Mises à jour, soutien en français et en anglais, et une banque d’heures pour vos modifications. Sans forfait, vous payez seulement les modifications que vous demandez.</p>
+        <p>Mises à jour, soutien en français et en anglais, et une banque d’heures pour vos modifications. Le forfait peut aussi inclure votre site web : création, modernisation ou nouvelle image de marque. Sans forfait, vous payez seulement les modifications que vous demandez.</p>
       </div>
     </div>
     <ul class="own-list">
@@ -433,7 +472,7 @@
     </details>
     <details class="faq-item">
       <summary>Combien allons-nous payer chaque mois?</summary>
-      <p>Seulement l’hébergement, que vous payez directement aux fournisseurs : généralement moins de 100 $ US par mois pour toute votre équipe, peu importe le nombre d’utilisateurs. Si vous activez l’assistant IA, vous payez aussi ce que vous utilisez, jusqu’à la limite mensuelle que vous fixez. Le forfait de soutien (mises à jour, aide et modifications) est facultatif.</p>
+      <p>Seulement l’hébergement, que vous payez directement aux fournisseurs : généralement moins de 100 $ US par mois pour toute votre équipe, peu importe le nombre d’utilisateurs. Si vous activez l’assistant IA, vous payez aussi ce que vous utilisez, jusqu’à la limite mensuelle que vous fixez. Le forfait de soutien (mises à jour, aide, modifications et site web) est facultatif.</p>
     </details>
     <details class="faq-item">
       <summary>Est-ce que les demandes de notre site web arrivent directement dans le CRM?</summary>
@@ -465,7 +504,7 @@
     </details>
     <details class="faq-item">
       <summary>Est-ce que Clutek peut créer un site web ou moderniser notre site actuel?</summary>
-      <p>Oui. Nous pouvons créer un nouveau site web ou moderniser le vôtre : plus rapide, facile à consulter sur un téléphone, en français et en anglais. Nous pouvons aussi relier son formulaire de contact à votre CRM. Chaque demande devient alors automatiquement un prospect.</p>
+      <p>Oui. Nous pouvons créer un nouveau site web ou moderniser le vôtre, avec ou sans nouvelle image de marque : plus rapide, facile à consulter sur un téléphone, en français et en anglais. Ce travail peut être inclus dans votre forfait de soutien. Nous pouvons aussi relier son formulaire de contact à votre CRM. Chaque demande devient alors automatiquement un prospect.</p>
     </details>
     <details class="faq-item">
       <summary>Par où commencer?</summary>
@@ -550,6 +589,6 @@
 </div>
 
 <script src="/assets/3d/form.js?v=96eb5d289d" defer></script>
-<script type="module" src="/assets/3d/app.js?v=8c5aaa03c7"></script>
+<script type="module" src="/assets/3d/app.js?v=49c89cad7f"></script>
 </body>
 </html>

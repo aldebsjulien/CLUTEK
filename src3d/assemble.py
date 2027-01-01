@@ -15,7 +15,7 @@ FAQ = [
     ("What will we pay each month?",
      "Only the hosting, which you pay directly to the providers: usually under $100 USD a month for your whole team, "
      "however many users you have. If you turn on the AI assistant, you also pay for what you use of it, up to the monthly limit you set. "
-     "A care plan for updates, support and changes is optional."),
+     "A care plan for updates, support, changes and your website is optional."),
     ("Can leads from my website go straight into the CRM?",
      "Yes. Clutek CRM gives you a contact form to put on your website. Every submission creates a lead in the CRM, "
      "ready to assign, call or add to a drip campaign."),
@@ -40,7 +40,8 @@ FAQ = [
     ("Can you move our data from another CRM or from spreadsheets?",
      "Yes. We can import any set of data, not just contacts, companies and deals: products, projects, orders, assets, history or anything else you track. We check the result with you before you go live."),
     ("Can Clutek build us a new website, or modernize the one we have?",
-     "Yes. We can build you a new website or give your current one a modern look: faster, mobile-friendly, in English and French. "
+     "Yes. We can build you a new website, or rebrand and modernize your current one: faster, mobile-friendly, in English and French. "
+     "It can be part of your care plan. "
      "We can also connect its contact form to your CRM, so every request becomes a lead right away."),
     ("How do I get started?",
      "Book a demo with the form below or write to hello@clutek.ca. We reply within 24 hours and show you the CRM "
@@ -48,13 +49,13 @@ FAQ = [
 ]
 
 CLIPS = [  # file name, accessible label
-    ("dashboard", "The AI assistant plans the day and adds a task to today's list"),
-    ("web-lead", "A website form creates a new lead"),
-    ("nurture", "The lead is added to a drip campaign and the emails are sent"),
-    ("convert", "Turning the lead into a deal"),
-    ("quote", "Asking the AI assistant for a quote out loud, checking and approving it, then opening it with its three products and its total"),
-    ("deal-room", "The customer opens the quote, signs it and confirms with a code"),
-    ("won", "The signed quote moves the deal to won in the pipeline"),
+    ("dashboard", "The AI assistant plans the day: what to do first, and why. A task it prepared is approved and joins today's list"),
+    ("web-lead", "A visitor fills in the form on a website. The lead appears in the CRM, with a notification and everything they wrote"),
+    ("nurture", "The lead is added to a drip campaign: three emails go out by themselves on their days, the customer replies and the campaign stops"),
+    ("convert", "One click turns the lead into a company, a contact and a deal, and its emails come along"),
+    ("quote", "The AI assistant is asked for a quote out loud. It finds three products in the price list, the quote is approved, then opened with its total"),
+    ("deal-room", "The quote goes out as a private link. The customer opens it, signs it and confirms with a code received by email"),
+    ("won", "A notification says the quote is signed, the deal moves to won in the pipeline, and both sides get the signed PDF"),
 ]
 # Deal Room section: what the phone video and the signed page show. ROOM_MARKS holds the moments of the video (in seconds)
 # that light up the steps and the cards around the phone, so it changes with every new recording.
@@ -64,16 +65,24 @@ ROOM_MARKS = json.load(open('src3d/room.json', encoding='utf-8'))
 # The same for the steps of the story whose text is ticked off as the video plays: each line's data-from is one of these moments.
 STORY_MARKS = json.load(open('src3d/story.json', encoding='utf-8'))
 
-def videos(labels, folder):
+PAUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>'
+
+def screens(labels, folder, body):
+    """One screen per step of the story, under the step's title. The titles come from the list of steps."""
+    titles = dict(re.findall(r'<li data-clip="([\w-]+)">.*?<strong>(.*?)</strong>', body))
     out = []
     for i, (name, _) in enumerate(CLIPS):
-        label = labels[name]
-        pre = 'auto' if i == 0 else 'none'
         marks = STORY_MARKS['fr' if folder else 'en'].get(name)
         marks = f' data-marks="{html.escape(json.dumps(marks, separators=(",", ":")))}"' if marks else ''
-        out.append(f'                <video class="clip{" on" if i == 0 else ""}" data-clip="{name}" muted playsinline preload="{pre}" '
-                   f'poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(label)}"{marks}><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>')
-    return '\n'.join(out)
+        out.append(f'''      <div class="sc-step" data-clip="{name}">
+        <p class="sc-tag" aria-hidden="true"><span class="num">{i + 1:02}</span>{titles[name]}</p>
+        <div class="display-wrap"><div class="display"><div class="bezel"><div class="screen">
+          <video class="clip" muted playsinline preload="{'auto' if i == 0 else 'none'}" width="1920" height="1200" poster="/assets/crm/{folder}{name}.webp" aria-label="{html.escape(labels[name])}"{marks}><source src="/assets/crm/{folder}{name}.mp4" type="video/mp4"></video>
+          <div class="glare" aria-hidden="true"></div>
+        </div></div></div></div>
+        <button type="button" class="sc-pause" aria-label="{'Mettre la vidéo en pause' if folder else 'Pause the video'}" aria-pressed="false">{PAUSE}</button>
+      </div>''')
+    return '    <div class="sc-screens">\n' + '\n'.join(out) + '\n    </div>'
 
 def room(labels, folder):
     video, paper = map(html.escape, labels)
@@ -98,7 +107,7 @@ def build(head, body, faq, clip_labels, room_labels, folder, out):
     head = head.replace('<!--FAQ_JSON-->', faq_json)
     items = '\n'.join(f'    <details class="faq-item">\n      <summary>{html.escape(q)}</summary>\n      <p>{html.escape(a)}</p>\n    </details>' for q, a in faq)
     phone, paper = room(room_labels, folder)
-    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--VIDEOS-->', videos(clip_labels, folder)).replace('<!--ROOM_VIDEO-->', phone).replace('<!--ROOM_PAPER-->', paper)
+    body = body.replace('<!--FAQ_ITEMS-->', items).replace('<!--SCREENS-->', screens(clip_labels, folder, body)).replace('<!--ROOM_VIDEO-->', phone).replace('<!--ROOM_PAPER-->', paper)
     page = versioned(head + body)
     open(out, 'w', encoding='utf-8').write(page)
     print(out, len(page))

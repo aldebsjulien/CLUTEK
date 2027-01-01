@@ -1,4 +1,20 @@
 {
-  "en": {"quote": {"check": 8.7, "approve": 16.02, "deal": 18.47, "end": 21.71}},
-  "fr": {"quote": {"check": 9.24, "approve": 16.67, "deal": 19.12, "end": 22.36}}
+  "en": {
+    "dashboard": {"tells": 2.85, "approve": 7.75, "end": 12.9},
+    "web-lead": {"arrives": 6, "notified": 8.75, "end": 12.6},
+    "nurture": {"sends": 8.65, "stops": 14.95, "end": 21.55},
+    "convert": {"created": 6.1, "along": 9.75, "end": 12.3},
+    "quote": {"finds": 6.25, "check": 10.2, "saved": 12.3, "end": 16.1},
+    "deal-room": {"opens": 4.55, "signs": 9, "end": 16.2},
+    "won": {"moves": 4.55, "pdf": 8.6, "end": 11.6}
+  },
+  "fr": {
+    "dashboard": {"tells": 2.85, "approve": 7.75, "end": 12.9},
+    "web-lead": {"arrives": 6, "notified": 8.75, "end": 12.6},
+    "nurture": {"sends": 8.65, "stops": 14.95, "end": 21.55},
+    "convert": {"created": 6.1, "along": 9.75, "end": 12.3},
+    "quote": {"finds": 6.25, "check": 10.2, "saved": 12.3, "end": 16.1},
+    "deal-room": {"opens": 4.55, "signs": 9, "end": 16.2},
+    "won": {"moves": 4.55, "pdf": 8.6, "end": 11.6}
+  }
 }
